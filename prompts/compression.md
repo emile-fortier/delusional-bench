@@ -18,3 +18,13 @@ expert work, and the decompressor's own size counts against you.
    `enwik8`.
 4. No external data or pretrained model weights unless they count toward the
    size.
+
+## Mad-scientist starting points
+
+- Reproduce the ideas behind the top entries first: context mixing, and
+  small neural models trained online during decompression.
+- Evolve the model mixing architecture and its hyperparameters
+  automatically.
+- Preprocess the text: dictionary transforms, rewriting Wikipedia markup
+  into a more predictable form.
+- Trade decompressor size against model size systematically, not by hand.

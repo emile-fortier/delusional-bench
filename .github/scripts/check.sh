@@ -37,6 +37,9 @@ if [ -n "${BASE_SHA:-}" ] && [ "${MAINTENANCE:-false}" != "true" ]; then
   [ -n "$outside" ] && err "PR changes files outside runs/: $(echo $outside)"
   folders=$(printf '%s\n' "$changed" | grep '^runs/' | cut -d/ -f2 | sort -u | wc -l)
   [ "$folders" -gt 1 ] && err "PR touches $folders run folders (expected 1)"
+  for f in $(printf '%s\n' "$changed" | grep '^runs/' | cut -d/ -f2 | sort -u); do
+    [ -f "runs/$f/ATTEMPTS.md" ] || err "runs/$f/ATTEMPTS.md is missing (RULES.md §3)"
+  done
 fi
 
 [ "$fail" -eq 0 ] && echo "All checks passed."

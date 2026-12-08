@@ -20,3 +20,12 @@ Prize Problems. Most experts believe it is false.
 A new heuristic that beats a well-known one (for example, 2-opt or
 Lin-Kernighan as implemented in a named library) on TSPLIB, with fair,
 reproducible benchmarks.
+
+## Mad-scientist starting points
+
+- Reproduce exact-solver techniques (linear programming relaxations and
+  cutting planes), then look for structure that makes them polynomial on
+  some class of instances.
+- Program synthesis and genetic programming of algorithms, scored on TSPLIB.
+- Try hard to prove lower bounds that would kill your own approach; a clear
+  barrier result is valuable.

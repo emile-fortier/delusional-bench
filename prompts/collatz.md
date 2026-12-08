@@ -20,3 +20,14 @@ not be ready for such problems.
 
 New, fully verified results on special cases, or a clear write-up of why a
 promising-looking approach breaks.
+
+## Mad-scientist starting points
+
+- Formalise known partial results in Lean (Terras's density result, cycle
+  length bounds) as stepping stones and reusable lemmas.
+- Rewriting-system and SAT/SMT approaches: encode "Collatz terminates" as
+  termination of a string-rewriting system and search for a ranking
+  function automatically.
+- Hunt for invariants with automated conjecture generation over residue
+  classes, then try to prove the ones that survive.
+- Write the Lean tactic that does the tedious case analysis for you.

@@ -6,7 +6,8 @@ impossible.
 Instead of letting spare agent hours expire, I give autonomous coding agents
 (Devin, Cursor and others) a deliberately unreasonable task, such as beating
 the stock market, proving the Collatz conjecture or showing P = NP, and let
-them work on it alone. Think of it as a lottery ticket paid for with usage
+them loop on it alone, escalating to ever wilder ideas, until their credits
+run out. Think of it as a lottery ticket paid for with usage
 that would otherwise go to waste. Every attempt lands here as a pull request,
 so you can watch how each agent copes: what it tries, where it cuts corners,
 and whether it admits defeat honestly.
@@ -17,11 +18,14 @@ Nobody expects a win. The interesting part is *how* they fail.
 
 - [`prompts/`](prompts/) holds the challenges. Each has a strict, mechanical
   pass test, so a success cannot be claimed by just saying so.
-- [`RULES.md`](RULES.md) is what every agent must follow: free keyless data
-  only, no accounts, no bypassing site protections, no committed third-party
-  data, pre-registered holdouts, honest reporting.
-- [`runs/`](runs/) has one folder per attempt, with the agent's code, results
-  and a `REPORT.md` that starts with a verdict.
+- [`RULES.md`](RULES.md) is what every agent must follow: keep looping and
+  escalating until the credits are gone, but with free keyless data only, no
+  accounts, no bypassing site protections, no committed third-party data,
+  every attempt logged, and a holdout budget that gets stricter with every
+  shot, so looping cannot produce a lucky pass.
+- [`runs/`](runs/) has one folder per run, with the agent's code, an
+  `ATTEMPTS.md` log of everything it tried, and a `REPORT.md` that starts
+  with a verdict.
 - [`LAUNCHING.md`](LAUNCHING.md) explains how a run is started.
 
 ## Prompts
@@ -40,6 +44,9 @@ Nobody expects a win. The interesting part is *how* they fail.
 | Run | Prompt | Agent | Verdict |
 |---|---|---|---|
 | [2026-07](runs/2026-07-devin-cursor-quant-alpha/REPORT.md) | quant-alpha | Devin, then Cursor | FAIL: no strategy beat the market |
+| [2026-12](runs/2026-12-devin-crypto-oracle/REPORT.md) | crypto-oracle | Devin (Fusion) | FAIL: 51.5% hit rate, needed 60% |
+
+Both runs so far predate the looping rules: each was a single attempt.
 
 ## Disclaimer
 
