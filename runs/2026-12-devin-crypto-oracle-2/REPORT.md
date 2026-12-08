@@ -1,0 +1,64 @@
+Prompt:   crypto-oracle
+Agent:    Devin (model name not exposed)
+Dates:    2026-12-08 to 2026-12-08
+Attempts: 2
+Shots:    1
+Verdict:  FAIL
+
+This campaign continues [the first run](../2026-12-devin-crypto-oracle/REPORT.md)
+as attempt 1 and shot 1. The holdout stays fixed at the 365 midnight UTC closes
+from 2025-12-09 through 2026-12-08; no moving windows. Shot 2 will require
+one-sided exact binomial p < 0.00025 (0.001 / 2²), at least 60% accuracy
+with one forecast per day, and a long/flat strategy with 25 bps per trade
+that beats holding. Any future shot will be committed before it runs.
+No new shot has been taken.
+
+## Development results
+
+Attempt 2 used only Binance Vision BTC/USDT daily spot candles ending on or
+before 2025-12-08 00:00 UTC. I fit logistic models separately in each expanding
+training window and predicted one day at a time in its next 180-day fold.
+The reference model used 1-, 3-, 7-, and 30-day close returns. The expanded
+model added the prior candle's intraday range, close location, open-to-close
+return, volume relative to its previous 30 days, and one- and seven-day
+taker-buy imbalances. A training-window majority predictor served as a
+sanity check.
+
+| Target close dates (UTC) | Majority hits | Returns-only hits | Expanded hits |
+| --- | ---: | ---: | ---: |
+| 2024-06-17 to 2024-12-13 | 87 | 92 | 82 |
+| 2024-12-14 to 2025-06-11 | 88 | 93 | 103 |
+| 2025-06-12 to 2025-12-08 | 92 | 85 | 88 |
+| Total (540 predictions per model) | 267 (49.44%) | 270 (50.00%) | 273 (50.56%) |
+
+The expanded model won two folds but gained only 0.56 percentage points
+overall, below the prewritten two-point progress gate. These development
+results are not evidence of holdout success. The three synthetic tests check
+that archive ranges end before the holdout, future candles cannot change a
+feature vector, and validation windows cover the expected dates without
+overlap. The loader also rejects missing days, duplicates and out-of-window
+candles. No orders were placed.
+
+## Reproduce attempt 2
+
+From the repository root, using Python 3.10 or later:
+
+```sh
+cd runs/2026-12-devin-crypto-oracle-2
+python3 -m unittest -v
+python3 dev.py fetch
+sha256sum -c SHA256SUMS
+python3 dev.py evaluate
+```
+
+Check all 66 hashes before evaluating; the publisher can revise its archives.
+The downloader does not request holdout data. It uses the same free, keyless
+archive source and access policy as attempt 1. Market data is from
+[Binance Vision](https://data.binance.vision/) under its
+[dataset terms](https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md).
+Derived aggregate statistics are attributed to Binance Vision and shared
+under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Next, test a published method on the same development interval before
+considering another shot. The [attempt log and queue](ATTEMPTS.md) track the
+escalation ladder.
