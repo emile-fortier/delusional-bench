@@ -1,0 +1,202 @@
+{
+ "probed_at_utc": "2026-07-26T13:11:22+00:00",
+ "probes": {
+  "coinbase_spot_recent": {
+   "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
+   "params": {
+    "granularity": 86400
+   },
+   "latency_s": 0.04,
+   "status": 200,
+   "extract": {
+    "n": 350,
+    "latest": "2026-07-26"
+   }
+  },
+  "coinbase_spot_depth": {
+   "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
+   "params": {
+    "granularity": 86400,
+    "start": "2015-07-20T00:00:00Z",
+    "end": "2015-08-20T00:00:00Z"
+   },
+   "latency_s": 0.044,
+   "status": 200,
+   "extract": {
+    "n": 32,
+    "earliest": "2015-07-20"
+   }
+  },
+  "kraken_spot_ohlc": {
+   "url": "https://api.kraken.com/0/public/OHLC",
+   "params": {
+    "pair": "XBTUSD",
+    "interval": 1440
+   },
+   "latency_s": 0.119,
+   "status": 200,
+   "extract": {
+    "n": 721
+   }
+  },
+  "kraken_spot_trades_depth": {
+   "url": "https://api.kraken.com/0/public/Trades",
+   "params": {
+    "pair": "XBTUSD",
+    "since": 0
+   },
+   "latency_s": 0.11,
+   "status": 200,
+   "extract": {
+    "first_trade": "2013-10-06"
+   }
+  },
+  "bitstamp_spot_depth": {
+   "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/",
+   "params": {
+    "step": 86400,
+    "limit": 5,
+    "start": 1315000000
+   },
+   "latency_s": 0.458,
+   "status": 200,
+   "extract": {
+    "earliest": "2011-09-02"
+   }
+  },
+  "bitfinex_spot_depth": {
+   "url": "https://api-pub.bitfinex.com/v2/candles/trade:1D:tBTCUSD/hist",
+   "params": {
+    "limit": 5,
+    "start": 0,
+    "sort": 1
+   },
+   "latency_s": 0.177,
+   "status": 200,
+   "extract": {
+    "earliest": "2013-03-31"
+   }
+  },
+  "gemini_spot": {
+   "url": "https://api.gemini.com/v2/candles/btcusd/1day",
+   "params": null,
+   "latency_s": 0.046,
+   "status": 200,
+   "extract": {
+    "n": 364,
+    "earliest": "2025-07-27"
+   }
+  },
+  "binance_spot": {
+   "url": "https://api.binance.com/api/v3/klines",
+   "params": {
+    "symbol": "BTCUSDT",
+    "interval": "1d",
+    "limit": 5
+   },
+   "latency_s": 0.028,
+   "status": 451,
+   "body_head": "{\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.bin"
+  },
+  "okx_spot": {
+   "url": "https://www.okx.com/api/v5/market/candles",
+   "params": {
+    "instId": "BTC-USDT",
+    "bar": "1D",
+    "limit": "5"
+   },
+   "latency_s": 0.277,
+   "status": 200,
+   "extract": {
+    "code": "0",
+    "n": 5
+   }
+  },
+  "bybit_spot": {
+   "url": "https://api.bybit.com/v5/market/kline",
+   "params": {
+    "category": "spot",
+    "symbol": "BTCUSDT",
+    "interval": "D",
+    "limit": "5"
+   },
+   "latency_s": 0.025,
+   "status": 403,
+   "body_head": "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+  },
+  "kraken_futures_tickers": {
+   "url": "https://futures.kraken.com/derivatives/api/v3/tickers",
+   "params": null,
+   "latency_s": 0.149,
+   "status": 200,
+   "extract": {
+    "n": 296
+   }
+  },
+  "kraken_futures_funding_hist": {
+   "url": "https://futures.kraken.com/derivatives/api/v4/historicalfundingrates",
+   "params": {
+    "symbol": "PF_XBTUSD"
+   },
+   "latency_s": 0.461,
+   "status": 200,
+   "extract": {
+    "n": 9070,
+    "first": "2025-07-13T08:00:00Z",
+    "last": "2026-07-26T14:00:00Z"
+   }
+  },
+  "deribit_funding_hist": {
+   "url": "https://www.deribit.com/api/v2/public/get_funding_rate_history",
+   "params": {
+    "instrument_name": "BTC-PERPETUAL",
+    "start_timestamp": 1569888000000,
+    "end_timestamp": 1572480000000
+   },
+   "latency_s": 0.486,
+   "status": 200,
+   "extract": {
+    "n": 720
+   }
+  },
+  "binance_futures_funding": {
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate",
+   "params": {
+    "symbol": "BTCUSDT",
+    "limit": 5
+   },
+   "latency_s": 0.032,
+   "status": 451,
+   "body_head": "{\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.bin"
+  },
+  "coinmetrics_community": {
+   "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics",
+   "params": {
+    "assets": "btc",
+    "metrics": "ReferenceRateUSD",
+    "frequency": "1d",
+    "page_size": 5,
+    "start_time": "2011-01-01"
+   },
+   "latency_s": 0.308,
+   "status": 200,
+   "extract": {
+    "n": 5,
+    "earliest": "2026-07-22T00:00:00.000000000Z"
+   }
+  },
+  "coingecko_keyless": {
+   "url": "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart",
+   "params": {
+    "vs_currency": "usd",
+    "days": "365",
+    "interval": "daily"
+   },
+   "latency_s": 0.036,
+   "status": 200,
+   "extract": {
+    "n": 366
+   }
+  }
+ }
+}

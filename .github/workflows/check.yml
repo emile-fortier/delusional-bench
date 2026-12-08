@@ -1,0 +1,22 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Enforce RULES.md
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MAINTENANCE: ${{ contains(github.event.pull_request.labels.*.name, 'maintenance') }}
+        run: bash .github/scripts/check.sh

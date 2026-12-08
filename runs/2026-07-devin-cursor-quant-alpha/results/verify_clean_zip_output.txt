@@ -1,0 +1,21 @@
+== no git repository: copying project into /tmp/tmp.LdRjCXpsiW/clean ==
+== uv sync (pinned lockfile) ==
+== offline ingest from frozen cache ==
+/tmp/tmp.LdRjCXpsiW/clean/scripts/ingest.py:130: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  mv = pd.concat([mkt, spr], axis=1).dropna()
+== snapshot integrity ==
+OK: 79 raw + 7 parquet files match the manifest
+== test suite ==
+.....................                                                    [100%]
+21 passed in 2.02s
+== replaying phases 3-5 offline ==
+== comparing results byte-for-byte ==
+  OK   data_quality.json
+  OK   data_manifest.json
+  OK   trial_registry.json
+  OK   phase3_backtests.json
+  OK   phase4_ml.json
+  OK   ml_selected_config.json
+  OK   holdout_preregistration.json
+  OK   holdout_results.json
+clean-environment verification PASSED

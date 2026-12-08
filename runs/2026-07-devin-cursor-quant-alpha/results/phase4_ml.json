@@ -1,0 +1,226 @@
+{
+ "lgbm_all_g0": {
+  "params": {
+   "num_leaves": 15,
+   "learning_rate": 0.03,
+   "n_estimators": 300,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "feature_set": "all",
+   "top_n": 10,
+   "cost_bps": 5.0
+  },
+  "validation": {
+   "n_days": 734,
+   "start": "2020-02-04",
+   "end": "2022-12-30",
+   "ann_return": 0.15348591707950665,
+   "ann_vol": 0.2626215915379211,
+   "sharpe": 0.6542843245252296,
+   "max_drawdown": -0.36704729279078685,
+   "skew": -0.918407588191351,
+   "kurtosis": 10.529812796848264,
+   "hit_rate": 0.5449591280653951,
+   "ann_turnover": 17.86271743325067,
+   "ann_cost_drag": 0.008931358716625334
+  }
+ },
+ "lgbm_all_g1": {
+  "params": {
+   "num_leaves": 15,
+   "learning_rate": 0.1,
+   "n_estimators": 300,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "feature_set": "all",
+   "top_n": 10,
+   "cost_bps": 5.0
+  },
+  "validation": {
+   "n_days": 734,
+   "start": "2020-02-04",
+   "end": "2022-12-30",
+   "ann_return": 0.172705260301939,
+   "ann_vol": 0.26245917414006353,
+   "sharpe": 0.7169921570021056,
+   "max_drawdown": -0.3276260737801977,
+   "skew": -0.5889969903271064,
+   "kurtosis": 7.950197946608767,
+   "hit_rate": 0.5408719346049047,
+   "ann_turnover": 19.133727636173155,
+   "ann_cost_drag": 0.00956686381808658
+  }
+ },
+ "lgbm_all_g2": {
+  "params": {
+   "num_leaves": 31,
+   "learning_rate": 0.03,
+   "n_estimators": 300,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "feature_set": "all",
+   "top_n": 10,
+   "cost_bps": 5.0
+  },
+  "validation": {
+   "n_days": 734,
+   "start": "2020-02-04",
+   "end": "2022-12-30",
+   "ann_return": 0.1428498584956015,
+   "ann_vol": 0.2639692025774817,
+   "sharpe": 0.617042714467719,
+   "max_drawdown": -0.3426424111183326,
+   "skew": -0.7991949209437982,
+   "kurtosis": 10.070452683368952,
+   "hit_rate": 0.553133514986376,
+   "ann_turnover": 18.341166431587943,
+   "ann_cost_drag": 0.00917058321579397
+  }
+ },
+ "lgbm_all_g3": {
+  "params": {
+   "num_leaves": 31,
+   "learning_rate": 0.1,
+   "n_estimators": 300,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "feature_set": "all",
+   "top_n": 10,
+   "cost_bps": 5.0
+  },
+  "validation": {
+   "n_days": 734,
+   "start": "2020-02-04",
+   "end": "2022-12-30",
+   "ann_return": 0.20788392482803486,
+   "ann_vol": 0.2649150057966586,
+   "sharpe": 0.8248133286869409,
+   "max_drawdown": -0.3593484053893832,
+   "skew": -0.8462709720326287,
+   "kurtosis": 9.726933053295799,
+   "hit_rate": 0.5504087193460491,
+   "ann_turnover": 18.78457739828942,
+   "ann_cost_drag": 0.009392288699144711
+  }
+ },
+ "lgbm_price_only_g0": {
+  "params": {
+   "num_leaves": 15,
+   "learning_rate": 0.03,
+   "n_estimators": 300,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "feature_set": "price_only",
+   "top_n": 10,
+   "cost_bps": 5.0
+  },
+  "validation": {
+   "n_days": 734,
+   "start": "2020-02-04",
+   "end": "2022-12-30",
+   "ann_return": 0.19710344913804323,
+   "ann_vol": 0.2775720085466224,
+   "sharpe": 0.7671340988892421,
+   "max_drawdown": -0.3905368020095049,
+   "skew": -0.6337425996243314,
+   "kurtosis": 10.571635209337556,
+   "hit_rate": 0.5572207084468664,
+   "ann_turnover": 17.662640373600436,
+   "ann_cost_drag": 0.00883132018680022
+  }
+ },
+ "lgbm_price_only_g1": {
+  "params": {
+   "num_leaves": 15,
+   "learning_rate": 0.1,
+   "n_estimators": 300,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "feature_set": "price_only",
+   "top_n": 10,
+   "cost_bps": 5.0
+  },
+  "validation": {
+   "n_days": 734,
+   "start": "2020-02-04",
+   "end": "2022-12-30",
+   "ann_return": 0.16599338916211437,
+   "ann_vol": 0.278876785714773,
+   "sharpe": 0.6705237554353229,
+   "max_drawdown": -0.39103986957968284,
+   "skew": -0.6988380433385072,
+   "kurtosis": 9.901471501454655,
+   "hit_rate": 0.5408719346049047,
+   "ann_turnover": 18.69970749023133,
+   "ann_cost_drag": 0.009349853745115665
+  }
+ },
+ "lgbm_price_only_g2": {
+  "params": {
+   "num_leaves": 31,
+   "learning_rate": 0.03,
+   "n_estimators": 300,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "feature_set": "price_only",
+   "top_n": 10,
+   "cost_bps": 5.0
+  },
+  "validation": {
+   "n_days": 734,
+   "start": "2020-02-04",
+   "end": "2022-12-30",
+   "ann_return": 0.1552020806541199,
+   "ann_vol": 0.2791698463184479,
+   "sharpe": 0.6369675334562569,
+   "max_drawdown": -0.39979184885370667,
+   "skew": -0.7964649857484818,
+   "kurtosis": 10.619773008489268,
+   "hit_rate": 0.5490463215258855,
+   "ann_turnover": 18.217981757520917,
+   "ann_cost_drag": 0.009108990878760458
+  }
+ },
+ "lgbm_price_only_g3": {
+  "params": {
+   "num_leaves": 31,
+   "learning_rate": 0.1,
+   "n_estimators": 300,
+   "min_child_samples": 100,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "feature_set": "price_only",
+   "top_n": 10,
+   "cost_bps": 5.0
+  },
+  "validation": {
+   "n_days": 734,
+   "start": "2020-02-04",
+   "end": "2022-12-30",
+   "ann_return": 0.1636413100249261,
+   "ann_vol": 0.273745259227576,
+   "sharpe": 0.6704694888445791,
+   "max_drawdown": -0.39005591466069556,
+   "skew": -0.6932601170881448,
+   "kurtosis": 11.167798491007478,
+   "hit_rate": 0.5408719346049047,
+   "ann_turnover": 19.52070172591281,
+   "ann_cost_drag": 0.009760350862956407
+  }
+ }
+}

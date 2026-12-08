@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Private data may never enter the canonical Phase 2 repository. Snapshots
+# live OUTSIDE this repository and are referenced only via SNAPSHOT_DIR
+# (DATA_CONTRACT.md SS5). These patterns are defense-in-depth; the release
+# scanner (tools/release_scan.py) fail-closes on them regardless.
+snapshots/
+private_snapshots/
+private_data/
+data/
+*.sqlite
+*.db

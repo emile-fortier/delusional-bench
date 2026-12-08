@@ -1,0 +1,305 @@
+{
+  "fred:DGS2": {
+    "rows": 13083,
+    "first": "1976-06-01",
+    "last": "2026-07-23",
+    "missing_vals": 0,
+    "summary": " 13083 rows  1976-06-01 -> 2026-07-23",
+    "latency_s": 0.078,
+    "ok": true
+  },
+  "fred:DGS10": {
+    "rows": 16843,
+    "first": "1962-01-02",
+    "last": "2026-07-23",
+    "missing_vals": 0,
+    "summary": " 16843 rows  1962-01-02 -> 2026-07-23",
+    "latency_s": 0.034,
+    "ok": true
+  },
+  "fred:DGS30": {
+    "rows": 12898,
+    "first": "1977-02-15",
+    "last": "2026-07-23",
+    "missing_vals": 0,
+    "summary": " 12898 rows  1977-02-15 -> 2026-07-23",
+    "latency_s": 0.039,
+    "ok": true
+  },
+  "fred:T10Y2Y": {
+    "rows": 13084,
+    "first": "1976-06-01",
+    "last": "2026-07-24",
+    "missing_vals": 0,
+    "summary": " 13084 rows  1976-06-01 -> 2026-07-24",
+    "latency_s": 0.028,
+    "ok": true
+  },
+  "fred:DTB3": {
+    "rows": 18929,
+    "first": "1954-01-04",
+    "last": "2026-07-23",
+    "missing_vals": 0,
+    "summary": " 18929 rows  1954-01-04 -> 2026-07-23",
+    "latency_s": 0.064,
+    "ok": true
+  },
+  "fred:BAMLH0A0HYM2": {
+    "rows": 795,
+    "first": "2023-07-25",
+    "last": "2026-07-23",
+    "missing_vals": 0,
+    "summary": "   795 rows  2023-07-25 -> 2026-07-23",
+    "latency_s": 0.041,
+    "ok": true
+  },
+  "fred:BAMLC0A0CM": {
+    "rows": 795,
+    "first": "2023-07-25",
+    "last": "2026-07-23",
+    "missing_vals": 0,
+    "summary": "   795 rows  2023-07-25 -> 2026-07-23",
+    "latency_s": 0.035,
+    "ok": true
+  },
+  "fred:SP500": {
+    "rows": 2610,
+    "first": "2016-07-25",
+    "last": "2026-07-24",
+    "missing_vals": 0,
+    "summary": "  2610 rows  2016-07-25 -> 2026-07-24",
+    "latency_s": 0.028,
+    "ok": true
+  },
+  "fred:NASDAQCOM": {
+    "rows": 14471,
+    "first": "1971-02-05",
+    "last": "2026-07-24",
+    "missing_vals": 0,
+    "summary": " 14471 rows  1971-02-05 -> 2026-07-24",
+    "latency_s": 0.053,
+    "ok": true
+  },
+  "fred:DJIA": {
+    "rows": 2610,
+    "first": "2016-07-25",
+    "last": "2026-07-24",
+    "missing_vals": 0,
+    "summary": "  2610 rows  2016-07-25 -> 2026-07-24",
+    "latency_s": 0.042,
+    "ok": true
+  },
+  "fred:WILL5000INDFC": {
+    "ok": false,
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=WILL5000INDFC",
+    "latency_s": 0.164
+  },
+  "fred:VIXCLS": {
+    "rows": 9538,
+    "first": "1990-01-02",
+    "last": "2026-07-23",
+    "missing_vals": 0,
+    "summary": "  9538 rows  1990-01-02 -> 2026-07-23",
+    "latency_s": 0.023,
+    "ok": true
+  },
+  "fred:DCOILWTICO": {
+    "rows": 10578,
+    "first": "1986-01-02",
+    "last": "2026-07-20",
+    "missing_vals": 0,
+    "summary": " 10578 rows  1986-01-02 -> 2026-07-20",
+    "latency_s": 0.036,
+    "ok": true
+  },
+  "fred:DTWEXBGS": {
+    "rows": 5360,
+    "first": "2006-01-02",
+    "last": "2026-07-17",
+    "missing_vals": 0,
+    "summary": "  5360 rows  2006-01-02 -> 2026-07-17",
+    "latency_s": 0.037,
+    "ok": true
+  },
+  "fred:GOLDPMGBD228NLBM": {
+    "ok": false,
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=GOLDPMGBD228NLBM",
+    "latency_s": 0.164
+  },
+  "fred:DEXUSEU": {
+    "rows": 7185,
+    "first": "1999-01-04",
+    "last": "2026-07-17",
+    "missing_vals": 0,
+    "summary": "  7185 rows  1999-01-04 -> 2026-07-17",
+    "latency_s": 0.034,
+    "ok": true
+  },
+  "fred:DEXJPUS": {
+    "rows": 14490,
+    "first": "1971-01-04",
+    "last": "2026-07-17",
+    "missing_vals": 0,
+    "summary": " 14490 rows  1971-01-04 -> 2026-07-17",
+    "latency_s": 0.05,
+    "ok": true
+  },
+  "fred:DEXUSUK": {
+    "rows": 14490,
+    "first": "1971-01-04",
+    "last": "2026-07-17",
+    "missing_vals": 0,
+    "summary": " 14490 rows  1971-01-04 -> 2026-07-17",
+    "latency_s": 0.12,
+    "ok": true
+  },
+  "fred:DEXCAUS": {
+    "rows": 14490,
+    "first": "1971-01-04",
+    "last": "2026-07-17",
+    "missing_vals": 0,
+    "summary": " 14490 rows  1971-01-04 -> 2026-07-17",
+    "latency_s": 0.075,
+    "ok": true
+  },
+  "fred:DEXSZUS": {
+    "rows": 14490,
+    "first": "1971-01-04",
+    "last": "2026-07-17",
+    "missing_vals": 0,
+    "summary": " 14490 rows  1971-01-04 -> 2026-07-17",
+    "latency_s": 0.045,
+    "ok": true
+  },
+  "fred:DEXUSAL": {
+    "rows": 14490,
+    "first": "1971-01-04",
+    "last": "2026-07-17",
+    "missing_vals": 0,
+    "summary": " 14490 rows  1971-01-04 -> 2026-07-17",
+    "latency_s": 0.043,
+    "ok": true
+  },
+  "fred:UNRATE": {
+    "rows": 942,
+    "first": "1948-01-01",
+    "last": "2026-06-01",
+    "missing_vals": 0,
+    "summary": "   942 rows  1948-01-01 -> 2026-06-01",
+    "latency_s": 0.019,
+    "ok": true
+  },
+  "fred:CPIAUCSL": {
+    "rows": 954,
+    "first": "1947-01-01",
+    "last": "2026-06-01",
+    "missing_vals": 0,
+    "summary": "   954 rows  1947-01-01 -> 2026-06-01",
+    "latency_s": 0.017,
+    "ok": true
+  },
+  "french:factors_daily": {
+    "rows": 26253,
+    "first": "19260701",
+    "last": "20260529",
+    "zip_kb": 173,
+    "summary": " 26253 rows  19260701 -> 20260529",
+    "latency_s": 0.323,
+    "ok": true
+  },
+  "french:mom_daily": {
+    "rows": 26152,
+    "first": "19261103",
+    "last": "20260529",
+    "zip_kb": 87,
+    "summary": " 26152 rows  19261103 -> 20260529",
+    "latency_s": 0.068,
+    "ok": true
+  },
+  "french:49industry_daily": {
+    "rows": 52506,
+    "first": "19260701",
+    "last": "20260529",
+    "zip_kb": 4087,
+    "summary": " 52506 rows  19260701 -> 20260529",
+    "latency_s": 1.087,
+    "ok": true
+  },
+  "french:5factors_daily": {
+    "rows": 15833,
+    "first": "19630701",
+    "last": "20260529",
+    "zip_kb": 146,
+    "summary": " 15833 rows  19630701 -> 20260529",
+    "latency_s": 0.073,
+    "ok": true
+  },
+  "coinbase:products": {
+    "n_products": 831,
+    "n_usd_online": 402,
+    "summary": "831 products, 402 online USD pairs",
+    "latency_s": 0.115,
+    "ok": true
+  },
+  "coinbase:BTC-USD_2015": {
+    "rows": 276,
+    "first": "2015-07-20",
+    "last": "2016-04-20",
+    "summary": "   276 rows  2015-07-20 -> 2016-04-20  (earliest era)",
+    "latency_s": 0.073,
+    "ok": true
+  },
+  "coinbase:BTC-USD_recent": {
+    "rows": 56,
+    "first": "2026-06-01",
+    "last": "2026-07-26",
+    "summary": "    56 rows  2026-06-01 -> 2026-07-26  (freshness)",
+    "latency_s": 0.053,
+    "ok": true
+  },
+  "coinbase:ETH-USD_2016": {
+    "rows": 272,
+    "first": "2016-05-18",
+    "last": "2017-02-15",
+    "summary": "   272 rows  2016-05-18 -> 2017-02-15  (earliest era)",
+    "latency_s": 0.063,
+    "ok": true
+  },
+  "kraken:XBTUSD": {
+    "rows": 721,
+    "first": "2024-08-05",
+    "last": "2026-07-26",
+    "summary": "   721 rows  2024-08-05 -> 2026-07-26 (720-cap)",
+    "latency_s": 0.287,
+    "ok": true
+  },
+  "kraken:ETHUSD": {
+    "rows": 721,
+    "first": "2024-08-05",
+    "last": "2026-07-26",
+    "summary": "   721 rows  2024-08-05 -> 2026-07-26 (720-cap)",
+    "latency_s": 0.135,
+    "ok": true
+  },
+  "binance:BTCUSDT_klines": {
+    "rows": 1000,
+    "first": "2017-08-17",
+    "last": "2020-05-12",
+    "summary": "  1000 rows  2017-08-17 -> 2020-05-12 (first page)",
+    "latency_s": 0.38,
+    "ok": true
+  },
+  "cboe:VIX_History": {
+    "rows": 9236,
+    "first": "01/02/1990",
+    "last": "07/24/2026",
+    "summary": "  9236 rows  01/02/1990 -> 07/24/2026",
+    "latency_s": 0.231,
+    "ok": true
+  },
+  "stooq:spy.us": {
+    "ok": false,
+    "error": "RuntimeError: blocked: HTTP 404, body starts: '<meta charset=utf-8><title>Stooq</title><center style=font-family:arial;margin-top:50px><p><a href=/><img src=//static.s'",
+    "latency_s": 0.496
+  }
+}

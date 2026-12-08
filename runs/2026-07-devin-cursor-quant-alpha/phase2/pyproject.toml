@@ -1,0 +1,8 @@
+[project]
+name = "phase2"
+version = "0.1.0"
+description = "Phase 2 trading research: specification and data qualification (Phase 2A)"
+requires-python = ">=3.13"
+dependencies = [
+    "requests>=2.34.2",
+]

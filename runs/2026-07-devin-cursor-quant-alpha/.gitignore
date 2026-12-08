@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/parquet/
+# PHASE 1 LEGACY ONLY: data/raw/ in this repository belongs to the archived
+# Phase 1 project (results/data_manifest.json pins it for Phase 1 reruns).
+# It is PRIVATE and must never be included in any Phase 2 distributable
+# artifact. Phase 2 packaging is governed by phase2/DATA_CONTRACT.md SS2/SS5
+# (private snapshots, hash-manifest-only publication) and is enforced by
+# phase2/tools/release_scan.py: Phase 2 archives are built exclusively from
+# the phase2/ tree and scanned before release.
+
+# delusional-bench: raw downloads are fetched live, never committed
+data/

@@ -1,0 +1,60 @@
+{
+ "note": "Phase 5 runs exactly these, once, on holdout 2023-01-01+.",
+ "strategies": [
+  {
+   "name": "industries_tsmom_voltgt",
+   "kind": "rule",
+   "params": {
+    "lookback": 252,
+    "skip": 21,
+    "vol_window": 63,
+    "target_vol": 0.1,
+    "freq": "M"
+   }
+  },
+  {
+   "name": "industries_xsec_mom_top10",
+   "kind": "rule",
+   "params": {
+    "lookback": 252,
+    "skip": 21,
+    "top_n": 10,
+    "vol_window": 63,
+    "freq": "M"
+   }
+  },
+  {
+   "name": "crypto_tsmom_voltgt",
+   "kind": "rule_crypto",
+   "params": {
+    "lookback": 90,
+    "skip": 7,
+    "vol_window": 30,
+    "target_vol": 0.3,
+    "freq": "W"
+   }
+  },
+  {
+   "name": "lgbm_all_g3",
+   "kind": "ml",
+   "params": {
+    "num_leaves": 31,
+    "learning_rate": 0.1,
+    "n_estimators": 300,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "feature_set": "all",
+    "top_n": 10,
+    "cost_bps": 5.0
+   }
+  }
+ ],
+ "baselines": [
+  "market_buyhold",
+  "sixty_forty_constmix",
+  "industries_equal_weight",
+  "btc_buyhold"
+ ]
+}

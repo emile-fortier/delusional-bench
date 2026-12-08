@@ -1,0 +1,30 @@
+{
+ "name": "lgbm_all_g3",
+ "params": {
+  "num_leaves": 31,
+  "learning_rate": 0.1,
+  "n_estimators": 300,
+  "min_child_samples": 100,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "feature_set": "all",
+  "top_n": 10,
+  "cost_bps": 5.0
+ },
+ "validation": {
+  "n_days": 734,
+  "start": "2020-02-04",
+  "end": "2022-12-30",
+  "ann_return": 0.20788392482803486,
+  "ann_vol": 0.2649150057966586,
+  "sharpe": 0.8248133286869409,
+  "max_drawdown": -0.3593484053893832,
+  "skew": -0.8462709720326287,
+  "kurtosis": 9.726933053295799,
+  "hit_rate": 0.5504087193460491,
+  "ann_turnover": 18.78457739828942,
+  "ann_cost_drag": 0.009392288699144711
+ },
+ "selection_rule": "selected purely on net validation Sharpe among 8 pre-registered configs"
+}

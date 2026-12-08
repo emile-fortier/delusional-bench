@@ -1,0 +1,8 @@
+# Downloaded third-party data is never committed (see RULES.md)
+data/
+*.parquet
+.venv/
+__pycache__/
+*.pyc
+.coverage
+.DS_Store

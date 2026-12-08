@@ -1,0 +1,360 @@
+{
+ "raw": {
+  "data/raw/cboe/VIX_History.csv": {
+   "sha256": "6967c50995d88c7b5ed20c0a6a38792099b33dda3b440408129721094a81a2a0",
+   "bytes": 470779
+  },
+  "data/raw/coinbase/BTC-USD_2015-07-21_2016-05-15.json": {
+   "sha256": "bf44e2617aad969fdba428af8603589af2df5ea03ad35c87d11bb2b6b4493572",
+   "bytes": 16048
+  },
+  "data/raw/coinbase/BTC-USD_2016-05-15_2017-03-10.json": {
+   "sha256": "738ff634e57a4dd42373b50a28d8947f87c243703da0c2415eb762e4426abdbd",
+   "bytes": 16050
+  },
+  "data/raw/coinbase/BTC-USD_2017-03-10_2018-01-03.json": {
+   "sha256": "0a5340acff29227f3b59c8d9d061735cc2519fb9ec3fb812250a90499a06d5f5",
+   "bytes": 16948
+  },
+  "data/raw/coinbase/BTC-USD_2018-01-03_2018-10-29.json": {
+   "sha256": "dd901ed12c6d795bd5ba5e560b04e0f1a15adb21acc47a2de1b93d4ba7a5af7b",
+   "bytes": 16766
+  },
+  "data/raw/coinbase/BTC-USD_2018-10-29_2019-08-24.json": {
+   "sha256": "e06a6525bf559a52b78d595c21263476136195f83f8d082e85b04d1c66c8568e",
+   "bytes": 17219
+  },
+  "data/raw/coinbase/BTC-USD_2019-08-24_2020-06-18.json": {
+   "sha256": "9cd7feb785ed6b07a6c0c9e9027529f930c043a66608893acffbe3efc486bfeb",
+   "bytes": 17094
+  },
+  "data/raw/coinbase/BTC-USD_2020-06-18_2021-04-13.json": {
+   "sha256": "3226cfc1597d103a365793de207cfd0336e94d9b6dc40823ea5d180759e2234e",
+   "bytes": 18008
+  },
+  "data/raw/coinbase/BTC-USD_2021-04-13_2022-02-06.json": {
+   "sha256": "4b197e20f072230dc7d98ba5f8ad0843d34f2517e2af41b129294245ffb742fc",
+   "bytes": 18394
+  },
+  "data/raw/coinbase/BTC-USD_2022-02-06_2022-12-02.json": {
+   "sha256": "19c3bc3fa5a4d7791174169509f3a8c3d404eae078b6613ebf31f59dfb830d59",
+   "bytes": 18542
+  },
+  "data/raw/coinbase/BTC-USD_2022-12-02_2023-09-27.json": {
+   "sha256": "fea57e90fef5ec48cae7d9838c0d68c8c6d1dcc14e76855f7eda75f544a4c5c0",
+   "bytes": 18624
+  },
+  "data/raw/coinbase/BTC-USD_2023-09-27_2024-07-22.json": {
+   "sha256": "4be8425d56f9bdb3a5fdf2c8fbf6144db4fb8ca8210e08e96c148f356cb17a48",
+   "bytes": 18546
+  },
+  "data/raw/coinbase/BTC-USD_2024-07-22_2025-05-17.json": {
+   "sha256": "e5dfb99d83ff6ec4a08d3a659b1a54e446812f1b2b1abc2b5dff016289f0b377",
+   "bytes": 18655
+  },
+  "data/raw/coinbase/BTC-USD_2025-05-17_2026-03-12.json": {
+   "sha256": "cda91eca3d94d51d7333a95090c20c36da43d48df9e22c27475ce84a22b2d95a",
+   "bytes": 18995
+  },
+  "data/raw/coinbase/BTC-USD_2026-03-12_2026-07-26.json": {
+   "sha256": "f0278687ab4305987b7626ee5af35e306c84ccc1010d5bf9ead7c93c8811f12e",
+   "bytes": 8411
+  },
+  "data/raw/coinbase/ETH-USD_2016-05-19_2017-03-14.json": {
+   "sha256": "5db1ccf55124d71aa5366c09769ba20849cbd110db2a4c499a161512c7086f30",
+   "bytes": 15034
+  },
+  "data/raw/coinbase/ETH-USD_2017-03-14_2018-01-07.json": {
+   "sha256": "227e11a37f2981a92136460f050022eda5e07f0a75652cb32b5e2e29dd1d6bb0",
+   "bytes": 16060
+  },
+  "data/raw/coinbase/ETH-USD_2018-01-07_2018-11-02.json": {
+   "sha256": "84788d01a64bec6a9b10d3f5b8e5da652152d1a5588fc2fba708f28d562bcfd1",
+   "bytes": 16239
+  },
+  "data/raw/coinbase/ETH-USD_2018-11-02_2019-08-28.json": {
+   "sha256": "c80cf2db03a2dc6547cb14d1f224cd25894b42c86ae98a504ad0b932717dc9c5",
+   "bytes": 16497
+  },
+  "data/raw/coinbase/ETH-USD_2019-08-28_2020-06-22.json": {
+   "sha256": "9202317067c6714f2bb130eed709a97370fc4018bc0dcceb2517adc51877b231",
+   "bytes": 16539
+  },
+  "data/raw/coinbase/ETH-USD_2020-06-22_2021-04-17.json": {
+   "sha256": "ce8fc8e5e8f6292ee29f49dc0742644e82a0ace381c17ac5a51e071fabef577e",
+   "bytes": 16973
+  },
+  "data/raw/coinbase/ETH-USD_2021-04-17_2022-02-10.json": {
+   "sha256": "ca32188b21f820f899c6f47cf1954893b1065354f557ae64bffd11a0e502a08b",
+   "bytes": 17675
+  },
+  "data/raw/coinbase/ETH-USD_2022-02-10_2022-12-06.json": {
+   "sha256": "6a599cc6af7b108cc820213e6a3d86cd1867431b93e5adff32d1eee7216af017",
+   "bytes": 17904
+  },
+  "data/raw/coinbase/ETH-USD_2022-12-06_2023-10-01.json": {
+   "sha256": "64e00eca22abd5d88fc802d6616caf085ea349c61d08c5516fa0140be7acfb93",
+   "bytes": 17837
+  },
+  "data/raw/coinbase/ETH-USD_2023-10-01_2024-07-26.json": {
+   "sha256": "cced4d60547ce623ed5d6585f236e654318560de37a25e3ebedce08d19b5d39b",
+   "bytes": 17814
+  },
+  "data/raw/coinbase/ETH-USD_2024-07-26_2025-05-21.json": {
+   "sha256": "569006f8989078a30a446a8b7348ce25a63302eeb3348db49b1ce4f067c9520a",
+   "bytes": 17808
+  },
+  "data/raw/coinbase/ETH-USD_2025-05-21_2026-03-16.json": {
+   "sha256": "3fde00ec41b8cd40a6599be07f375d6624c2c5837a24d84342a1f8f1209e901c",
+   "bytes": 17765
+  },
+  "data/raw/coinbase/ETH-USD_2026-03-16_2026-07-26.json": {
+   "sha256": "e63dc97e03c03b493242aca25c13055afa90265aa60e9d1dc05593675d2f1cd9",
+   "bytes": 7883
+  },
+  "data/raw/coinbase/LTC-USD_2016-08-18_2017-06-13.json": {
+   "sha256": "1314087bfa51c5e21e1dad57936c17b8f1b4eb8697b8c8b5f7d61a3b65186618",
+   "bytes": 14086
+  },
+  "data/raw/coinbase/LTC-USD_2017-06-13_2018-04-08.json": {
+   "sha256": "3ac34cccfd52011ceb0cbbe9eceab20463ea00857b1cb35f76cbf40a3198babd",
+   "bytes": 15911
+  },
+  "data/raw/coinbase/LTC-USD_2018-04-08_2019-02-01.json": {
+   "sha256": "a9e8dd10191612161cd1d19815683748658259d4a4dee7165e1674d064d27fe8",
+   "bytes": 15769
+  },
+  "data/raw/coinbase/LTC-USD_2019-02-01_2019-11-27.json": {
+   "sha256": "dcf20877bc9fd08386eb8a6c88d4765b27de35a112f158ed797eb782e086884a",
+   "bytes": 15741
+  },
+  "data/raw/coinbase/LTC-USD_2019-11-27_2020-09-21.json": {
+   "sha256": "6fa5edb12995a093cec51ce969af440ea59a26cc3729bbfb63431c40756e9c4e",
+   "bytes": 15572
+  },
+  "data/raw/coinbase/LTC-USD_2020-09-21_2021-07-17.json": {
+   "sha256": "6e0ec0496871912e83b6dad8dc0ee4d72a526ae46ac6147d7bd4c700c12293a1",
+   "bytes": 16395
+  },
+  "data/raw/coinbase/LTC-USD_2021-07-17_2022-05-12.json": {
+   "sha256": "8f8e1354e30af4859428bea31a39cfbd2e6c9f899c3927ff2c80c216e964eb99",
+   "bytes": 16759
+  },
+  "data/raw/coinbase/LTC-USD_2022-05-12_2023-03-07.json": {
+   "sha256": "803198b41f363c682d23b13ff21bf0e6cf2e2c1735730d157e9de5565f24216a",
+   "bytes": 15717
+  },
+  "data/raw/coinbase/LTC-USD_2023-03-07_2023-12-31.json": {
+   "sha256": "8883fa730858ebadd5754375971c14d7822e302cf04ca9c5f486931ea4a38e05",
+   "bytes": 15703
+  },
+  "data/raw/coinbase/LTC-USD_2023-12-31_2024-10-25.json": {
+   "sha256": "79209786a560bb5354d828e61a2d499ec025f92225c035e4a2ca567448424295",
+   "bytes": 15653
+  },
+  "data/raw/coinbase/LTC-USD_2024-10-25_2025-08-20.json": {
+   "sha256": "c9d6eac7c9fdf947b8814374b56ae962404b70036727d1879678ea5fa75de0e8",
+   "bytes": 16193
+  },
+  "data/raw/coinbase/LTC-USD_2025-08-20_2026-06-15.json": {
+   "sha256": "acc50c8b046518ae572614a7ffd37791c538e1797d8889ddd032cc936934dc17",
+   "bytes": 15869
+  },
+  "data/raw/coinbase/LTC-USD_2026-06-15_2026-07-26.json": {
+   "sha256": "bb9518f486782f71f548cfe541f4b4a1fc8f070a492dc1fef2e34922e206673c",
+   "bytes": 2206
+  },
+  "data/raw/coinbase/PAXG-USD_2020-03-05_2020-12-29.json": {
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  "data/raw/coinbase/PAXG-USD_2020-12-29_2021-10-24.json": {
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  "data/raw/coinbase/PAXG-USD_2021-10-24_2022-08-19.json": {
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  "data/raw/coinbase/PAXG-USD_2022-08-19_2023-06-14.json": {
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  "data/raw/coinbase/PAXG-USD_2023-06-14_2024-04-08.json": {
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  "data/raw/coinbase/PAXG-USD_2024-04-08_2025-02-01.json": {
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  "data/raw/coinbase/PAXG-USD_2025-02-01_2025-11-27.json": {
+   "sha256": "b77da22dcc7d4cbdc9f9147e1319748211d698a4fa46e65dee040d91b6e8513f",
+   "bytes": 10842
+  },
+  "data/raw/coinbase/PAXG-USD_2025-11-27_2026-07-26.json": {
+   "sha256": "a6491497c7da1a0c39bdb413de6b490ad580e8bbe19b876288e320e152abb194",
+   "bytes": 13063
+  },
+  "data/raw/coinbase/SOL-USD_2021-05-25_2022-03-20.json": {
+   "sha256": "141bfa26eb1916814fb873072561a6e2cc21c72066d2900010b8a0f9815c94ee",
+   "bytes": 14402
+  },
+  "data/raw/coinbase/SOL-USD_2022-03-20_2023-01-13.json": {
+   "sha256": "e67ef5c7b2d2c88947d701e424c5442bf99bc15a2a50e5168f768a34ef7ade68",
+   "bytes": 14540
+  },
+  "data/raw/coinbase/SOL-USD_2023-01-13_2023-11-08.json": {
+   "sha256": "860923e959516446348f8fd0b56ec19bd97ee6e248442a34cf9b80b69a97a61b",
+   "bytes": 14356
+  },
+  "data/raw/coinbase/SOL-USD_2023-11-08_2024-09-02.json": {
+   "sha256": "d29fd09fedaac4a6cfb218b2e1dfac526a1d8519bca41dd2449d1724992ae2be",
+   "bytes": 16076
+  },
+  "data/raw/coinbase/SOL-USD_2024-09-02_2025-06-28.json": {
+   "sha256": "32e5b3d62de7f91ef9d8d5415c52162d8d8a37610279b1b4abf5eab3afbb2259",
+   "bytes": 16939
+  },
+  "data/raw/coinbase/SOL-USD_2025-06-28_2026-04-23.json": {
+   "sha256": "533ccd15f79c7322b27ee904708c4ae9d51ac9d912c4a80bb85e13531c83509e",
+   "bytes": 16763
+  },
+  "data/raw/coinbase/SOL-USD_2026-04-23_2026-07-26.json": {
+   "sha256": "55e067dc5336b3ab6c0b0ceea11ba4f218b9792ef028524f2fe64768260980df",
+   "bytes": 5005
+  },
+  "data/raw/fred/DAAA.csv": {
+   "sha256": "9f7188745e295fff6f62245bc74b52c91a9a178ed770c528b2b99ebcc3530ae6",
+   "bytes": 181006
+  },
+  "data/raw/fred/DBAA.csv": {
+   "sha256": "d4c904e53c1430e7472e289d68c7c2d5e21d5b1687eaa217f487cbe10929ef49",
+   "bytes": 168779
+  },
+  "data/raw/fred/DCOILWTICO.csv": {
+   "sha256": "644ca4ba9d2094688d3f968cc4e8e6d880aea8fd20e8bc9391121b0e987ea76d",
+   "bytes": 178558
+  },
+  "data/raw/fred/DEXCAUS.csv": {
+   "sha256": "c9b6bffb9bb702eac702b270bc1e070d4bb8c91b2fa942721bae47301a3dbed3",
+   "bytes": 257503
+  },
+  "data/raw/fred/DEXJPUS.csv": {
+   "sha256": "f5eb986d66d7099d4a675ef92cd123e5908b413c78dec23a008366e037d92f49",
+   "bytes": 255917
+  },
+  "data/raw/fred/DEXSZUS.csv": {
+   "sha256": "c90e1d5100302656cd3fef395496504d425d57a119791b528a36cd0f06536958",
+   "bytes": 257467
+  },
+  "data/raw/fred/DEXUSAL.csv": {
+   "sha256": "861067e93916a644dd730d23defec2b684dffd97841962d4eb8bdeec626537b4",
+   "bytes": 257425
+  },
+  "data/raw/fred/DEXUSEU.csv": {
+   "sha256": "fe678549c5154ff74e291112ee69cc0a5fc7fd8407648c2d58492aed9acfb5f3",
+   "bytes": 127681
+  },
+  "data/raw/fred/DEXUSUK.csv": {
+   "sha256": "c4f0d4ffa05dd81c43b392fa420f05fdd864728b1e8a7175527d32109cec1359",
+   "bytes": 257467
+  },
+  "data/raw/fred/DGS10.csv": {
+   "sha256": "3db69c5671b478b9ac6edcb708b08df3e4ea9a9be60e2c7bacb4688c0aeb1cdd",
+   "bytes": 268123
+  },
+  "data/raw/fred/DGS2.csv": {
+   "sha256": "106241976247b5d473ee395f121284f8d098ac544c654e5c0d22b9e8b2d663a4",
+   "bytes": 208296
+  },
+  "data/raw/fred/DGS30.csv": {
+   "sha256": "2d6aa97e3dd82424889fde6d0c8d003ebf56fa6b06978f6817eaeb404b9eef48",
+   "bytes": 205717
+  },
+  "data/raw/fred/DTB3.csv": {
+   "sha256": "b74d47dad5ee224a3cef612734065ae805aa8555231403d19c6558f74c5753ef",
+   "bytes": 300409
+  },
+  "data/raw/fred/DTWEXBGS.csv": {
+   "sha256": "772e9aaaf4e477045767851df06787a30a713f8f8358b1db1ddac9e58d03094b",
+   "bytes": 103445
+  },
+  "data/raw/fred/NASDAQCOM.csv": {
+   "sha256": "6bd986a21e053c9a49d2c7d407a49afef46b106f93abdcce404e150cd280420c",
+   "bytes": 279926
+  },
+  "data/raw/fred/SP500.csv": {
+   "sha256": "921070789b889b2565a3a9a363cc856d22f637e32e6ae5a93ed727620862966f",
+   "bytes": 48941
+  },
+  "data/raw/fred/T10Y2Y.csv": {
+   "sha256": "6c867967745c064b622b3f7e46606fcd7dfae3069060635ab2b3ffd41c3ea384",
+   "bytes": 209213
+  },
+  "data/raw/fred/T10Y3M.csv": {
+   "sha256": "21897e388177cd9ec413a715673766923048101a89de783f260646fd65707de1",
+   "bytes": 185321
+  },
+  "data/raw/fred/VIXCLS.csv": {
+   "sha256": "cd23b4782a91a5bf9be5782fdf9d90a9d2a91ed1b472fbc4486dd824e05b1149",
+   "bytes": 160592
+  },
+  "data/raw/french/49_Industry_Portfolios_Daily_CSV.zip": {
+   "sha256": "e214c54a41f058c03ed4a4e582b2126e04120d2a84bc19c023bd2a4251f77097",
+   "bytes": 4185680
+  },
+  "data/raw/french/F-F_Momentum_Factor_daily_CSV.zip": {
+   "sha256": "f4237e2e36dffa13fd7823f55376316a94b5ac663af951dd9eaca8ed2c678bcf",
+   "bytes": 89788
+  },
+  "data/raw/french/F-F_Research_Data_Factors_daily_CSV.zip": {
+   "sha256": "af8aec07d55c98caa15045a77b87455be68cb8847b2ee5bd03bf5c2c8a3f96e2",
+   "bytes": 177699
+  },
+  "data/raw/kraken/XBTUSD.json": {
+   "sha256": "7a8dac74e66a5145b669ac2f1e71c17a285333460cf3ab835919e1f8517c994a",
+   "bytes": 62273
+  }
+ },
+ "parquet": {
+  "data/parquet/crypto_daily.parquet": {
+   "sha256": "eb6ebccee9072a91042ac5474895fe41c9e2688d3eda03d7bb3512ddd6163250",
+   "bytes": 534917
+  },
+  "data/parquet/factors_daily.parquet": {
+   "sha256": "c21e38e8aa9eb7254cd23d28a3a33096101ac41d1500f149c46ae7195086875d",
+   "bytes": 384969
+  },
+  "data/parquet/fred_daily.parquet": {
+   "sha256": "5747e83ada7ae612699f0086b95e69f7ece0cd750c16c63885cbd2e7046da10d",
+   "bytes": 852181
+  },
+  "data/parquet/industries_vw_daily.parquet": {
+   "sha256": "abced9c6ab29935ee1d9884daf3a65f711b209ec708a7cdfa97ebfc36bf7b7bc",
+   "bytes": 2198072
+  },
+  "data/parquet/validation_btc_kraken.parquet": {
+   "sha256": "7cf327e016d54df329ed3e6d18e5a3f4651c5898fe5ca4189a24968e3a1b3fb1",
+   "bytes": 34591
+  },
+  "data/parquet/validation_sp500.parquet": {
+   "sha256": "62e09d57c4a049d97da2fa166ff6a09f38a6b9d53e790fe82e65478c0689f5a2",
+   "bytes": 40723
+  },
+  "data/parquet/validation_vix_cboe.parquet": {
+   "sha256": "740f80535f387d6cf50bb24e73f6f2aa15952eefc98c1cb8b03eb1de99fb7fc7",
+   "bytes": 107838
+  }
+ },
+ "totals": {
+  "raw": {
+   "files": 79,
+   "bytes": 9661905
+  },
+  "parquet": {
+   "files": 7,
+   "bytes": 4153291
+  }
+ }
+}
