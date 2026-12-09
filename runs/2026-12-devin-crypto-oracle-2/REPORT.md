@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 42
+Attempts: 43
 Shots:    1
 Verdict:  FAIL
 
@@ -348,6 +348,17 @@ UTC day, which does not establish historical publication vintages.
 
 Reproduce: `python3 archives.py fetch-positioning`, `sha256sum -c SHA256SUMS-positioning`,
 then `python3 archives.py positioning`.
+
+### Attempt 43: `python3 explore.py markov`
+
+- Sign-context Markov backoff: 187/365 (51.23%), p=0.33773235, family p=0.67546469, net=-47.42%, hold=-9.45%
+- Sign-context and logistic blend: 183/365 (50.14%), p=0.50000000, family p=1.00000000, net=-41.41%, hold=-9.45%
+
+These 365-day comparisons used pre-holdout data only. None of attempts
+36–43 reached the shot thresholds, so shot 2 remains sealed. Dated
+futures and positioning archives did not prove their publication
+vintages; the lagged exploratory results are not shot candidates.
+See [ATTEMPTS.md](ATTEMPTS.md) for the updated queue.
 
 ### Attempt 42: `python3 explore.py network`
 
