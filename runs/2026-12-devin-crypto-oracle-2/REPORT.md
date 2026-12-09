@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 178
+Attempts: 179
 Shots:    1
 Verdict:  FAIL
 
@@ -1469,3 +1469,10 @@ then `python3 participation.py inverse`.
 The Binance Vision BTCUSD_PERP archive reports volume and aggressor side in contract units.
 Features use a full extra UTC day of lag and do not use carry or futures basis.
 Historical publication vintages are not verified.
+
+**179 — BRL fiat-rail participation.** Run `python3 participation.py fetch-brl`,
+`sha256sum -c SHA256SUMS-BTCBRL SHA256SUMS`, then `python3 participation.py brl`.
+- Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
+- BRL fiat-rail participation: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-25.14%, hold=-9.45%
+The base-volume share uses BTC units on BTCBRL and BTCUSDT, avoiding a BRL-to-USD price conversion.
+It reflects activity on this exchange, not trader domicile.
