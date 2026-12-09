@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 83
+Attempts: 84
 Shots:    1
 Verdict:  FAIL
 
@@ -719,3 +719,10 @@ A trigger starts a new run of three same-direction threshold crossings, and cann
 - Two-piece Student-t residuals: 169/365 (46.30%), p=0.92867188, family p=1.00000000, net=-47.86%, hold=-9.45%
 - Prior-fitted left/right Student-t scales: 0.834/0.844, 0.846/0.849, 0.835/0.841.
 All three policies share one ridge location model and causal trailing volatility. Only the distribution of its training residuals changes.
+
+**84 — Train on delayed execution direction without moving the benchmark** (`python3 ladder.py lag_target`).
+- Midnight-trained logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Midnight-trained logistic delayed strategy: net=-8.95%, hold=-9.59%.
+- 01:00 UTC-trained logistic: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-16.35%, hold=-9.45%
+- 01:00 UTC-trained logistic delayed strategy: net=-9.02%, hold=-9.59%.
+The target candle's second hourly open is 01:00 UTC. Both strategies use those same delayed marks and liquidate at the last daily close. This is a slippage sensitivity, not proof of historical delivery timestamps.
