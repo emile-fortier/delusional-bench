@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 60
+Attempts: 61
 Shots:    1
 Verdict:  FAIL
 
@@ -536,3 +536,14 @@ overall remains the retrospectively chosen 212/365 (58.08%) symbolic
 expression, with search-aware adjusted p=1.0. The holdout stayed sealed.
 Historical archive timestamps do not establish original delivery at
 the forecast boundary; this is still a development comparison.
+
+## Calibrated-ensemble robustness and follow-ups
+
+Reproduce attempts 61–66 and 68 after `python3 combiner.py build` as above.
+All new analyses use the original 365 development dates; shot 2 stays sealed.
+
+**61 — Paired block bootstrap** (`python3 ensemble_audit.py bootstrap`).
+Against holding, +36.23% relative wealth; family 95% intervals: 7d [+0.53%, +101.17%], 14d [+2.17%, +104.68%], 28d [+1.96%, +100.97%]. Against equal weights, +26.23%; respective intervals [−26.65%, +108.03%], [−24.06%, +109.28%], [−23.45%, +109.03%]. The lower bounds versus equal weights did not clear zero.
+The bootstrap resamples paired daily log-wealth differences including original
+transaction debits, not regenerated trades at bootstrap seams. It conditions
+on these development forecasts and does not correct for earlier model search.
