@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 18
+Attempts: 19
 Shots:    1
 Verdict:  FAIL
 
@@ -131,7 +131,8 @@ retrospectively selected sweep rule: 201/365 (55.07%), Bonferroni p=1.0,
 and −16.78% net versus −9.45% holding. Selection using only prior training days
 yielded 169/365 (46.30%). The best prespecified accuracy remained the
 daily reference at 191/365 (52.33%). The conditional distribution model
-came closest to buy-and-hold, but still lagged it by 1.81 percentage points.
+came closest to buy-and-hold in attempts 3–11, but still lagged it by
+1.81 percentage points.
 
 Reproduce attempts 6–10 with the corresponding subcommand:
 
@@ -149,12 +150,6 @@ The [sweep ledger](SWEEP.csv) logs all 400 individual rule results.
 RMSE for realized variance by 16.39% against lag-one persistence, but
 its lagged volatility features did not improve next-day direction.
 After fetching and verifying the hourly data, reproduce with `python3 har.py`.
-
-**Shot decision:** No candidate cleared 60% accuracy, p < 0.00025, and
-buy-and-hold after fees on the comparable development sample. I did not spend
-shot 2. The holdout dates are unchanged; this campaign still has only the
-inherited shot 1. Reusing development data across methods makes these
-comparisons exploratory even where within-family multiplicity is corrected.
 
 Reproduce attempt 12 with `python3 reframe.py regime`.
 
@@ -191,5 +186,23 @@ was real-valued on 65.49% of development dates under hourly sampling.
 The spread features did not meet the directional progress gate.
 After verifying the hourly archives, reproduce with `python3 roll.py`.
 
-Next, run a paired uncertainty audit.
+The paired development audit used 5,000 circular draws of 14-day blocks.
+Against daily logistic, multiplicity-adjusted 95% intervals for accuracy
+lift were [−9.04, +3.56] points (multi-horizon), [−3.84, +4.11] (16:00),
+and [−13.70, −0.55] (nested search). No lower bound supported a positive
+edge. Reproduce with `python3 engine.py audit` using the same data as the
+search. This audit reuses development data and does not establish
+performance on unseen dates.
+
+**Shot decision:** The best raw development result remains the selected
+400-rule sweep winner (55.07%, adjusted p=1.0). The strongest prespecified
+accuracy in attempts 12–19 was 16:00 alignment at 52.60% (adjusted
+p=0.34612). The multi-horizon policy beat holding by 7.91 percentage
+points after fees but got only 49.59% of directions right. No candidate
+met all three gates (60% accuracy, p < 0.00025, and net outperformance).
+I did not spend shot 2 or open the fixed holdout. Only inherited shot 1
+counts. Reused development results remain exploratory.
+
+Next, try full trade-order buckets, cross-sectional hedges, and
+publication-vintage tests without opening the holdout.
 See the [attempt log and queue](ATTEMPTS.md).
