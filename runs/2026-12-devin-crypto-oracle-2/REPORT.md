@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 117
+Attempts: 118
 Shots:    1
 Verdict:  FAIL
 
@@ -1026,3 +1026,12 @@ The target-day low assigns training labels only. Risk is a downside proxy, not o
 - Pooled asymmetric residual forecast: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-50.63%, hold=-9.45%
 - Two-state asymmetric residual forecast: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-50.10%, hold=-9.45%
 The variance is emitted before the returned outcome, and negative squared returns receive twice the weight of positive ones.
+
+**118 — Apply paired block inference to the audited lead tapes** (`python3 queue_studies.py paired_blocks`).
+- Ensemble, 7d blocks: accuracy -2.47 pp [-11.23, +7.12]; relative log wealth +0.309 [-0.023, +0.731].
+- Rank-spline, 7d blocks: accuracy -1.10 pp [-8.22, +6.30]; relative log wealth +0.237 [-0.342, +0.877].
+- Robust level, 7d blocks: accuracy +0.82 pp [-2.19, +4.00]; relative log wealth +0.244 [-0.468, +0.955].
+- Ensemble, 28d blocks: accuracy -2.47 pp [-9.86, +5.09]; relative log wealth +0.309 [+0.014, +0.762].
+- Rank-spline, 28d blocks: accuracy -1.10 pp [-7.01, +4.82]; relative log wealth +0.237 [-0.361, +0.821].
+- Robust level, 28d blocks: accuracy +0.82 pp [-2.19, +3.56]; relative log wealth +0.244 [-0.335, +0.894].
+The 12 simultaneous intervals condition on previously selected pipelines. They do not adjust for the campaign-wide search.
