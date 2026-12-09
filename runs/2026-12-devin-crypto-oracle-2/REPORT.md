@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 137
+Attempts: 138
 Shots:    1
 Verdict:  FAIL
 
@@ -1158,3 +1158,10 @@ Attempts 130–137 produced no candidate for shot 2. The fixed holdout remained
 sealed and the highest raw development accuracy remains the retrospective
 symbolic 212/365 (58.08%, search-adjusted p=1.0). Publication and fill timing
 were not re-audited.
+
+## Conditional distributions and new intraday representations
+
+**138 — Rank sessions with continuous volatility conditioning** (`python3 fresh_signals.py smooth_sessions`).
+- Unconditional 120-session ranks: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-26.50%, hold=-9.45%
+- Kernel-weighted session ranks: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-33.21%, hold=-9.45%
+The Gaussian weights compare realized log variance only to earlier completed observations of the same UTC session.
