@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 197
+Attempts: 198
 Shots:    1
 Verdict:  FAIL
 
@@ -1617,3 +1617,10 @@ The bounds permit all otherwise unspecified masked labels, even when the fold to
 - D-optimal 160 days: 172/365 (47.12%), p=0.87526087, family p=0.87526087, net=-27.65%, hold=-9.45%
 - D-optimal 160 days: Brier=0.258083.
 The greedy log-determinant selector sees standardized features only; the 160 chosen days need not be contiguous.
+
+**198 — Calculate exact shot-two directional power with correlated hits** (`python3 evidence_bounds.py power`).
+- Shot-2 directional threshold: 219/365; null tail=0.00007836.
+- True hit rate 55%: independent power=3.0533%; weekly-block power=6.9376%.
+- True hit rate 60%: independent power=52.2713%; weekly-block power=51.9178%.
+- True hit rate 65%: independent power=97.9417%; weekly-block power=94.6655%.
+These are stipulated alternatives, not estimates of model hit rates. The original binomial scoring gate is unchanged; power excludes the return and causality gates.
