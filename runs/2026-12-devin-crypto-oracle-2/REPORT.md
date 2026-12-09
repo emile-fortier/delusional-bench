@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 177
+Attempts: 178
 Shots:    1
 Verdict:  FAIL
 
@@ -1458,3 +1458,14 @@ files are not committed. Historical publication and fill times remain
 unverified. Reproduce the structural diagnostics after verifying
 `SHA256SUMS`; the archive comparisons additionally use the manifests
 listed with each command.
+
+## Market participation, mark sensitivity and target reframing
+
+**178 — Coin-margined inverse perpetual participation.** Run
+`python3 participation.py fetch-inverse`, `sha256sum -c SHA256SUMS-inverse`,
+then `python3 participation.py inverse`.
+- Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
+- Coin-margined participation: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-30.84%, hold=-9.45%
+The Binance Vision BTCUSD_PERP archive reports volume and aggressor side in contract units.
+Features use a full extra UTC day of lag and do not use carry or futures basis.
+Historical publication vintages are not verified.
