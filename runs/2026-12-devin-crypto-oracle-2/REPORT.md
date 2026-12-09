@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 143
+Attempts: 144
 Shots:    1
 Verdict:  FAIL
 
@@ -1195,3 +1195,8 @@ Both variants include total realized variance over one, seven and 28 completed d
 - Exact training replicas: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - 20% masked training replicas: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-31.07%, hold=-9.45%
 Each copy keeps the same training labels. Only the augmented model masks standardized columns during fit; both predict on unmasked rows.
+
+**144 — Estimate asymmetric intraday price-impact slopes** (`python3 fresh_signals.py sign_impact`).
+- Daily plus pooled stabilized impact: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-22.79%, hold=-9.45%
+- Daily plus asymmetric stabilized impact: 188/365 (51.51%), p=0.30036999, family p=0.30036999, net=-20.42%, hold=-9.45%
+The slopes use hourly signed quote-flow normalized by completed daily volume. They measure price/flow association, not causal impact.
