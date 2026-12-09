@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 6
+Attempts: 7
 Shots:    1
 Verdict:  FAIL
 
@@ -74,6 +74,9 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 4 | ETH and BNB cross-asset lead-lag | 189/365 (51.78%) | 0.26499499 | −27.34% |
 | 5 | Coin Metrics on-chain activity + daily logistic | 176/365 (48.22%) | 0.76813397 | −32.99% |
 | 6 | Recurrent echo-state reservoir | 177/365 (48.49%) | 0.73500501 | -31.76% |
+| 7 | GP seed 11 | 174/365 (47.67%) | 0.82693903; adjusted 1.00000000 | -36.59% |
+| 7 | GP seed 23 | 169/365 (46.30%) | 0.92867188; adjusted 1.00000000 | -23.61% |
+| 7 | GP seed 47 | 174/365 (47.67%) | 0.82693903; adjusted 1.00000000 | -45.19% |
 
 The hourly model underperformed the daily reference, so I did not take shot
 2. The archive had one shortened BTC hourly bar and one missing hour. I
@@ -106,6 +109,7 @@ The result was worse than the daily reference and does not justify a shot.
 Reproduce attempt 5 with `python3 external.py fetch-chain`,
 `sha256sum -c SHA256SUMS-chain`, and `python3 external.py chain`.
 
-Reproduce attempt 6 with `python3 models.py sequence`; next, test symbolic
-and distributional methods.
+Reproduce attempt 7 with `python3 models.py gp`.
+
+Next, test a larger corrected hypothesis grid.
 See the [attempt log and queue](ATTEMPTS.md).
