@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 153
+Attempts: 154
 Shots:    1
 Verdict:  FAIL
 
@@ -1276,3 +1276,10 @@ No attempt in 146–153 qualified for shot 2. The original holdout stayed
 sealed. The best raw development accuracy remains the earlier retrospective
 symbolic result of 212/365 (58.08%, search-adjusted p=1.0). Publication
 and fill latency were not re-audited.
+
+## Joint outcome forecasts and execution bounds
+
+**154 — Integrate first-passage duration and direction** (`python3 joint_forecasts.py survival`).
+- Matched daily logistic: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
+- First-passage duration mixture: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-17.95%, hold=-9.45%
+Only training outcomes reveal when the barrier was touched. At forecast time, the model averages over the seven possible cells; conditional probabilities shrink toward daily logistic with 40 pseudo-observations.
