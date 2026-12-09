@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 31
+Attempts: 32
 Shots:    1
 Verdict:  FAIL
 
@@ -289,6 +289,15 @@ exchange windows; the archive does not establish delivery latency at the
 forecast boundary, which would need verification before any shot.
 Reproduce with `sha256sum -c SHA256SUMS-chain` and
 `python3 evidence.py vintage`.
+
+Attempt 32: Max of 400 rules: 201/365 observed, null 95%=214.0, null exceedances=970/999, p=0.97100, family p=1.00000.
+Nested rule selector: 169/365 observed, null 95%=197.1, null exceedances=935/999, p=0.93600, family p=1.00000.
+This conditional null preserves run structure within each 14-day sign
+block, weekday sign counts, and the original return magnitude sequence;
+the sign sequence can break at block boundaries. The rule matrix is held
+fixed rather than regenerated from surrogate returns, so the null is a
+sensitivity check, not a fully simulated market or a holdout p-value.
+Reproduce with `python3 evidence.py null`.
 
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
