@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 196
+Attempts: 197
 Shots:    1
 Verdict:  FAIL
 
@@ -1605,3 +1605,15 @@ The new Binance Vision panels are lagged by an extra UTC day. Historical archive
 **196 — Compute sharp bounds for model ranking with missing labels** (`python3 evidence_bounds.py masked_ranking`). Verify `SHA256SUMS` for all dataset-dependent commands below.
 - Adjacency minus logistic: observed +1 hits; unrestricted mask (-11, 9); known masked totals (-11, 9).
 The bounds permit all otherwise unspecified masked labels, even when the fold totals are known. The high prior-range mask is a retrospective diagnostic.
+
+**197 — Use design information to subsample the training prefix** (`python3 structured_daily.py design`).
+- Design fold: selected 42/160 recent rows.
+- Design fold: selected 45/160 recent rows.
+- Design fold: selected 46/160 recent rows.
+- Full daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Full daily logistic: Brier=0.255498.
+- Latest 160 days: 168/365 (46.03%), p=0.94188514, family p=0.94188514, net=-34.31%, hold=-9.45%
+- Latest 160 days: Brier=0.265867.
+- D-optimal 160 days: 172/365 (47.12%), p=0.87526087, family p=0.87526087, net=-27.65%, hold=-9.45%
+- D-optimal 160 days: Brier=0.258083.
+The greedy log-determinant selector sees standardized features only; the 160 chosen days need not be contiguous.
