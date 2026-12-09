@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 33
+Attempts: 34
 Shots:    1
 Verdict:  FAIL
 
@@ -302,6 +302,10 @@ Reproduce with `python3 evidence.py null`.
 Attempt 33 (`python3 adaptive.py experts`):
   - Equal-weight experts: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-10.45%, hold=-9.45%
   - Discounted-loss experts: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-2.68%, hold=-9.45%
+
+Attempt 34 (`python3 adaptive.py fractional`):
+  - Fractional log close d=0.35: 192/365 (52.60%), p=0.17306097, family p=0.34612194, net=-20.61%, hold=-9.45%
+  - Fractional log close d=0.65: 194/365 (53.15%), p=0.12473913, family p=0.24947827, net=-12.59%, hold=-9.45%
 
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
