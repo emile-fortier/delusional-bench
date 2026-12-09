@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 164
+Attempts: 165
 Shots:    1
 Verdict:  FAIL
 
@@ -1358,3 +1358,7 @@ The grid uses the same twelve five-minute opening marks for both cases and a fix
 - Pooled daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - Cross-cohort weighted logistic: 194/365 (53.15%), p=0.12473913, family p=0.12473913, net=-6.14%, hold=-9.45%
 The outer query month does not enter the mixture. Each calibration weight only uses out-of-cohort predictions inside the outer training prefix.
+
+**165 — Measure predictable sequential fair-sign evidence** (`python3 replay_tools.py evidence`).
+- Conditional fair-sign e-process: terminal e=0.340255; peak e=3.038331 on day 169; crossed 20=False.
+The equal-capital mixture uses one-quarter, one-half, and full probability-implied stakes. Its null is conditional fairness given all previous information, stronger than a marginal 50% sign rate; the statistic is not corrected for retrospective campaign selection.
