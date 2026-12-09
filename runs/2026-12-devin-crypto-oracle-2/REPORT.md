@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 134
+Attempts: 135
 Shots:    1
 Verdict:  FAIL
 
@@ -1138,3 +1138,8 @@ The softplus offsets enforce within-row ordering, including on test predictions.
 - Standard daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - Smooth worst-group daily logistic: 194/365 (53.15%), p=0.12473913, family p=0.12473913, net=-6.88%, hold=-9.45%
 The four groups are defined by training-only range and turnover medians. The smooth maximum weights groups by their current fit loss, not by target-day trading payoffs.
+
+**135 — Train a ridge model on a smoothed spectral sign target** (`python3 next_frontiers.py spectral_response`).
+- Direct ridge sign: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-25.47%, hold=-9.45%
+- Fejer-smoothed spectral sign proxy: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-5.89%, hold=-9.45%
+The sign proxy is an odd bounded function of returns normalized by the preceding 20-day RMS; regression remains on the same daily features.
