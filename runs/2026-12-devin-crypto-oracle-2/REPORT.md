@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 126
+Attempts: 127
 Shots:    1
 Verdict:  FAIL
 
@@ -1089,3 +1089,8 @@ The first invocation stopped before scoring: breadth already included calendar p
 - Frozen daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - Online diagonal Gaussian logistic: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-30.09%, hold=-9.45%
 Each day's label is used only after issuing that day's forecast. The scaler stays frozen within folds; immediate close availability remains unverified.
+
+**127 — Combine conditional return expectiles for daily direction** (`python3 new_directions.py expectiles`).
+- Central conditional expectile: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-47.33%, hold=-9.45%
+- Three-expectile directional blend: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-45.71%, hold=-9.45%
+Expectiles are asymmetric least-squares estimates, not quantiles or sign probabilities. Target returns are scaled only by earlier observations.
