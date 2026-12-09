@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 57
+Attempts: 58
 Shots:    1
 Verdict:  FAIL
 
@@ -506,5 +506,13 @@ Attempt 57: A monotone regularized mapping uses only earlier 90-day-block foreca
 
 After verifying the daily, hourly and five-minute manifests, run
 `python3 combiner.py build` once, then `python3 combiner.py calibration`.
+
+Attempt 58: Class-conditional conformal scores use only earlier out-of-fold ensemble predictions. The raw mixture breaks ties on empty or double sets. Time dependence and refitting mean that the nominal 90% level is not a formal coverage guarantee.
+
+- Ten-expert equal weights: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-2.28%, hold=-9.45%
+- conformal: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-2.28%, hold=-9.45%
+- Empirical set coverage 93.42%; empty 0, singleton 47, double 318.
+
+Using the same prior-only ledger, run `python3 combiner.py conformal`.
 
 All forecasts in this section are development-only.
