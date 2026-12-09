@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 47
+Attempts: 48
 Shots:    1
 Verdict:  FAIL
 
@@ -420,5 +420,10 @@ Attempt 47 (`python3 reframes_more.py hysteresis`): The forecast retains the pre
 - Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - Probability hysteresis width=0.02: 185/365 (50.68%), p=0.41709779, family p=0.83419557, net=-16.19%, hold=-9.45%
 - Probability hysteresis width=0.05: 169/365 (46.30%), p=0.92867188, family p=1.00000000, net=-23.59%, hold=-9.45%
+
+Attempt 48 (`python3 reframes_more.py rebuilt_null`): Unlike attempt 32, this null regenerates all lagged candle and imbalance features, then reselects the nested model on every path. Return magnitudes and volume are fixed, and signs are shuffled in weekday-aligned 14-day blocks within magnitude strata. A synthetic reflected path is still not an exchange simulator or a shot p-value.
+
+- Rebuilt retrospective max: 201/365, null 95%=215.0, exceedances=195/199, family p=1.0000.
+- Rebuilt nested: 169/365, null 95%=200.0, exceedances=188/199, family p=1.0000.
 
 The comparisons in this section are development-only.
