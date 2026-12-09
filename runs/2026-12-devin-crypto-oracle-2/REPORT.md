@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 173
+Attempts: 174
 Shots:    1
 Verdict:  FAIL
 
@@ -1428,3 +1428,7 @@ The daily closing marks need not be simultaneous executable quotes.
 - Revision: Adjacency neighbors over Daily logistic; hit lead=1; erase with 1; reverse with 1.
 - Revision: Unweighted neighbors over Adjacency neighbors; hit lead=1; erase with 1; reverse with 1.
 A revision on a disagreement formerly favoring the leader cuts its hit lead by two; other revisions cannot do better. Applying the selected changes verifies each certificate. This does not claim the official labels were wrong.
+
+**174 — Measure sequential evidence beyond unknown sign persistence** (`python3 structural_tools.py persistence`).
+- Composite Markov evidence: terminal=0.014190; peak=2.733856 at day 169; crossed 20=False.
+For each fixed first-order binary Markov null, the likelihood ratio with the prefix-maximized denominator is no larger at any time than the ratio using that null's true parameters. This comparison conditions on the first observed prior sign and is not adjusted for retrospective campaign selection.
