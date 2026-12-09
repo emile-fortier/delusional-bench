@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 133
+Attempts: 134
 Shots:    1
 Verdict:  FAIL
 
@@ -1133,3 +1133,8 @@ Both models see the same completed half-day returns, run-up and drawdown; the ex
 - Monotone expectile blend: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-43.88%, hold=-9.45%
 - Joint expectile crossings: 0/365.
 The softplus offsets enforce within-row ordering, including on test predictions. This prevents crossing but does not by itself improve directional forecasts.
+
+**134 — Fit logistic against smooth worst-group loss** (`python3 next_frontiers.py worst_group`).
+- Standard daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Smooth worst-group daily logistic: 194/365 (53.15%), p=0.12473913, family p=0.12473913, net=-6.88%, hold=-9.45%
+The four groups are defined by training-only range and turnover medians. The smooth maximum weights groups by their current fit loss, not by target-day trading payoffs.
