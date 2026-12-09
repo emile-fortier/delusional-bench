@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 9
+Attempts: 10
 Shots:    1
 Verdict:  FAIL
 
@@ -80,6 +80,7 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 8 | Sweep best (retrospective) | 201/365 (55.07%) | 0.02968616; adjusted 1.00000000 | -16.78% |
 | 8 | Sweep nested selection | 169/365 (46.30%) | 0.92867188; adjusted 1.00000000 | -32.23% |
 | 9 | Equal-weight ensemble | 180/365 (49.32%) | 0.62323547 | -13.99% |
+| 10 | Conditional return distribution | 188/365 (51.51%) | 0.30036999 | -11.26% |
 
 The hourly model underperformed the daily reference, so I did not take shot
 2. The archive had one shortened BTC hourly bar and one missing hour. I
@@ -118,5 +119,7 @@ Reproduce attempt 8 with `python3 models.py sweep`; all 400 rule results are in 
 
 Reproduce attempt 9 with `python3 models.py ensemble`.
 
-Next, invert a conditional return distribution into a directional forecast.
+Reproduce attempt 10 with `python3 models.py distribution`.
+
+No candidate from attempts 3–10 clears the shot gate; keep shot 2 sealed. Next, test a literature volatility benchmark and new pre-holdout representations.
 See the [attempt log and queue](ATTEMPTS.md).
