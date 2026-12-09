@@ -118,7 +118,7 @@ The three genetic-programming seed policies were corrected as one family;
 the 400-rule sweep and one nested selection policy were corrected as a
 401-member family. The highest observed development hit rate was the
 retrospectively selected sweep rule: 201/365 (55.07%), Bonferroni p=1.0,
-and −16.78% net versus −9.45% holding. Selection using only prior folds
+and −16.78% net versus −9.45% holding. Selection using only prior training days
 yielded 169/365 (46.30%). The best prespecified accuracy remained the
 daily reference at 191/365 (52.33%). The conditional distribution model
 came closest to buy-and-hold, but still lagged it by 1.81 percentage points.
