@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 100
+Attempts: 101
 Shots:    1
 Verdict:  FAIL
 
@@ -865,3 +865,10 @@ The seven returns are all completed before the target, and the volatility thresh
 - Pooled flow calibration: 172/365 (47.12%), p=0.87526087, family p=0.87526087, net=-42.73%, hold=-9.45%
 - Pooled flow calibration Brier=0.253123.
 The two recency-weighted logits use the same rows, weights and base mixture; the pooled fit adds only regularized slope and intercept deviations.
+
+**101 — Ablate the first and last five-minute boundary bars** (`python3 signal_trials.py boundaries`).
+- Daily-only logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Full prior day: 198/365 (54.25%), p=0.05811486, family p=0.17434457, net=-5.48%, hold=-9.45%
+- Without initial 5m bar: 195/365 (53.42%), p=0.10448866, family p=0.31346598, net=-8.45%, hold=-9.45%
+- Without final 5m bar: 196/365 (53.70%), p=0.08673055, family p=0.26019166, net=-7.06%, hold=-9.45%
+The first and last bar are removed in separate fits. The three features summarize completed five-minute archive candles, not independently synchronized trades. Verify the daily and five-minute manifests.
