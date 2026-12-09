@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 51
+Attempts: 52
 Shots:    1
 Verdict:  FAIL
 
@@ -440,4 +440,28 @@ Attempt 51 (`python3 reframes_more.py rank_reversal`): BTC rank, four-day rank m
 - Matched BTC-only logit: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-20.95%, hold=-9.45%
 - Cross-asset rank drift and reversal: 159/365 (43.56%), p=0.99405682, family p=0.99405682, net=-44.18%, hold=-9.45%
 
-The comparisons in this section are development-only.
+Attempt 52 found a separate, permitted liquidation source. [Tardis's
+CSV docs](https://docs.tardis.dev/downloadable-csv-files/overview) make
+historical first-of-month files available without a key, and its
+[research terms](https://docs.tardis.dev/faq/general) allow sharing
+statistics without redistributing raw records. The 24 UTC sample days
+contained 33,004 captured BTCUSDT events, not all market liquidations:
+the source [documents Binance's snapshot feed](https://docs.tardis.dev/historical-data-details/binance-futures).
+The model delays the sampled level and imbalance by a full day, holds
+them forward with observation age, and does not invent observations
+between samples. Capture timestamps do not establish original
+publication vintages.
+
+- First-of-month liquidation pressure: 190/365 (52.05%), p=0.23186603, net=-18.70%.
+- Matched daily reference: 178/365 (48.77%), p=0.69963001, net=-29.79%; buy-and-hold: -9.45%.
+
+Reproduce: `python3 liquidation_sample.py fetch`,
+`sha256sum -c SHA256SUMS-liquidations`, then `python3 liquidation_sample.py evaluate`.
+
+**Shot decision:** None of attempts 44–52 qualified for shot 2. The
+best fixed forecast and strategy in this batch used bipower and signed
+jump variation: 192/365 (52.60%), p=0.17306, and -8.06% after fees
+versus -9.45% holding. The earlier symbolic search's retrospective
+212/365 (58.08%, adjusted conditional p=1.0) remains the highest raw
+development accuracy. No holdout data were opened. Options, premium,
+and liquidation publication vintages remain unverified for shot purposes.
