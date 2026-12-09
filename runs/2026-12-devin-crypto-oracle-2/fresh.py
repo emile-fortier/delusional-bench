@@ -132,9 +132,24 @@ def shift():
     print(f"Effective training counts: {', '.join(effective)}.")
 
 
+def rank_stress():
+    data, _ = read_ledger()
+    x, y = data[:2]
+    for sizes in ((182, 183), (73,)*5):
+        boundaries = len(y) - N + np.cumsum((0, *sizes))
+        baseline, ranked = [], []
+        for left, right in zip(boundaries[:-1], boundaries[1:], strict=True):
+            baseline.extend(logistic(x[:left], y[:left], x[left:right]))
+            z = normal_scores(x[:left], x[:right])
+            ranked.extend(logistic(z[:left], y[:left], z[left:]))
+        label = "/".join(map(str, sizes))
+        score(f"Standardized daily {label}", np.asarray(baseline), data, 2)
+        score(f"Rank-only daily {label}", np.asarray(ranked), data, 2)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    commands = {fn.__name__: fn for fn in (copula, areas, markov, shift)}
+    commands = {fn.__name__: fn for fn in (copula, areas, markov, shift, rank_stress)}
     parser.add_argument("command", choices=commands)
     with threadpool_limits(limits=1):
         commands[parser.parse_args().command]()

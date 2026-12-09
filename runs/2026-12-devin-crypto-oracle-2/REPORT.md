@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 79
+Attempts: 80
 Shots:    1
 Verdict:  FAIL
 
@@ -681,7 +681,14 @@ Only the 365 development signs are simulated. The pre-development signs, observe
 - Effective training counts: 626/677, 417/799, 554/921.
 The nuisance classifier estimates training-only recent-versus-older density odds. We clip old-row weights to .2–5 before normalizing all weights to mean one.
 
-No policy in attempts 72–79 qualified for shot 2. The highest raw
+**80 — Stress the rank-only signal with alternate folds** (`python3 fresh.py rank_stress`).
+- Standardized daily 182/183: 179/365 (49.04%), p=0.66226765, family p=1.00000000, net=-25.05%, hold=-9.45%
+- Rank-only daily 182/183: 189/365 (51.78%), p=0.26499499, family p=0.52998998, net=-30.09%, hold=-9.45%
+- Standardized daily 73/73/73/73/73: 182/365 (49.86%), p=0.54167762, family p=1.00000000, net=-32.28%, hold=-9.45%
+- Rank-only daily 73/73/73/73/73: 201/365 (55.07%), p=0.02968616, family p=0.05937233, net=-12.11%, hold=-9.45%
+The rank-only accuracy advantage survived both partitions, but the strategy lost to holding in both; the return gate failed.
+
+No policy in attempts 72–80 qualified for shot 2. The highest raw
 development hit count overall remains 212/365 (58.08%) from the earlier
 retrospectively selected symbolic search (search-aware adjusted p=1.0).
 No development outcome changes the fixed holdout or availability rules.
