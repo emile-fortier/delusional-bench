@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 118
+Attempts: 119
 Shots:    1
 Verdict:  FAIL
 
@@ -1035,3 +1035,13 @@ The variance is emitted before the returned outcome, and negative squared return
 - Rank-spline, 28d blocks: accuracy -1.10 pp [-7.01, +4.82]; relative log wealth +0.237 [-0.361, +0.821].
 - Robust level, 28d blocks: accuracy +0.82 pp [-2.19, +3.56]; relative log wealth +0.244 [-0.335, +0.894].
 The 12 simultaneous intervals condition on previously selected pipelines. They do not adjust for the campaign-wide search.
+
+**119 — Rotate nested experts with a covariance penalty** (`python3 queue_studies.py rotation`).
+- Expert weights: [0.    0.    0.    0.    0.    0.226 0.    0.026 0.642 0.106]
+- Expert weights: [0.038 0.262 0.    0.    0.05  0.    0.    0.    0.65  0.   ]
+- Expert weights: [0.    0.425 0.    0.    0.    0.    0.247 0.    0.328 0.   ]
+- Frozen calibrated ensemble: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- Frozen calibrated ensemble Brier=0.249974.
+- Covariance-weighted calibrated ensemble: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-13.59%, hold=-9.45%
+- Covariance-weighted calibrated ensemble Brier=0.250802.
+Both weighting and calibration use inner out-of-fold probabilities and past outcomes. Weights follow the expert order in combiner.py.
