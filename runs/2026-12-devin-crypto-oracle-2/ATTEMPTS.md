@@ -130,13 +130,13 @@
 | 126 | 3 · online full-coefficient Bayesian approximation | Compare frozen daily logistic with an online diagonal Gaussian logistic filter initialized at the fold boundary. Inflate variance by .00002 per step, issue probability before updating on the realized target, and keep the fold scaler frozen. | Require +2 accuracy points over frozen logistic and normal shot gates. | Frozen daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45% Online diagonal Gaussian logistic: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-30.09%, hold=-9.45% |
 | 127 | 2 · conditional expectile regression | Fit expectiles at .2, .5 and .8 for close-to-close returns scaled by lagged 20-day RMS. Use a fixed .25/.50/.25 average for a sign call versus the .5-only expectile. | Require +2 accuracy points over the middle expectile and normal shot gates; treat outputs as sign calls, not probabilities. | Central conditional expectile: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-47.33%, hold=-9.45% Three-expectile directional blend: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-45.71%, hold=-9.45% |
 | 128 | 3 · autoregressive taker-flow innovations | Predict completed daily taker-flow features from three preceding flow-feature rows with fold-local ridge and feed both residuals plus the original features to matched logistic. | Require +2 accuracy points over matched daily logistic and normal shot gates. | Daily features, matched warm-up: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-16.59%, hold=-9.45% Daily plus flow innovations: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-13.99%, hold=-9.45% |
-| 129 | 2 · shrinkage covariance discrimination | Fit Gaussian discriminants to daily features with pooled covariance or fixed 50% pooled plus 25% class-specific plus 25% identity covariance. Predictions remain sign calls for every day. | Require +2 accuracy points over pooled-covariance classifier and normal shot gates. | Pending. |
+| 129 | 2 · shrinkage covariance discrimination | Fit Gaussian discriminants to daily features with pooled covariance or fixed 50% pooled plus 25% class-specific plus 25% identity covariance. Predictions remain sign calls for every day. | Require +2 accuracy points over pooled-covariance classifier and normal shot gates. | Pooled shrinkage discriminant: 188/365 (51.51%), p=0.30036999, family p=0.30036999, net=-17.89%, hold=-9.45% Classwise shrinkage discriminant: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-19.62%, hold=-9.45% |
 
 ## Queue
 
 1. **Literature (§4 rung 2):** Use term structure or delta-matched put-call skew from permitted options chains rather than the single BVOL index.
 2. **Literature (§4 rung 2):** Compare same-quote premiums across a third independent venue if historical archiving terms permit.
-3. **Reframe (§4 rung 4):** Estimate conditional probability for BTC relative rank changes across completed intraday sessions; do not replace the absolute daily score.
+3. **Reframe (§4 rung 4):** Compare BTC's return ranks within session-specific volatility quintiles to the unconditional session ranks of attempt 123.
 4. **Reframe (§4 rung 4):** Learn a cost-aware position policy from strictly prior training returns rather than fixed probability bands.
 5. **Build tools (§4 rung 5):** Compare null sensitivity to 7- and 28-day blocks, pre-specified volatility strata, and a sign-model bootstrap.
 6. **Build tools (§4 rung 5):** Audit exchange event semantics and measured or documented dissemination lags, then test explicitly delayed features on unchanged target dates.
@@ -153,3 +153,7 @@
 17. **Reframe (§4 rung 4):** Replace constant stress slippage with adverse haircuts scaled by the preceding completed hourly range.
 18. **Build tools (§4 rung 5):** Compare prequential Brier and direction skill of 21-day refits under two-day and seven-day label buffers.
 19. **Exotic (§4 rung 3):** Compare heavily shrunk orthogonal polynomial rank features against the bounded random Fourier basis.
+20. **Build tools (§4 rung 5):** Compare equal quote-volume, equal trade-count and dollar-imbalance clocks on a bounded calendar with validated aggregate trades.
+21. **Exotic (§4 rung 3):** Use signed partial correlations and graph Laplacian residual flows in place of raw cross-asset correlation edges.
+22. **Literature (§4 rung 2):** Fit a joint monotone expectile surface to avoid crossing rather than independent asymmetric regressions.
+23. **Reframe (§4 rung 4):** Predict directional continuation conditioned on half-day path extrema and reversal duration.

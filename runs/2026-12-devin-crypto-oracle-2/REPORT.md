@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 128
+Attempts: 129
 Shots:    1
 Verdict:  FAIL
 
@@ -1099,3 +1099,14 @@ Expectiles are asymmetric least-squares estimates, not quantiles or sign probabi
 - Daily features, matched warm-up: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-16.59%, hold=-9.45%
 - Daily plus flow innovations: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-13.99%, hold=-9.45%
 A fold-local ridge estimates the completed daily and seven-day imbalances from three preceding rows. Its residuals augment the original features.
+
+**129 — Compare pooled and class-specific covariance discrimination** (`python3 new_directions.py discriminants`).
+- Pooled shrinkage discriminant: 188/365 (51.51%), p=0.30036999, family p=0.30036999, net=-17.89%, hold=-9.45%
+- Classwise shrinkage discriminant: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-19.62%, hold=-9.45%
+Both use a common training-only scaler and 25% identity shrinkage. The classwise variant replaces 25 percentage points of pooled covariance with class-specific covariance.
+
+No candidate in 122–129 qualified for shot 2. The previous cutoff audit
+did not verify publication or fill latency; none of these development
+results change that. The best raw development accuracy remains the
+retrospective 212/365 (58.08%, search-adjusted p=1.0). The holdout
+remained sealed.
