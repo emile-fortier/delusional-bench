@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 90
+Attempts: 91
 Shots:    1
 Verdict:  FAIL
 
@@ -773,3 +773,17 @@ Both splits preserve the 365 development targets. All ranks, spline knots and co
 - Rank-only 2d stale: 176/365 (48.22%), p=0.76813397, family p=1.00000000, net=-34.85%, hold=-9.45%
 - Rank-spline 2d stale: 177/365 (48.49%), p=0.73500501, family p=1.00000000, net=-21.12%, hold=-9.45%
 Each delayed data set loses only the first training rows; target dates and execution marks are the same. This imposes a feature buffer, not evidence of archival dissemination timing.
+
+**91 — Reprice rank-spline positions at six transaction fees** (`python3 rank_audit.py fees`).
+- Spline long 201/365 days, 154 changes; rank-only long 185/365 days, 174 changes.
+- Spline break-even fee versus holding: 40.4 bps per change.
+- 0 bps: rank-spline +68.79%; rank-only +46.55%; holding -9.45%.
+- 10 bps: rank-spline +44.69%; rank-only +23.13%; holding -9.45%.
+- 25 bps: rank-spline +14.80%; rank-only -5.20%; holding -9.45%.
+- 50 bps: rank-spline -22.00%; rank-only -38.74%; holding -9.45%.
+- 100 bps: rank-spline -64.09%; rank-only -74.50%; holding -9.45%.
+- 200 bps: rank-spline -92.48%; rank-only -95.64%; holding -9.45%.
+- Fold 1: spline +8.31%; holding -23.55%.
+- Fold 2: spline +38.83%; holding +52.87%.
+- Fold 3: spline -23.65%; holding -22.52%.
+Original entry and exit debits remain on their execution dates. Fold attribution does not reset the position at fold boundaries.
