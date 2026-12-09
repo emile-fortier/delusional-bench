@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 11
+Attempts: 12
 Shots:    1
 Verdict:  FAIL
 
@@ -82,6 +82,7 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 9 | Equal-weight ensemble | 180/365 (49.32%) | 0.62323547 | -13.99% |
 | 10 | Conditional return distribution | 188/365 (51.51%) | 0.30036999 | -11.26% |
 | 11 | HAR-RV lagged variance + daily logistic | 187/365 (51.23%) | 0.33773235 | −23.23% |
+| 12 | Volatility regime | 186/365 (50.96%) | 0.37676453 | -21.63% |
 
 The hourly model underperformed the daily reference. The archive had one
 shortened BTC hourly bar and one missing hour. I
@@ -145,6 +146,8 @@ buy-and-hold after fees on the comparable development sample. I did not spend
 shot 2. The holdout dates are unchanged; this campaign still has only the
 inherited shot 1. Reusing development data across methods makes these
 comparisons exploratory even where within-family multiplicity is corrected.
+
+Reproduce attempt 12 with `python3 reframe.py regime`.
 
 Next, evaluate volume-clock imbalance with finer historical data if access
 terms and resource limits allow, and add paired, dependence-aware uncertainty
