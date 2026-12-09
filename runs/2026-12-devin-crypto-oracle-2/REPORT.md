@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 186
+Attempts: 187
 Shots:    1
 Verdict:  FAIL
 
@@ -1526,3 +1526,11 @@ search, search-adjusted p=1.0). Verify `SHA256SUMS` for all model runs,
 `SHA256SUMS-cross` and `SHA256SUMS-breadth` for the basket, and
 `SHA256SUMS-micro` for the mark and activity tools. Archive-derived
 numbers do not establish actual publication or execution timing.
+
+## Direct rotation, contract units and exact sensitivity
+
+**187 — Direct ETH/BTC rotation market.** Run `python3 market_structure.py fetch-rotation`,
+`sha256sum -c SHA256SUMS-ETHBTC SHA256SUMS`, and `python3 market_structure.py rotation`.
+- Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
+- ETH/BTC direct rotation: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-32.84%, hold=-9.45%
+The direct Binance spot pair measures realized ETH/BTC transactions and taker direction, not an ETHUSDT/BTCUSDT synthetic ratio. All new inputs have one extra completed UTC day of lag.
