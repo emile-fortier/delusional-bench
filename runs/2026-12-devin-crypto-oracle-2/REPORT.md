@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 98
+Attempts: 99
 Shots:    1
 Verdict:  FAIL
 
@@ -851,3 +851,8 @@ The signals are unchanged; only the trade and holding entry marks differ. The st
 - Rank-only: 185/365 long days; observed -5.20%; matched median -41.96%; 38/4999 exceedances; adjusted p=0.0156.
 - Rank-spline: 201/365 long days; observed +14.80%; matched median -41.74%; 2/4999 exceedances; adjusted p=0.0012.
 Within-fold shuffles preserve the number of long days, all run lengths and the endpoint positions. This is conditional timing evidence, not a path-rebuilt or campaign-wide null.
+
+**99 — Condition hierarchical candle-state rates on weekly dispersion** (`python3 rank_followups.py dispersion`).
+- One-day ordinal parent: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-33.92%, hold=-9.45%
+- Weekly-dispersion ordinal states: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-32.34%, hold=-9.45%
+The seven returns are all completed before the target, and the volatility threshold is fitted on training rows only. Both controls use the same warm-up.
