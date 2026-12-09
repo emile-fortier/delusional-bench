@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 85
+Attempts: 86
 Shots:    1
 Verdict:  FAIL
 
@@ -731,3 +731,8 @@ The target candle's second hourly open is 01:00 UTC. Both strategies use those s
 - Raw additive daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - Orthogonal flow with signed-trend interactions: 196/365 (53.70%), p=0.08673055, family p=0.08673055, net=3.99%, hold=-9.45%
 A training-only ridge removes fitted dependence on volume and range. Ridge residualization does not guarantee statistical independence.
+
+**86 — Rebuild BTC paths under a volatility-conditioned sign null** (`python3 paths.py rebuilt_rank`).
+- Pre-development P(up) in low/down, low/up, high/down, high/up states: 0.5269, 0.4936, 0.5800, 0.4479.
+- Rebuilt maximum 204/365, null 95%=208.0; 26/199 exceedances, conditional family p=0.1350.
+Quote volume and return magnitudes stay fixed, candle shapes and taker flow are reflected when the sign changes, and both rank models are re-fitted to each path. The result is conditional on the magnitude path and does not adjust for earlier campaign searches.
