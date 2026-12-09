@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 201
+Attempts: 202
 Shots:    1
 Verdict:  FAIL
 
@@ -1648,3 +1648,16 @@ The class-specific subspaces and logistic calibration use only training data. Th
 - Conditional mutual-information tree: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-27.24%, hold=-9.45%
 - Conditional mutual-information tree: Brier=0.265353.
 The dependency tree and quantization are fit inside each training fold. The reported p-values do not adjust for the campaign-wide search.
+
+**202 — Decompose fractional confidence returns into mark and turnover effects** (`python3 evidence_bounds.py confidence_exposure`).
+- Prompt long/flat logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Fractional net=-4.93%; holding=-9.45%; mean exposure 5.94% vs 48.22%; turnover 28.741 vs 174.000.
+- Fractional minus long/flat log wealth: +0.131078; gross exposure contribution=-0.232597; turnover contribution=+0.363675.
+
+Monthly fractional vs long/flat returns: 2024-12: fractional -1.48%; long/flat +0.06%. 2025-01: fractional +0.17%; long/flat +2.63%. 2025-02: fractional -2.82%; long/flat -13.63%. 2025-03: fractional +0.65%; long/flat +4.71%. 2025-04: fractional +3.06%; long/flat +18.06%. 2025-05: fractional +0.58%; long/flat +13.00%. 2025-06: fractional +0.14%; long/flat -0.58%. 2025-07: fractional -0.65%; long/flat -0.27%. 2025-08: fractional +0.12%; long/flat -2.56%. 2025-09: fractional -0.05%; long/flat -1.05%. 2025-10: fractional -2.58%; long/flat -16.16%. 2025-11: fractional -2.38%; long/flat -14.47%. 2025-12: fractional +0.37%; long/flat -1.82%.
+This secondary simulation resets fractional exposure at each mark and charges on target-weight changes, not actual drifted weights or fills. It cannot satisfy the prompt’s long/flat requirement; the decomposition is an identity on this tape.
+
+No attempt in 195–202 qualified for shot 2. The fixed holdout stayed sealed.
+The raw development maximum remains 212/365 (58.08%, search-adjusted p=1.0)
+from the retrospective symbolic search. The new market data and simulated
+trades do not verify publication or fill timing.
