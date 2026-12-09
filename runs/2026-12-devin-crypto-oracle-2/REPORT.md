@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 148
+Attempts: 149
 Shots:    1
 Verdict:  FAIL
 
@@ -1244,3 +1244,8 @@ The composite training label records the noon and subsequent movements plus the 
 - Matched direct logistic: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
 - First-passage marginal sign: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-22.06%, hold=-9.45%
 Upper and lower barriers use the 20-day trailing RMS known before the target day. Touches are evaluated at archived hourly closes, not on the unobserved continuous path.
+
+**149 — Propagate an hourly return-state process to the daily close** (`python3 path_representations.py hourly_markov`).
+- Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Hour-conditioned Markov endpoint: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
+Hour-specific transition matrices and representative jumps are learned only on the training prefix. The only query input is the previous day's final hourly state; the endpoint uses the original daily sign.
