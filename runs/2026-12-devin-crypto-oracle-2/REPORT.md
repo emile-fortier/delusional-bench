@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 84
+Attempts: 85
 Shots:    1
 Verdict:  FAIL
 
@@ -726,3 +726,8 @@ All three policies share one ridge location model and causal trailing volatility
 - 01:00 UTC-trained logistic: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-16.35%, hold=-9.45%
 - 01:00 UTC-trained logistic delayed strategy: net=-9.02%, hold=-9.59%.
 The target candle's second hourly open is 01:00 UTC. Both strategies use those same delayed marks and liquidate at the last daily close. This is a slippage sensitivity, not proof of historical delivery timestamps.
+
+**85 — Test flow residuals with signed weekly-trend interactions** (`python3 paths.py orthogonal_flow`).
+- Raw additive daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Orthogonal flow with signed-trend interactions: 196/365 (53.70%), p=0.08673055, family p=0.08673055, net=3.99%, hold=-9.45%
+A training-only ridge removes fitted dependence on volume and range. Ridge residualization does not guarantee statistical independence.
