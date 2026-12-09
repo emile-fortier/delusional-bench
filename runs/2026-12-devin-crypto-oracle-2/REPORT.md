@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 127
+Attempts: 128
 Shots:    1
 Verdict:  FAIL
 
@@ -1094,3 +1094,8 @@ Each day's label is used only after issuing that day's forecast. The scaler stay
 - Central conditional expectile: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-47.33%, hold=-9.45%
 - Three-expectile directional blend: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-45.71%, hold=-9.45%
 Expectiles are asymmetric least-squares estimates, not quantiles or sign probabilities. Target returns are scaled only by earlier observations.
+
+**128 — Forecast from autoregressive taker-flow innovations** (`python3 new_directions.py flow_innovations`).
+- Daily features, matched warm-up: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-16.59%, hold=-9.45%
+- Daily plus flow innovations: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-13.99%, hold=-9.45%
+A fold-local ridge estimates the completed daily and seven-day imbalances from three preceding rows. Its residuals augment the original features.
