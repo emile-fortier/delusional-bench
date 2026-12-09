@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 93
+Attempts: 94
 Shots:    1
 Verdict:  FAIL
 
@@ -804,3 +804,12 @@ This adjusts for the three tested rank models and two endpoints, not for the cam
 - Triggered 73/73/73/73/73: 182/365 (49.86%), p=0.54167762, family p=1.00000000, net=-5.16%, hold=-9.45%
 - Triggered training counts for 73/73/73/73/73: [np.int64(260), np.int64(333), np.int64(406), np.int64(479), np.int64(552)].
 The 260-day rolling control matches the original first-fold length, not the lengths of all triggered folds. Verify the daily and early-archive manifests.
+
+**94 — Compare flow-split and single recency-weighted calibrators** (`python3 queue_next.py decayed`).
+- Frozen calibration: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- Frozen calibration Brier=0.249974.
+- Single decayed calibration: 168/365 (46.03%), p=0.94188514, family p=0.94188514, net=-41.36%, hold=-9.45%
+- Single decayed calibration Brier=0.252879.
+- Flow-split decayed calibration: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-42.33%, hold=-9.45%
+- Flow-split decayed calibration Brier=0.254226.
+Weights halve every 90 days. Each flow-specific head is fitted on at least 30 prior out-of-fold observations, otherwise it uses the single head. No new auxiliary input is used.
