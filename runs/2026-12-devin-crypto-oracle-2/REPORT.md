@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 109
+Attempts: 110
 Shots:    1
 Verdict:  FAIL
 
@@ -966,3 +966,8 @@ The fit no longer depends on the immediately preceding fold-boundary labels. Tes
 - Prior-sign transition: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-32.98%, hold=-9.45%
 - Shrunk sign run age: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-35.33%, hold=-9.45%
 The run length uses completed signs only, clips at three, and shrinks toward the matching one-day sign rate.
+
+**110 — Use the empirical scaled-return residual distribution** (`python3 after_cutoff.py basis_residual`).
+- Scaled ridge sign: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-47.64%, hold=-9.45%
+- Empirical residual distribution sign: 166/365 (45.48%), p=0.96250483, family p=0.96250483, net=-54.68%, hold=-9.45%
+The residual distribution uses the training prefix only. It is an empirical distribution plug-in, not a claim about out-of-sample interval calibration.
