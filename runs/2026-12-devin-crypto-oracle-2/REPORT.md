@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 169
+Attempts: 170
 Shots:    1
 Verdict:  FAIL
 
@@ -1397,3 +1397,13 @@ symbolic 212/365 (58.08%, search-adjusted p=1.0). Timing replay does not
 establish publication latency or actual order execution. Use the commands
 above after verifying `SHA256SUMS`, `SHA256SUMS-hourly` and
 `SHA256SUMS-micro`.
+
+## Gold and stablecoin pricing archives; structural diagnostics
+
+**170 — Tokenized-gold spot returns and flow.** Run `python3 new_archives.py fetch PAXGUSDT`,
+`sha256sum -c SHA256SUMS-PAXGUSDT`, and `python3 new_archives.py gold`.
+- Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
+- Tokenized gold spot: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-37.52%, hold=-9.45%
+PAXG is a gold-denominated token traded on Binance, not an independent spot-gold reference.
+The new predictors use data ending at least one complete UTC day before forecast midnight.
+The archive does not establish historical publication latency; this is development-only.
