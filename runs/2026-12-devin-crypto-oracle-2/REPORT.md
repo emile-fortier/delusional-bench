@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 44
+Attempts: 45
 Shots:    1
 Verdict:  FAIL
 
@@ -400,5 +400,13 @@ Attempt 44: Binance describes [BVOL](https://www.binance.com/en-IN/eoptions-data
 - BTC option-implied volatility index: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-33.37%, hold=-9.45%
 
 Reproduce: `python3 sources.py fetch-options`, `sha256sum -c SHA256SUMS-options`, then `python3 sources.py options`.
+
+Attempt 45: [Binance.US](https://support.binance.us/en/articles/9843310-introducing-historical-market-data-from-binance-us-download-for-free) supplies free programmatic market-history downloads, used without an account. Both quotes are USDT, and prices with no volume are not treated as fresh. One additional full UTC-day delay does not prove original publication timing.
+
+- Same-quote venue closes: 706/707 Binance.US candles, 706 positive-volume days.
+- Matched daily reference: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-29.79%, hold=-9.45%
+- Binance.US vs global BTC/USDT premium: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-20.01%, hold=-9.45%
+
+Reproduce: `python3 sources.py fetch-us`, `sha256sum -c SHA256SUMS-us`, then `python3 sources.py premium`.
 
 The comparisons in this section are development-only.
