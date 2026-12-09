@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 182
+Attempts: 183
 Shots:    1
 Verdict:  FAIL
 
@@ -1495,3 +1495,8 @@ A basket membership change uses the previous 30 completed days and remains fixed
 - Mark revision: baseline relative wealth=-7.90%; minimum day revisions=2; relative wealth after optimal revisions=+0.8907%.
 - Witness offsets (scored day, minutes): (90, 55), (359, 55)
 In log wealth each day has one separable mark contribution. Sorting maximum gains by day gives an optimum certificate: no smaller set can gain more, and replaying the listed marks reproduces the crossing. The witness selects marks in hindsight.
+
+**183 — Forecast an exact one-day correction to a three-day return** (`python3 timing_reframes.py correction`).
+- Direct daily residual distribution: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-30.26%, hold=-9.45%
+- Three-day correction probability: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-31.70%, hold=-9.45%
+At forecast time subtract the two completed daily moves, then marginalize the empirical training residuals. Both variants use in-sample residuals and are scored on the same original daily target.
