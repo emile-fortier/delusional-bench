@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 156
+Attempts: 157
 Shots:    1
 Verdict:  FAIL
 
@@ -1294,3 +1294,10 @@ Each training trajectory is fit from completed daily features before estimating 
 - Median-emission Markov: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
 - Quantile-emission Markov: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
 Only the within-state emissions change; the prior-day query state, hour-specific transitions and 2-bp grid are the same in both models.
+
+**157 — Reconcile structural path-class probability margins** (`python3 joint_forecasts.py coherence`).
+- Uncorrected joint-class sign: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-14.22%, hold=-9.45%
+- Uncorrected joint-class sign: Brier=0.255226; mean margin error=0.005925.
+- Coherent joint-class sign: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-17.15%, hold=-9.45%
+- Coherent joint-class sign: Brier=0.255524; mean margin error=0.000000.
+The adjustment targets the two independently forecast intermediate signs. It preserves the support of the fitted joint model and does not constrain the outcome being scored. The first run failed only when aggregating unequal-length fold diagnostics; concatenating them fixed reporting without changing any forecasts.

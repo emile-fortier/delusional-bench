@@ -6,7 +6,7 @@ from sklearn.metrics import brier_score_loss, log_loss
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-from campaign import dataset, logistic, score, splits, walk_forward
+from campaign import dataset, score, splits
 from path_representations import fit_hourly_states, markov_distribution, target_paths
 from reframes_more import volatility_scaling
 
@@ -163,7 +163,8 @@ def coherence():
     for name, output, gaps in (("Uncorrected joint-class sign", before, gap_before),
                                ("Coherent joint-class sign", after, gap_after)):
         score(name, np.asarray(output), data)
-        print(f"{name}: Brier={brier_score_loss(labels, output):.6f}; mean margin error={np.mean(gaps):.6f}.")
+        print(f"{name}: Brier={brier_score_loss(labels, output):.6f}; "
+              f"mean margin error={np.concatenate(gaps).mean():.6f}.")
 
 
 def continuation_distribution(hazards):
