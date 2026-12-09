@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 65
+Attempts: 66
 Shots:    1
 Verdict:  FAIL
 
@@ -574,3 +574,10 @@ The wealth signal cleared the exploratory conditional gate, not the directional 
 - Omit trees: 192/365 (52.60%), p=0.17306097, family p=0.69224388, net=25.36%, hold=-9.45%
 - Omit other nonlinear: 184/365 (50.41%), p=0.45832238, family p=1.00000000, net=-15.73%, hold=-9.45%
 The full and reduced mixtures are all development-only; family p-values account for the four omissions.
+
+**66 — Compare online and frozen ensemble calibration** (`python3 ensemble_followup.py online`).
+- Frozen calibration: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- Frozen calibration Brier score: 0.249974.
+- Online calibration: 199/365 (54.52%), p=0.04690360, family p=0.04690360, net=8.52%, hold=-9.45%
+- Online calibration Brier score: 0.250234.
+The online calibrator predicts each target before using its outcome, resets to the same prior-only fit at each fold, and uses learning rate .025.
