@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 165
+Attempts: 166
 Shots:    1
 Verdict:  FAIL
 
@@ -1362,3 +1362,11 @@ The outer query month does not enter the mixture. Each calibration weight only u
 **165 — Measure predictable sequential fair-sign evidence** (`python3 replay_tools.py evidence`).
 - Conditional fair-sign e-process: terminal e=0.340255; peak e=3.038331 on day 169; crossed 20=False.
 The equal-capital mixture uses one-quarter, one-half, and full probability-implied stakes. Its null is conditional fairness given all previous information, stronger than a marginal 50% sign rate; the statistic is not corrected for retrospective campaign selection.
+
+**166 — Transfer from non-midnight rolling 24-hour targets** (`python3 transport_objectives.py rolling_transfer`).
+- Fold training counts: midnight=677, rolling=2705.
+- Fold training counts: midnight=799, rolling=3193.
+- Fold training counts: midnight=921, rolling=3681.
+- Midnight-only training: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-33.26%, hold=-9.45%
+- Rolling 24-hour training: 170/365 (46.58%), p=0.91326945, family p=0.91326945, net=-28.17%, hold=-9.45%
+The midnight rows matched the official daily label numerically. Rolling labels overlap inside training and are not independent; all are complete by the fold boundary. The first run failed before fitting because the sliding-window axis was not specified; declaring the time axis fixed it.
