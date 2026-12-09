@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 21
+Attempts: 22
 Shots:    1
 Verdict:  FAIL
 
@@ -214,6 +214,8 @@ The following attempts use the same 365 pre-holdout target dates.
 | 20 | Best fixed tree by net return: random forest | 192/365 (52.60%) | 1.00000000 | +2.95% |
 | 21 | BTC-only matched | 176/365 (48.22%) | 0.76813397 | -26.63% |
 | 21 | Pooled seven-asset transfer | 173/365 (47.40%) | 0.85242022 | -27.57% |
+| 22 | Calendar-only | 176/365 (48.22%) | 1.00000000 | -39.76% |
+| 22 | Calendar + daily | 186/365 (50.96%) | 0.75352906 | -23.13% |
 
 The 60-column feature union included revised on-chain archives without
 as-published timestamps, so this experiment is exploratory. See
@@ -221,6 +223,8 @@ as-published timestamps, so this experiment is exploratory. See
 `python3 next_models.py trees` after verifying the existing archives.
 
 Reproduce attempt 21 with `python3 next_models.py transfer`.
+
+Reproduce attempt 22 with `python3 next_models.py calendar`.
 
 Next, try full trade-order buckets, cross-sectional hedges, and
 publication-vintage tests without opening the holdout.
