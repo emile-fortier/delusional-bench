@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 191
+Attempts: 192
 Shots:    1
 Verdict:  FAIL
 
@@ -1563,3 +1563,10 @@ The extrema are hindsight scenarios using common strategy/holding marks and a fi
 - Fixed-feature ridge: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-36.22%, hold=-9.45%
 - Deletion summary: 61/365 (16.71%) flippable; minimum summed fold hits=163/365.
 Scaling and regularization are frozen. The reported minimum summed hit count chooses one worst deletion independently per fold and is not the result of deleting one common date.
+
+**192 — Compose independent six-hour return residuals into a daily sign** (`python3 decision_geometry.py composed`).
+- Direct ridge residual distribution: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-27.78%, hold=-9.45%
+- Direct ridge residual distribution: Brier=0.258359.
+- Composed independent six-hour residuals: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-36.22%, hold=-9.45%
+- Composed independent six-hour residuals: Brier=0.255548.
+The four conditional means sum to the direct ridge mean, verified to floating-point tolerance; the new model changes only how the residual distribution is built. Independent segments are a modeling assumption.
