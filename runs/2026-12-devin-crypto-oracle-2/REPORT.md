@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 189
+Attempts: 190
 Shots:    1
 Verdict:  FAIL
 
@@ -1547,3 +1547,11 @@ The month-bounded Binance Vision futures archives stop in November 2025. During 
 - Taker-buy contracts: 707 nonempty days; 0 candidate multiplier violations.
 - Feasible common multiplier: [99.714334, 100.240880] USD per contract.
 If contract count times the multiplier is quote notional, dividing by reported base volume yields a contract-weighted price in the daily high–low range. The intersection is an inference from rounded archive fields, not a replacement for exchange specifications.
+
+**190 — Compute an exact bounded-switch execution-latency frontier** (`python3 decision_geometry.py latency_frontier`).
+- Latency budget 0: relative wealth [-7.9020%, +0.6733%].
+- Latency budget 1: relative wealth [-10.5655%, +3.3425%].
+- Latency budget 2: relative wealth [-12.6154%, +6.2431%].
+- Latency budget 4: relative wealth [-15.9447%, +10.2490%].
+- Unrestricted latency: relative wealth [-39.5027%, +56.9707%].
+The extrema are hindsight scenarios using common strategy/holding marks and a fixed terminal close, not trading predictions. The only freedom is how many times the daily offset can change.
