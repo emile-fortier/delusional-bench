@@ -85,10 +85,10 @@ def network():
     closes = assets()[:, :, 1].T
     offset = breadth_start()
     breadth = breadth_inputs(closes[:, 1:])
+    graph = np.pad(network_inputs(closes), ((offset, 0), (0, 0)))
     for name, extra in (("Daily plus alt breadth", breadth),
-                        ("Rolling correlation network", np.column_stack((breadth, network_inputs(closes))))):
-        padded = np.pad(extra, ((offset, 0), (0, 0)))
-        forecasts(name, restrict(dataset(padded), offset+29-30))
+                        ("Rolling correlation network", np.column_stack((breadth, graph)))):
+        forecasts(name, restrict(dataset(extra), offset+29-30))
 
 
 def dynamic_probability(mean, variance, test, labels):

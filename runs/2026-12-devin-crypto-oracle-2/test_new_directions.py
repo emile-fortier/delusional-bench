@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from new_directions import dynamic_probability, fit_expectile, segmented_paths, session_ranks
+from new_directions import dynamic_probability, fit_expectile, network_inputs, segmented_paths, session_ranks
 
 
 class NewDirectionsTests(unittest.TestCase):
@@ -32,3 +32,10 @@ class NewDirectionsTests(unittest.TestCase):
         self.assertAlmostEqual(mid, y.mean())
         self.assertLess(low, mid)
         self.assertLess(mid, high)
+
+    def test_correlation_graph_excludes_future_returns(self):
+        moves = np.random.default_rng(22).normal(size=(32, 4))*.01
+        closes = np.exp(np.cumsum(moves, axis=0))
+        full = network_inputs(closes)
+        np.testing.assert_allclose(full[:30], network_inputs(closes[:30]))
+        self.assertTrue(np.all(full[28:, 1] > 0))

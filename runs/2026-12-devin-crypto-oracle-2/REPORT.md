@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 124
+Attempts: 125
 Shots:    1
 Verdict:  FAIL
 
@@ -1079,3 +1079,8 @@ Each return is compared to the previous 28 observations of the same UTC session,
 - Equal clock-time increments: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-25.59%, hold=-9.45%
 - Equal quote-volume increments: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-40.34%, hold=-9.45%
 Both representations use sixteen increments and end at the same completed daily close. The volume-time representation interpolates within five-minute aggregates; it does not reconstruct exact trades.
+
+**125 — Forecast from a rolling seven-asset correlation graph** (`python3 new_directions.py network`).
+- Daily plus alt breadth: 190/365 (52.05%), p=0.23186603, family p=0.23186603, net=-21.14%, hold=-9.45%
+- Rolling correlation network: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-31.42%, hold=-9.45%
+The first invocation stopped before scoring: breadth already included calendar padding. The corrected code pads only the graph. Both fits start on the same warmed dates and use BTC, ETH, BNB, ADA, DOGE, SOL and XRP data.
