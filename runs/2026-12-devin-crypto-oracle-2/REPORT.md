@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 119
+Attempts: 120
 Shots:    1
 Verdict:  FAIL
 
@@ -1045,3 +1045,10 @@ The 12 simultaneous intervals condition on previously selected pipelines. They d
 - Covariance-weighted calibrated ensemble: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-13.59%, hold=-9.45%
 - Covariance-weighted calibrated ensemble Brier=0.250802.
 Both weighting and calibration use inner out-of-fold probabilities and past outcomes. Weights follow the expert order in combiner.py.
+
+**120 — Refit robust level every 21 days with a training buffer** (`python3 queue_studies.py frequent`).
+- Original 1d training purge, Rank-only: 205/365 (56.16%), p=0.01057379, family p=0.02114759, net=5.48%, hold=-9.45%
+- Original 1d training purge, Robust level: 206/365 (56.44%), p=0.00796749, family p=0.01593499, net=16.06%, hold=-9.45%
+- 21d refit with 1d training purge, Rank-only: 198/365 (54.25%), p=0.05811486, family p=0.11622971, net=-16.59%, hold=-9.45%
+- 21d refit with 1d training purge, Robust level: 199/365 (54.52%), p=0.04690360, family p=0.09380721, net=-13.54%, hold=-9.45%
+Both schedules omit the last pre-fit training row. Test features still use completed data at the forecast cutoff.
