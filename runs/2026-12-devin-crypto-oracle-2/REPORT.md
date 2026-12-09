@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 25
+Attempts: 26
 Shots:    1
 Verdict:  FAIL
 
@@ -221,6 +221,7 @@ The following attempts use the same 365 pre-holdout target dates.
 | 24 | Spectral + permutation entropy | 187/365 (51.23%) | 0.67546469 | -21.69% |
 | 24 | Haar wavelet energy | 180/365 (49.32%) | 1.00000000 | -29.70% |
 | 25 | Filtered HMM mixture | 190/365 (52.05%) | 0.23186603 | -22.63% |
+| 26 | Predictability router | 193/365 (52.88%) | 0.14757978 | -8.47% |
 
 The 60-column feature union included revised on-chain archives without
 as-published timestamps, so this experiment is exploratory. See
@@ -240,6 +241,8 @@ Reproduce with `python3 futures.py fetch`,
 Reproduce attempt 24 with `python3 alt_models.py spectral`.
 
 Reproduce attempt 25 with `python3 alt_models.py hmm`.
+
+Reproduce attempt 26 with `python3 alt_models.py route`.
 
 Next, try full trade-order buckets, cross-sectional hedges, and
 publication-vintage tests without opening the holdout.
