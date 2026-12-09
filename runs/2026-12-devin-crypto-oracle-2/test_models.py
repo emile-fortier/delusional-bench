@@ -2,6 +2,7 @@ import unittest
 
 import numpy as np
 
+from har import har_fit, har_rows
 from models import probability_from_quantiles, reservoir, swept_hypotheses
 
 
@@ -34,6 +35,14 @@ class ModelTests(unittest.TestCase):
         self.assertGreater(probabilities[1], 0.5)
         self.assertLess(probabilities[2], 0.5)
         self.assertGreater(probabilities[3], 0.5)
+
+    def test_har_uses_trailing_observations_and_ols(self):
+        variance = np.arange(1, 24, dtype=float)
+        rows = har_rows(variance)
+        np.testing.assert_allclose(rows[21], [22, 20, 11.5])
+        np.testing.assert_allclose(rows[21], har_rows(variance[:-1])[21])
+        x = np.arange(4).reshape(-1, 1)
+        np.testing.assert_allclose(har_fit(x, 2 + 3*x[:, 0], [[4]]), [14])
 
 
 if __name__ == "__main__":

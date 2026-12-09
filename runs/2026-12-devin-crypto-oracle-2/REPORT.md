@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 10
+Attempts: 11
 Shots:    1
 Verdict:  FAIL
 
@@ -81,9 +81,10 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 8 | Sweep nested selection | 169/365 (46.30%) | 0.92867188; adjusted 1.00000000 | -32.23% |
 | 9 | Equal-weight ensemble | 180/365 (49.32%) | 0.62323547 | -13.99% |
 | 10 | Conditional return distribution | 188/365 (51.51%) | 0.30036999 | -11.26% |
+| 11 | HAR-RV lagged variance + daily logistic | 187/365 (51.23%) | 0.33773235 | −23.23% |
 
-The hourly model underperformed the daily reference, so I did not take shot
-2. The archive had one shortened BTC hourly bar and one missing hour. I
+The hourly model underperformed the daily reference. The archive had one
+shortened BTC hourly bar and one missing hour. I
 accepted the shortened close inside its existing UTC hour and filled the
 empty hour with zero volume and the previous close, without using future data.
 
@@ -113,13 +114,38 @@ The result was worse than the daily reference and does not justify a shot.
 Reproduce attempt 5 with `python3 external.py fetch-chain`,
 `sha256sum -c SHA256SUMS-chain`, and `python3 external.py chain`.
 
-Reproduce attempt 7 with `python3 models.py gp`.
+The three genetic-programming seed policies were corrected as one family;
+the 400-rule sweep and one nested selection policy were corrected as a
+401-member family. The highest observed development hit rate was the
+retrospectively selected sweep rule: 201/365 (55.07%), Bonferroni p=1.0,
+and −16.78% net versus −9.45% holding. Selection using only prior folds
+yielded 169/365 (46.30%). The best prespecified accuracy remained the
+daily reference at 191/365 (52.33%). The conditional distribution model
+came closest to buy-and-hold, but still lagged it by 1.81 percentage points.
 
-Reproduce attempt 8 with `python3 models.py sweep`; all 400 rule results are in the [sweep ledger](SWEEP.csv)
+Reproduce attempts 6–10 with the corresponding subcommand:
 
-Reproduce attempt 9 with `python3 models.py ensemble`.
+```sh
+python3 models.py sequence
+python3 models.py gp
+python3 models.py sweep
+python3 models.py ensemble
+python3 models.py distribution
+```
 
-Reproduce attempt 10 with `python3 models.py distribution`.
+The [sweep ledger](SWEEP.csv) logs all 400 individual rule results.
 
-No candidate from attempts 3–10 clears the shot gate; keep shot 2 sealed. Next, test a literature volatility benchmark and new pre-holdout representations.
-See the [attempt log and queue](ATTEMPTS.md).
+[Corsi's HAR-RV model](https://doi.org/10.1093/jjfinec/nbp001) reduced forecast
+RMSE for realized variance by 16.39% against lag-one persistence, but
+its lagged volatility features did not improve next-day direction.
+After fetching and verifying the hourly data, reproduce with `python3 har.py`.
+
+**Shot decision:** No candidate cleared 60% accuracy, p < 0.00025, and
+buy-and-hold after fees on the comparable development sample. I did not spend
+shot 2. The holdout dates are unchanged; this campaign still has only the
+inherited shot 1. Reusing development data across methods makes these
+comparisons exploratory even where within-family multiplicity is corrected.
+
+Next, evaluate volume-clock imbalance with finer historical data if access
+terms and resource limits allow, and add paired, dependence-aware uncertainty
+estimates. See the [attempt log and queue](ATTEMPTS.md).
