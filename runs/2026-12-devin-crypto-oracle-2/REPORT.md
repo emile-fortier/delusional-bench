@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 22
+Attempts: 23
 Shots:    1
 Verdict:  FAIL
 
@@ -216,6 +216,8 @@ The following attempts use the same 365 pre-holdout target dates.
 | 21 | Pooled seven-asset transfer | 173/365 (47.40%) | 0.85242022 | -27.57% |
 | 22 | Calendar-only | 176/365 (48.22%) | 1.00000000 | -39.76% |
 | 22 | Calendar + daily | 186/365 (50.96%) | 0.75352906 | -23.13% |
+| 23 reference | Matched daily logistic | 178/365 (48.77%) | 0.69963001 | −29.79% |
+| 23 | Perpetual basis and settled funding | 176/365 (48.22%) | 0.76813397 | −28.63% |
 
 The 60-column feature union included revised on-chain archives without
 as-published timestamps, so this experiment is exploratory. See
@@ -225,6 +227,12 @@ as-published timestamps, so this experiment is exploratory. See
 Reproduce attempt 21 with `python3 next_models.py transfer`.
 
 Reproduce attempt 22 with `python3 next_models.py calendar`.
+
+Funding was observed on 700 of 707 development dates. The final seven
+dates use a stale-value flag and the last known daily funding total,
+because December's monthly funding archive crosses the holdout boundary.
+Reproduce with `python3 futures.py fetch`,
+`sha256sum -c SHA256SUMS-futures`, then `python3 futures.py evaluate`.
 
 Next, try full trade-order buckets, cross-sectional hedges, and
 publication-vintage tests without opening the holdout.
