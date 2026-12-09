@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 167
+Attempts: 168
 Shots:    1
 Verdict:  FAIL
 
@@ -1375,3 +1375,10 @@ The midnight rows matched the official daily label numerically. Rolling labels o
 - Unweighted daily neighbors: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=-10.15%, hold=-9.45%
 - Adjacency-trained diagonal metric: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=8.81%, hold=-9.45%
 The metric uses no sign labels during training. Historical neighbors vote on the official endpoint sign, and each query uses the feature vector at the forecast cutoff.
+
+**168 — Transport a shifted-close predictor to the official target** (`python3 transport_objectives.py shifted_supervision`).
+- Proxy and official labels disagree on 47 of 1042 eligible rows.
+- Official label logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Raw shifted label forecast: 180/365 (49.32%), p=0.62323547, family p=0.62323547, net=-24.00%, hold=-9.45%
+- Transition-corrected shifted label: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-21.36%, hold=-9.45%
+The correction assumes proxy errors are independent of covariates given the proxy sign. The scoring target remains the official midnight close.
