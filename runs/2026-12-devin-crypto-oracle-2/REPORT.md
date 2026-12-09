@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 26
+Attempts: 27
 Shots:    1
 Verdict:  FAIL
 
@@ -222,6 +222,9 @@ The following attempts use the same 365 pre-holdout target dates.
 | 24 | Haar wavelet energy | 180/365 (49.32%) | 1.00000000 | -29.70% |
 | 25 | Filtered HMM mixture | 190/365 (52.05%) | 0.23186603 | -22.63% |
 | 26 | Predictability router | 193/365 (52.88%) | 0.14757978 | -8.47% |
+| 27 | Analog k=15 | 186/365 (50.96%) | 1.00000000 | -5.57% |
+| 27 | Analog k=45 | 186/365 (50.96%) | 1.00000000 | -22.42% |
+| 27 | Analog k=125 | 188/365 (51.51%) | 0.90110997 | -22.61% |
 
 The 60-column feature union included revised on-chain archives without
 as-published timestamps, so this experiment is exploratory. See
@@ -244,6 +247,19 @@ Reproduce attempt 25 with `python3 alt_models.py hmm`.
 
 Reproduce attempt 26 with `python3 alt_models.py route`.
 
-Next, try full trade-order buckets, cross-sectional hedges, and
-publication-vintage tests without opening the holdout.
+Reproduce attempt 27 with `python3 alt_models.py analog`.
+
+**Updated shot decision:** These eight attempts did not produce a
+shot-eligible candidate. The earlier retrospectively selected 400-rule
+winner remains the highest raw development hit rate overall (201/365,
+55.07%, adjusted p=1.0). In attempt 20, the top fixed booster hit
+197/365 (53.97%, adjusted p=0.64195); the depth-six forest with leaf
+size 15 earned +2.95% after fees against −9.45% holding but reached
+only 52.60% accuracy. The repeated 365-day development window and
+unverified on-chain vintages make any such outperformance exploratory.
+No evaluation on the fixed holdout was made; shot count remains 1.
+
+The refreshed [idea queue](ATTEMPTS.md) includes marked Hawkes intensities,
+factor-neutral targets, online changepoints, vintage audits, dated-futures
+carry, and search-aware null simulations.
 See the [attempt log and queue](ATTEMPTS.md).
