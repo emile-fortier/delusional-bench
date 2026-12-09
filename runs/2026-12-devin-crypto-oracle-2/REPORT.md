@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 150
+Attempts: 151
 Shots:    1
 Verdict:  FAIL
 
@@ -1254,3 +1254,8 @@ Hour-specific transition matrices and representative jumps are learned only on t
 - Direct endpoint ridge: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-36.22%, hold=-9.45%
 - Reconstructed trajectory sign: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-12.88%, hold=-9.45%
 The components are learned from training paths, and all six increments sum to the official close-to-close target. Only the first three components are predicted.
+
+**151 — Forecast with transport distances between completed paths** (`python3 path_representations.py transport`).
+- Euclidean trajectory neighbors: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-22.95%, hold=-9.45%
+- Transport path-activity neighbors: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-42.78%, hold=-9.45%
+Distances see the completed prior day, not the target path. The activity component measures the movement of normalized absolute return mass across fixed hourly locations.
