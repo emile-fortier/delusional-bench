@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 94
+Attempts: 95
 Shots:    1
 Verdict:  FAIL
 
@@ -813,3 +813,9 @@ The 260-day rolling control matches the original first-fold length, not the leng
 - Flow-split decayed calibration: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-42.33%, hold=-9.45%
 - Flow-split decayed calibration Brier=0.254226.
 Weights halve every 90 days. Each flow-specific head is fitted on at least 30 prior out-of-fold observations, otherwise it uses the single head. No new auxiliary input is used.
+
+**95 — Compare robust quantile autoregression with two sign controls** (`python3 queue_next.py quantile_auto`).
+- Last-return rank reversal: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-32.98%, hold=-9.45%
+- Median quantile AR: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-20.80%, hold=-9.45%
+- Interpolated quantile AR: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-20.80%, hold=-9.45%
+All three quantiles use the same standardized lagged horizons. Rearrangement makes them noncrossing before interpolation; the sign probability is clipped to the observed .25–.75 quantile range.
