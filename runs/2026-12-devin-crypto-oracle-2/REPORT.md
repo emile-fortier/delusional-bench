@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 28
+Attempts: 29
 Shots:    1
 Verdict:  FAIL
 
@@ -272,6 +272,10 @@ a 365-day direction forecast. Reproduce with `python3 structural.py hawkes`.
 
 | Attempt | Candidate | Hits | One-sided p (adjusted where relevant) | Net return |
 | --- | --- | ---: | ---: | ---: |
+| 29 | Direct ridge (same inputs) | 167/365 (45.75%) | 0.95309640 | -41.28% |
+| 29 | Residual + predicted market factor | 174/365 (47.67%) | 0.82693903 | -31.49% |
+
+Reproduce attempt 29 with `python3 structural.py factor`.
 
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
