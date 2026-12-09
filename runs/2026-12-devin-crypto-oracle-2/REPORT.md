@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 132
+Attempts: 133
 Shots:    1
 Verdict:  FAIL
 
@@ -1127,3 +1127,9 @@ The BTC residual subtracts signed neighbor imbalance from BTC imbalance scaled b
 - Half-day path geometry: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-10.42%, hold=-9.45%
 - Half-day reversal persistence: 180/365 (49.32%), p=0.62323547, family p=0.62323547, net=-17.72%, hold=-9.45%
 Both models see the same completed half-day returns, run-up and drawdown; the extra measurements are fractions of the 12 hourly observations satisfying the post-extreme midpoint conditions.
+
+**133 — Fit a jointly monotone conditional expectile surface** (`python3 next_frontiers.py expectile_surface`).
+- Independent expectile blend: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-45.71%, hold=-9.45%
+- Monotone expectile blend: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-43.88%, hold=-9.45%
+- Joint expectile crossings: 0/365.
+The softplus offsets enforce within-row ordering, including on test predictions. This prevents crossing but does not by itself improve directional forecasts.
