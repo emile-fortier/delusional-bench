@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 107
+Attempts: 108
 Shots:    1
 Verdict:  FAIL
 
@@ -952,3 +952,12 @@ of leakage or of an executable edge. Shot 2 remained sealed.
 - Delay 15 min: ensemble +23.88%; robust level +15.92%; holding -9.41%.
 - Delay 60 min: ensemble +25.16%; robust level +14.52%; holding -9.59%.
 Both beat holding at the tested delayed marks; this is a price sensitivity test, not evidence of executable fills or input availability.
+
+**108 — Purge recent training labels from the rank fold fits** (`python3 after_cutoff.py purged`).
+- Rank-only, 1d training purge: 205/365 (56.16%), p=0.01057379, family p=0.06344276, net=5.48%, hold=-9.45%
+- Rank-spline, 1d training purge: 199/365 (54.52%), p=0.04690360, family p=0.28142162, net=2.24%, hold=-9.45%
+- Robust level, 1d training purge: 206/365 (56.44%), p=0.00796749, family p=0.04780496, net=16.06%, hold=-9.45%
+- Rank-only, 7d training purge: 198/365 (54.25%), p=0.05811486, family p=0.34868913, net=-5.65%, hold=-9.45%
+- Rank-spline, 7d training purge: 195/365 (53.42%), p=0.10448866, family p=0.62693197, net=0.02%, hold=-9.45%
+- Robust level, 7d training purge: 205/365 (56.16%), p=0.01057379, family p=0.06344276, net=15.05%, hold=-9.45%
+The fit no longer depends on the immediately preceding fold-boundary labels. Test features still use completed bars through their own cutoff; this does not reproduce a one-day feature lag.
