@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 190
+Attempts: 191
 Shots:    1
 Verdict:  FAIL
 
@@ -1555,3 +1555,11 @@ If contract count times the multiplier is quote notional, dividing by reported b
 - Latency budget 4: relative wealth [-15.9447%, +10.2490%].
 - Unrestricted latency: relative wealth [-39.5027%, +56.9707%].
 The extrema are hindsight scenarios using common strategy/holding marks and a fixed terminal close, not trading predictions. The only freedom is how many times the daily offset can change.
+
+**191 — Certify ridge sensitivities to single training-day deletions** (`python3 decision_geometry.py deletion`).
+- Deletion fold: 26/122 flippable; worst accuracy=60/122 over 677 exclusions.
+- Deletion fold: 12/122 flippable; worst accuracy=54/122 over 799 exclusions.
+- Deletion fold: 23/121 flippable; worst accuracy=49/121 over 921 exclusions.
+- Fixed-feature ridge: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-36.22%, hold=-9.45%
+- Deletion summary: 61/365 (16.71%) flippable; minimum summed fold hits=163/365.
+Scaling and regularization are frozen. The reported minimum summed hit count chooses one worst deletion independently per fold and is not the result of deleting one common date.
