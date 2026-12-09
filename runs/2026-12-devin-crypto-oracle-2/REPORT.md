@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 3
+Attempts: 4
 Shots:    1
 Verdict:  FAIL
 
@@ -71,6 +71,7 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | --- | --- | ---: | ---: | ---: |
 | 3 reference | Daily logistic | 191/365 (52.33%) | 0.20117814 | −16.61% |
 | 3 | Hourly order-flow + daily logistic | 174/365 (47.67%) | 0.82693903 | −34.13% |
+| 4 | ETH and BNB cross-asset lead-lag | 189/365 (51.78%) | 0.26499499 | −27.34% |
 
 The hourly model underperformed the daily reference, so I did not take shot
 2. The archive had one shortened BTC hourly bar and one missing hour. I
@@ -88,5 +89,12 @@ sha256sum -c SHA256SUMS-hourly
 python3 campaign.py orderflow
 ```
 
-Next: cross-asset lead-lag, keyless on-chain activity, then supervised and
-symbolic methods. See the [attempt log and queue](ATTEMPTS.md).
+I excluded FRED because its [API needs a key](https://fred.stlouisfed.org/docs/api/api_key.html)
+and its [terms' plain-language guidance](https://fred.stlouisfed.org/legal/)
+says not to mine or scrape its data. ETH/BNB served as a permitted crypto
+cross-asset test, not a macro substitute. It did not improve accuracy.
+Reproduce attempt 4 with `python3 external.py fetch-cross`,
+`sha256sum -c SHA256SUMS-cross`, and `python3 external.py cross`.
+
+Next: keyless on-chain activity, then supervised and symbolic methods.
+See the [attempt log and queue](ATTEMPTS.md).
