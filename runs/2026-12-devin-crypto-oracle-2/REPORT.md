@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 163
+Attempts: 164
 Shots:    1
 Verdict:  FAIL
 
@@ -1353,3 +1353,8 @@ The logit intercept, training, standardization and final sigmoid stay floating p
 - Common-clock extrema at minutes 0 and 55.
 - Independent-day relative wealth: [-39.50%, 56.97%].
 The grid uses the same twelve five-minute opening marks for both cases and a fixed final close. Independent timing gives each day its own offset, shared by the strategy and holding; neither range is a live fill guarantee.
+
+**164 — Mix BTC forecasts using calendar-cohort transfer error** (`python3 replay_tools.py cohort_transfer`).
+- Pooled daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Cross-cohort weighted logistic: 194/365 (53.15%), p=0.12473913, family p=0.12473913, net=-6.14%, hold=-9.45%
+The outer query month does not enter the mixture. Each calibration weight only uses out-of-cohort predictions inside the outer training prefix.
