@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 63
+Attempts: 64
 Shots:    1
 Verdict:  FAIL
 
@@ -560,3 +560,9 @@ The five-fold result was effectively tied with holding (a 0.01 percentage-point 
 - At 0, 10, 25, 50, 100 and 200 bps, calibrated returns were +37.72%, +31.78%, +23.35%, +10.46%, −11.50% and −43.39%; equal weights +44.41%, +23.54%, −2.28%, −33.93%, −69.89% and −93.82%; holding −9.45%.
 - Fold 1: +2.31% vs −23.55% holding; fold 2: +52.87% for both; fold 3: −21.13% vs −22.52%.
 The fee gate cleared at 25 and 50 bps, but most of the edge over holding came from fold 1.
+
+**64 — Audit ensemble choices under a paired circular-shift null** (`python3 ensemble_audit.py null`).
+- Max of five policies: 195/365; relative wealth maximum +36.23%.
+- Accuracy null exceedances 57/199; family p=0.5800.
+- Relative wealth null exceedances 0/199; family p=0.0100.
+The wealth signal cleared the exploratory conditional gate, not the directional gate. Circular alignment is a stress-test assumption, not exchangeability under changing regimes. The frozen expert scores were trained on real labels: the null does not account for the campaign-wide search or refit the underlying models.
