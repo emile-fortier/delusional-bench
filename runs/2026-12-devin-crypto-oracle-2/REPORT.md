@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 46
+Attempts: 47
 Shots:    1
 Verdict:  FAIL
 
@@ -414,5 +414,11 @@ Attempt 46: This checks existence of fixed public ZIP objects, not absence of li
 - Liquidation archive availability: 2/10 fixed spot-checks; 0/6 comparable-window spot-checks.
 
 Reproduce: `python3 sources.py liquidation`.
+
+Attempt 47 (`python3 reframes_more.py hysteresis`): The forecast retains the preceding position inside each band and starts flat. A daily long, or flat, still counts as the direction for that day.
+
+- Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Probability hysteresis width=0.02: 185/365 (50.68%), p=0.41709779, family p=0.83419557, net=-16.19%, hold=-9.45%
+- Probability hysteresis width=0.05: 169/365 (46.30%), p=0.92867188, family p=1.00000000, net=-23.59%, hold=-9.45%
 
 The comparisons in this section are development-only.
