@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 142
+Attempts: 143
 Shots:    1
 Verdict:  FAIL
 
@@ -1190,3 +1190,8 @@ The weights are printed in ETH, BNB, ADA, DOGE, SOL and XRP order. Weighted coun
 - Total realized-variance term structure: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-16.51%, hold=-9.45%
 - Downside-upside semivariance ratios: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-20.84%, hold=-9.45%
 Both variants include total realized variance over one, seven and 28 completed days. The augmentation contributes only the directional variance ratios.
+
+**143 — Train with fold-local random feature corruption** (`python3 fresh_signals.py corruption`).
+- Exact training replicas: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- 20% masked training replicas: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-31.07%, hold=-9.45%
+Each copy keeps the same training labels. Only the augmented model masks standardized columns during fit; both predict on unmasked rows.
