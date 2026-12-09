@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 162
+Attempts: 163
 Shots:    1
 Verdict:  FAIL
 
@@ -1347,3 +1347,9 @@ Reproduce with the commands above after verifying `SHA256SUMS`,
 - 8 fractional bits: 190/365 (52.05%), p=0.23186603, family p=0.23186603, net=-18.03%, hold=-9.45%
 - 8 fractional bits: Brier=0.255569; changed calls=1.
 The logit intercept, training, standardization and final sigmoid stay floating point. This isolates rounding in the query vector and coefficients rather than simulating an integer-only product.
+
+**163 — Separate common-clock from independent execution bounds** (`python3 replay_tools.py latency`).
+- Common-clock relative wealth: [-7.90%, 0.67%].
+- Common-clock extrema at minutes 0 and 55.
+- Independent-day relative wealth: [-39.50%, 56.97%].
+The grid uses the same twelve five-minute opening marks for both cases and a fixed final close. Independent timing gives each day its own offset, shared by the strategy and holding; neither range is a live fill guarantee.
