@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 149
+Attempts: 150
 Shots:    1
 Verdict:  FAIL
 
@@ -1249,3 +1249,8 @@ Upper and lower barriers use the 20-day trailing RMS known before the target day
 - Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - Hour-conditioned Markov endpoint: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
 Hour-specific transition matrices and representative jumps are learned only on the training prefix. The only query input is the previous day's final hourly state; the endpoint uses the original daily sign.
+
+**150 — Reconstruct a six-segment next-day price trajectory** (`python3 path_representations.py trajectory_basis`).
+- Direct endpoint ridge: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-36.22%, hold=-9.45%
+- Reconstructed trajectory sign: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-12.88%, hold=-9.45%
+The components are learned from training paths, and all six increments sum to the official close-to-close target. Only the first three components are predicted.
