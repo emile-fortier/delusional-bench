@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 76
+Attempts: 77
 Shots:    1
 Verdict:  FAIL
 
@@ -664,3 +664,8 @@ Debits stay on their realized dates. Weekday contributions multiply to the total
 - Rank-only logit: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45%
 - Rank-interaction logit: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=-28.26%, hold=-9.45%
 Use the existing expert ledger's daily inputs. Midranks and tail clipping are defined by training rows only; this tests product interactions, not a fitted joint copula.
+
+**77 — Test normalized ordered areas of intraday price and flow** (`python3 fresh.py areas`).
+- Matched daily+hourly: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-34.13%, hold=-9.45%
+- Ordered path area augmentation: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-20.93%, hold=-9.45%
+The added features are the three antisymmetric second-order areas on a completed UTC day, not trade-level signatures. Verify the standard daily and hourly source manifests.
