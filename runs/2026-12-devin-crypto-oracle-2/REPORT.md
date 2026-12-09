@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 129
+Attempts: 130
 Shots:    1
 Verdict:  FAIL
 
@@ -1110,3 +1110,10 @@ did not verify publication or fill latency; none of these development
 results change that. The best raw development accuracy remains the
 retrospective 212/365 (58.08%, search-adjusted p=1.0). The holdout
 remained sealed.
+
+## Conditional representations, robust objectives and cross-asset transfer
+
+**130 — Rank completed sessions within volatility quintiles** (`python3 next_frontiers.py conditional_sessions`).
+- Unconditional session ranks: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-26.50%, hold=-9.45%
+- Volatility-quintile session ranks: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-33.27%, hold=-9.45%
+Both models use the same 120-session lookback and warmed dates. Only the reference sample used to map each completed return to a rank changes.
