@@ -349,33 +349,6 @@ UTC day, which does not establish historical publication vintages.
 Reproduce: `python3 archives.py fetch-positioning`, `sha256sum -c SHA256SUMS-positioning`,
 then `python3 archives.py positioning`.
 
-### Attempt 43: `python3 explore.py markov`
-
-- Sign-context Markov backoff: 187/365 (51.23%), p=0.33773235, family p=0.67546469, net=-47.42%, hold=-9.45%
-- Sign-context and logistic blend: 183/365 (50.14%), p=0.50000000, family p=1.00000000, net=-41.41%, hold=-9.45%
-
-These 365-day comparisons used pre-holdout data only. None of attempts
-36–43 reached the shot thresholds, so shot 2 remains sealed. Dated
-futures and positioning archives did not prove their publication
-vintages; the lagged exploratory results are not shot candidates.
-See [ATTEMPTS.md](ATTEMPTS.md) for the updated queue.
-
-### Attempt 42: `python3 explore.py network`
-
-- Matched BTC panel logistic: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-22.64%, hold=-9.45%
-- Signed rank lead-lag network: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-22.41%, hold=-9.45%
-
-
-### Attempt 41: `python3 explore.py cost`
-
-- Weighted net-payoff logistic: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-7.18%, hold=-9.45%
-
-
-### Attempt 40: `python3 explore.py kernel`
-
-- RBF margin C=0.1: 177/365 (48.49%), p=0.73500501, family p=1.00000000, net=-32.01%, hold=-9.45%
-- RBF margin C=1.0: 191/365 (52.33%), p=0.20117814, family p=0.40235628, net=-13.11%, hold=-9.45%
-
 ### Attempt 39: `python3 explore.py symbolic`
 
 - Nested symbolic policy: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-26.99%, hold=-9.45%
@@ -386,3 +359,34 @@ The symbolic search pre-generated expressions without labels. On every
 surrogate it reran the full nested selection and recorded the maximum
 across all expressions. Like attempt 32, it held the causal observed
 feature paths fixed: these are conditional diagnostics, not shot p-values.
+With the same daily, hourly and five-minute inputs as attempt 17, the
+symbolic search set a new retrospective campaign high of 212/365 (58.08%).
+That result was below 60%, was selected after scoring, and did not
+outperform the conditional null. The nested result was 175/365 (47.95%).
+
+### Attempt 40: `python3 explore.py kernel`
+
+- RBF margin C=0.1: 177/365 (48.49%), p=0.73500501, family p=1.00000000, net=-32.01%, hold=-9.45%
+- RBF margin C=1.0: 191/365 (52.33%), p=0.20117814, family p=0.40235628, net=-13.11%, hold=-9.45%
+
+### Attempt 41: `python3 explore.py cost`
+
+- Weighted net-payoff logistic: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-7.18%, hold=-9.45%
+
+### Attempt 42: `python3 explore.py network`
+
+- Matched BTC panel logistic: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-22.64%, hold=-9.45%
+- Signed rank lead-lag network: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-22.41%, hold=-9.45%
+
+### Attempt 43: `python3 explore.py markov`
+
+- Sign-context Markov backoff: 187/365 (51.23%), p=0.33773235, family p=0.67546469, net=-47.42%, hold=-9.45%
+- Sign-context and logistic blend: 183/365 (50.14%), p=0.50000000, family p=1.00000000, net=-41.41%, hold=-9.45%
+
+None of attempts 36–43 qualified for shot 2, so it remains sealed.
+The RBF model at C=1.0 was the most accurate fixed forecast in this
+batch. The weighted-payoff logistic had the strongest strategy return
+in this batch, beating buy-and-hold by 2.27 percentage points despite
+near-coin-flip accuracy. Dated futures and positioning archives did not
+establish publication vintages; the exploratory results are not shot
+candidates. See [ATTEMPTS.md](ATTEMPTS.md) for the updated queue.
