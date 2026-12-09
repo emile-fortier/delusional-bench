@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 56
+Attempts: 57
 Shots:    1
 Verdict:  FAIL
 
@@ -496,5 +496,15 @@ Attempt 56: The discrete transfer-entropy estimate is conditional mutual informa
 - Top alt indices:bits by fold: 5:0.0179/2:0.0160, 2:0.0119/5:0.0108, 2:0.0106/5:0.0097.
 
 Reproduce: `python3 history.py entropy`.
+
+Attempt 57: A monotone regularized mapping uses only earlier 90-day-block forecast scores and their outcomes. The ten experts are daily and flow logistics, reservoir, boosting, forest, symbolic, return quantiles, analog, TCN, and transformer. No external publication-uncertain series (on-chain, futures, options or liquidation archives) is included.
+
+- Ten-expert equal weights: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-2.28%, hold=-9.45%
+- calibration: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- equal weights: Brier=0.254344, log loss=0.702051.
+- calibrated: Brier=0.249974, log loss=0.693096.
+
+After verifying the daily, hourly and five-minute manifests, run
+`python3 combiner.py build` once, then `python3 combiner.py calibration`.
 
 All forecasts in this section are development-only.
