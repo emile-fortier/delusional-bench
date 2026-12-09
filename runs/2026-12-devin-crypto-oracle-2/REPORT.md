@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 71
+Attempts: 72
 Shots:    1
 Verdict:  FAIL
 
@@ -624,3 +624,15 @@ The weekday is the UTC date on which the target candle opens. The always-long
 strategy pays for entry and exit; the holding benchmark does not. The weekday
 control missed both progress gates. The expanding sign rate explains why a
 long bias is plausible, but it does not reproduce the fitted timing return.
+
+## Queue experiments and fresh development tests
+
+The 365 development targets are unchanged; no holdout was used. Build the
+existing `combiner.py` ledger before attempts 72, 74 and 75.
+
+**72 — Shrink ensemble forecasts toward a causal weekday prior** (`python3 queued.py calendar`).
+- Frozen ensemble: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- Frozen ensemble Brier=0.249974.
+- Calendar shrinkage: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-17.28%, hold=-9.45%
+- Calendar shrinkage Brier=0.250370.
+The mixing weight is fixed at one half; the weekday prior updates only after each completed target.
