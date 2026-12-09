@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 38
+Attempts: 39
 Shots:    1
 Verdict:  FAIL
 
@@ -348,3 +348,13 @@ UTC day, which does not establish historical publication vintages.
 
 Reproduce: `python3 archives.py fetch-positioning`, `sha256sum -c SHA256SUMS-positioning`,
 then `python3 archives.py positioning`.
+### Attempt 39: `python3 explore.py symbolic`
+
+- Nested symbolic policy: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-26.99%, hold=-9.45%
+- Retrospective max: 212/365, null 95%=223.0, null exceedances=484/499, family p=1.0000.
+- Nested selection: 175/365, null 95%=198.0, null exceedances=384/499, family p=1.0000.
+
+The symbolic search pre-generated expressions without labels. On every
+surrogate it reran the full nested selection and recorded the maximum
+across all expressions. Like attempt 32, it held the causal observed
+feature paths fixed: these are conditional diagnostics, not shot p-values.
