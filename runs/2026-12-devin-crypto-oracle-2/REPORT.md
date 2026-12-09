@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 171
+Attempts: 172
 Shots:    1
 Verdict:  FAIL
 
@@ -1413,3 +1413,12 @@ The archive does not establish historical publication latency; this is developme
 - Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
 - USDC/USDT peg dislocation: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-29.76%, hold=-9.45%
 This is the relative USDC/USDT exchange rate, not a measured peg to fiat USD.
+
+**172 — Same-venue stablecoin triangle.** Run `python3 new_archives.py fetch BTCUSDC`,
+`sha256sum -c SHA256SUMS-BTCUSDC SHA256SUMS-USDCUSDT SHA256SUMS`, and
+`python3 new_archives.py triangle`.
+- Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=1.00000000, net=-30.08%, hold=-9.45%
+- Unconverted quote premium: 176/365 (48.22%), p=0.76813397, family p=1.00000000, net=-35.50%, hold=-9.45%
+- Quote-converted triangle premium: 175/365 (47.95%), p=0.79882186, family p=1.00000000, net=-29.23%, hold=-9.45%
+The conversion adds log(USDC/USDT) to the raw BTC log-price difference.
+The daily closing marks need not be simultaneous executable quotes.

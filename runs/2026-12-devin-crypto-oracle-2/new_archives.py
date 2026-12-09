@@ -6,6 +6,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from campaign import dataset, logistic, score, walk_forward
+from dev import END, load_candles
 from market import START_AUX, fetch_zip, load_bars
 
 START_NEW = date(2024, 1, 1)
@@ -49,8 +50,8 @@ def peg():
 
 
 def triangle():
-    alternate, converter, main = (load_bars(pair, "1d", START_NEW)[:, 1]
-                                  for pair in ("BTCUSDC", "USDCUSDT", "BTCUSDT"))
+    alternate, converter = (load_bars(pair, "1d", START_NEW)[:, 1] for pair in ("BTCUSDC", "USDCUSDT"))
+    main = np.asarray([c.close for c in load_candles()][-(END-START_NEW).days:])
     raw = np.log(alternate/main)
     converted = converted_premium(alternate, converter, main)
     compare([("Unconverted quote premium", np.column_stack((raw, change(raw, 1), change(raw, 7)))),
