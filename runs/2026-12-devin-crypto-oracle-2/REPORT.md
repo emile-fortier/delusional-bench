@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 111
+Attempts: 112
 Shots:    1
 Verdict:  FAIL
 
@@ -976,3 +976,11 @@ The residual distribution uses the training prefix only. It is an empirical dist
 - Standardized rank logistic: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45%
 - Regularized whitened rank logistic: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.56%, hold=-9.45%
 The empirical marginal ranks and shrinkage covariance are fitted separately inside each training prefix.
+
+**112 — Learn a simplex over three completed liquidity sessions** (`python3 after_cutoff.py liquidity`).
+- Session simplex weights: [0.273 0.461 0.266]
+- Session simplex weights: [0.12  0.283 0.597]
+- Session simplex weights: [0.329 0.332 0.34 ]
+- Equal session mixture: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-22.90%, hold=-9.45%
+- Learned liquidity-session mixture: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-23.50%, hold=-9.45%
+Weight learning reads only inner out-of-fold predictions and outcomes; the shared daily baseline features are present in all three expert fits.
