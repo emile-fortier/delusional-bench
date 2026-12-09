@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 138
+Attempts: 139
 Shots:    1
 Verdict:  FAIL
 
@@ -1165,3 +1165,10 @@ were not re-audited.
 - Unconditional 120-session ranks: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-26.50%, hold=-9.45%
 - Kernel-weighted session ranks: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-33.21%, hold=-9.45%
 The Gaussian weights compare realized log variance only to earlier completed observations of the same UTC session.
+
+**139 — Estimate directional mass from a discrete return distribution** (`python3 fresh_signals.py knot_distribution`).
+- Matched binary logistic: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
+- Matched binary logistic Brier=0.255598.
+- Discrete distribution up probability: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-24.97%, hold=-9.45%
+- Discrete distribution up probability Brier=0.256243.
+The training-only cut at zero makes every bin entirely positive or nonpositive. Both fits use the same features and volatility-scaling warm-up.
