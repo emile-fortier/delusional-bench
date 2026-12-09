@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 45
+Attempts: 46
 Shots:    1
 Verdict:  FAIL
 
@@ -408,5 +408,11 @@ Attempt 45: [Binance.US](https://support.binance.us/en/articles/9843310-introduc
 - Binance.US vs global BTC/USDT premium: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-20.01%, hold=-9.45%
 
 Reproduce: `python3 sources.py fetch-us`, `sha256sum -c SHA256SUMS-us`, then `python3 sources.py premium`.
+
+Attempt 46: This checks existence of fixed public ZIP objects, not absence of liquidations. The Binance archive [maintainer notes](https://github.com/binance/binance-public-data/issues/337) USD-M removal and COIN-M discontinuation. ByKaranteli's [public mirror](https://github.com/bykarantelicom/crypto-datasets) starts collecting liquidations in July 2026, outside development, and was not downloaded. No comparable daily liquidation forecast ran.
+
+- Liquidation archive availability: 2/10 fixed spot-checks; 0/6 comparable-window spot-checks.
+
+Reproduce: `python3 sources.py liquidation`.
 
 The comparisons in this section are development-only.
