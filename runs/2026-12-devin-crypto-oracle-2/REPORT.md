@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 113
+Attempts: 114
 Shots:    1
 Verdict:  FAIL
 
@@ -993,3 +993,21 @@ The serial statistic ends with the latest completed return and uses the identica
 No attempt in 106–113 met the shot-2 gates. The holdout remained
 sealed. The best raw development accuracy is still the retrospective
 symbolic score (212/365, 58.08%, search-adjusted p=1.0).
+
+## Execution realism, uncertainty and additional models
+
+**114 — Stress delayed fills with adverse slippage** (`python3 queue_studies.py adverse`).
+- 05-minute unpenalized holding: -9.52%.
+- Ensemble, 0 bps slippage: +25.61%.
+- Ensemble, 10 bps slippage: +20.20%.
+- Ensemble, 25 bps slippage: +12.51%.
+- Ensemble, 50 bps slippage: +0.75%.
+- Rank-spline, 0 bps slippage: +13.82%.
+- Rank-spline, 10 bps slippage: -2.43%.
+- Rank-spline, 25 bps slippage: -22.59%.
+- Rank-spline, 50 bps slippage: -47.40%.
+- Robust level, 0 bps slippage: +16.74%.
+- Robust level, 10 bps slippage: -2.11%.
+- Robust level, 25 bps slippage: -24.86%.
+- Robust level, 50 bps slippage: -51.68%.
+The hypothetical haircut is charged on every position change, including terminal liquidation, in addition to the prompt fee. Holding is unpenalized.
