@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 123
+Attempts: 124
 Shots:    1
 Verdict:  FAIL
 
@@ -1074,3 +1074,8 @@ Each day supplies peak-to-trough drawdown, trough-to-peak run-up, and the order 
 - Daily and raw 8h returns: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-18.33%, hold=-9.45%
 - Relative ranks of 8h sessions: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-43.08%, hold=-9.45%
 Each return is compared to the previous 28 observations of the same UTC session, not to the same day's other sessions.
+
+**124 — Compare volume-time and clock-time path increments** (`python3 new_directions.py clocks`).
+- Equal clock-time increments: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-25.59%, hold=-9.45%
+- Equal quote-volume increments: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-40.34%, hold=-9.45%
+Both representations use sixteen increments and end at the same completed daily close. The volume-time representation interpolates within five-minute aggregates; it does not reconstruct exact trades.
