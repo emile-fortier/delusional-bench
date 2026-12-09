@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 192
+Attempts: 193
 Shots:    1
 Verdict:  FAIL
 
@@ -1570,3 +1570,11 @@ Scaling and regularization are frozen. The reported minimum summed hit count cho
 - Composed independent six-hour residuals: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-36.22%, hold=-9.45%
 - Composed independent six-hour residuals: Brier=0.255548.
 The four conditional means sum to the direct ridge mean, verified to floating-point tolerance; the new model changes only how the residual distribution is built. Independent segments are a modeling assumption.
+
+**193 — Tilt an empirical return density to conditional moments** (`python3 decision_geometry.py density_tilt`).
+- Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Daily logistic: Brier=0.255498.
+- Moment-tilted histogram: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-37.60%, hold=-9.45%
+- Moment-tilted histogram: Brier=0.253442.
+- Mean absolute moment-vector mismatch: 0.011714.
+A bounded-support histogram is reweighted by a ridge-regularized exponential tilt. Mean and second-moment targets can lie outside its achievable region, so approximate mismatch is measured rather than claiming exact reconstruction.
