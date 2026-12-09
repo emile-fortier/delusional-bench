@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 73
+Attempts: 74
 Shots:    1
 Verdict:  FAIL
 
@@ -642,3 +642,9 @@ The mixing weight is fixed at one half; the weekday prior updates only after eac
 - Nested era selector: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-14.49%, hold=-9.45%
 - Prior-selected lengths: expanding, expanding, expanding days (or expanding).
 The three choices are compared only on chronological inner predictions. Reproduce after verifying `SHA256SUMS-early`.
+
+**74 — Learn a self-supervised BTC feature-window representation** (`python3 queued.py reconstruction`).
+- Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Supervised temporal CNN: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
+- Future-window encoder: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-36.50%, hold=-9.45%
+The ridge encoder never fits an input–target pair crossing the outer cutoff. The supervised TCN comparison uses the matching fold scores in the expert ledger.
