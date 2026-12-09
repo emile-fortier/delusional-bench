@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 135
+Attempts: 136
 Shots:    1
 Verdict:  FAIL
 
@@ -1143,3 +1143,8 @@ The four groups are defined by training-only range and turnover medians. The smo
 - Direct ridge sign: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-25.47%, hold=-9.45%
 - Fejer-smoothed spectral sign proxy: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-5.89%, hold=-9.45%
 The sign proxy is an odd bounded function of returns normalized by the preceding 20-day RMS; regression remains on the same daily features.
+
+**136 — Add hourly buy and sell volume concentration** (`python3 next_frontiers.py concentration`).
+- Daily plus ordinary hourly features: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-34.13%, hold=-9.45%
+- Daily plus hourly volume concentration: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-24.10%, hold=-9.45%
+All shares use the previous completed day. The volume-return alignment measures within-day return weighted by excess hourly volume share over uniform.
