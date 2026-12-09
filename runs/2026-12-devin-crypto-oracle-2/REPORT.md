@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 16
+Attempts: 17
 Shots:    1
 Verdict:  FAIL
 
@@ -89,6 +89,8 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 15 | Five-minute microstructure proxies | 182/365 (49.86%) | 0.54167762 | −23.12% |
 | 16 reference | Daily logistic, shortened history | 178/365 (48.77%) | 0.69963001 | −29.79% |
 | 16 | Six-pair breadth, median and dispersion | 190/365 (52.05%) | 0.23186603 | −12.16% |
+| 17 | Engine retrospective best | 196/365 (53.70%) | 0.08673055; adjusted 1.0 | −9.13% |
+| 17 | Engine nested selector | 165/365 (45.21%) | 0.97031384; adjusted 1.0 | −43.18% |
 
 The hourly model underperformed the daily reference. The archive had one
 shortened BTC hourly bar and one missing hour. I
@@ -174,5 +176,14 @@ After verifying ETH and BNB archives from attempt 4, reproduce with
 `python3 micro_breadth.py fetch-breadth`, `sha256sum -c SHA256SUMS-breadth`,
 and `python3 micro_breadth.py breadth`.
 
-Next, test a nested search and paired dependence-aware uncertainty.
+The nested search ran 2,048 configurations in 4.37 seconds on one thread.
+It selected features, lag sets, transformations, ridge strengths and
+targets entirely inside each outer fold's training history. Selection
+did not generalize to the outer development folds. The retrospectively
+highest-accuracy configuration barely beat holding, but its corrected
+p-value was 1.0 and accuracy was 53.70%. Reproduce with
+`python3 engine.py search` after verifying the daily, hourly and
+five-minute archives. The [search ledger](ENGINE.csv) records every variant.
+
+Next, reproduce Roll's spread estimator and run a paired uncertainty audit.
 See the [attempt log and queue](ATTEMPTS.md).

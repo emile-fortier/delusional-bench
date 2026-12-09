@@ -102,7 +102,7 @@ def search():
     best = hits.argmax()
     size = len(names) + 1
     with (DATA / "engine-variants.csv").open("w", encoding="ascii", newline="") as stream:
-        output = csv.writer(stream)
+        output = csv.writer(stream, lineterminator="\n")
         output.writerow(("pack", "lags", "transform", "ridge", "target", "hits", "p_bonferroni"))
         for name, hit in zip(names, hits):
             output.writerow((*name, hit, f"{min(1, size * tail(int(hit), calls.shape[1])):.8f}"))
