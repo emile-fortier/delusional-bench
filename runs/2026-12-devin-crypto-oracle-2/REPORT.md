@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 130
+Attempts: 131
 Shots:    1
 Verdict:  FAIL
 
@@ -1117,3 +1117,8 @@ remained sealed.
 - Unconditional session ranks: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-26.50%, hold=-9.45%
 - Volatility-quintile session ranks: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-33.27%, hold=-9.45%
 Both models use the same 120-session lookback and warmed dates. Only the reference sample used to map each completed return to a rank changes.
+
+**131 — Use signed partial-correlation residual flows** (`python3 next_frontiers.py partial_network`).
+- Daily plus alt breadth: 190/365 (52.05%), p=0.23186603, family p=0.23186603, net=-21.14%, hold=-9.45%
+- Signed partial-correlation residual flows: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-23.73%, hold=-9.45%
+The BTC residual subtracts signed neighbor imbalance from BTC imbalance scaled by the sum of absolute edge weights. The graph uses only completed returns and the matched control uses ordinary alt breadth.
