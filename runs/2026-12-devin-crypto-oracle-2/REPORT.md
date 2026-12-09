@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 114
+Attempts: 115
 Shots:    1
 Verdict:  FAIL
 
@@ -1011,3 +1011,8 @@ symbolic score (212/365, 58.08%, search-adjusted p=1.0).
 - Robust level, 25 bps slippage: -24.86%.
 - Robust level, 50 bps slippage: -51.68%.
 The hypothetical haircut is charged on every position change, including terminal liquidation, in addition to the prompt fee. Holding is unpenalized.
+
+**115 — Condition the sign-run reversal hazard on turnover** (`python3 queue_studies.py hazard`).
+- Age-only transition: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-40.03%, hold=-9.45%
+- Age and turnover shock: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-45.85%, hold=-9.45%
+The volume shock uses the prior completed candle and the split uses its training-only median.
