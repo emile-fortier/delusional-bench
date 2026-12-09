@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 188
+Attempts: 189
 Shots:    1
 Verdict:  FAIL
 
@@ -1541,3 +1541,9 @@ The direct Binance spot pair measures realized ETH/BTC transactions and taker di
 - Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
 - Altcoin funding spillover: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-24.17%, hold=-9.45%
 The month-bounded Binance Vision futures archives stop in November 2025. During unobserved dates the last rates are carried forward and the observation age increases. Binance settlement times are not archive-vintage evidence.
+
+**189 — Audit the coin-margined perpetual contract multiplier** (`python3 market_structure.py units`). Verify `SHA256SUMS-inverse` before running it.
+- All contracts: 707 nonempty days; 0 candidate multiplier violations.
+- Taker-buy contracts: 707 nonempty days; 0 candidate multiplier violations.
+- Feasible common multiplier: [99.714334, 100.240880] USD per contract.
+If contract count times the multiplier is quote notional, dividing by reported base volume yields a contract-weighted price in the daily high–low range. The intersection is an inference from rounded archive fields, not a replacement for exchange specifications.
