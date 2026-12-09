@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 67
+Attempts: 68
 Shots:    1
 Verdict:  FAIL
 
@@ -587,3 +587,18 @@ The online calibrator predicts each target before using its outcome, resets to t
 - Half-life 180d: 181/365 (49.59%), p=0.58290221, family p=1.00000000, net=-17.69%, hold=-9.45%
 - Half-life 540d: 195/365 (53.42%), p=0.10448866, family p=0.20897732, net=-4.69%, hold=-9.45%
 Reproduce after verifying `SHA256SUMS-early`. Sample weights sum to the number of training rows in each fit so total nominal regularization weight does not change.
+
+**68 — Compare a fee-aware band against frozen calibrated calls** (`python3 ensemble_followup.py policy`).
+- Frozen calibration: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- Nested fee-aware band: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=20.88%, hold=-9.45%
+- Prior-selected entry/exit bands: 0.50/0.50, 0.55/0.45, 0.55/0.45; 36 position changes.
+Selection uses the last inner block excluding its terminal execution mark at the outer boundary. The strategy starts flat and carries positions across outer folds.
+
+Across attempts 61–68, calibrated and fee-aware variants sometimes improved
+simulated returns, but none met the directional shot gate. The best
+development accuracy overall remains the retrospectively selected symbolic
+result, 212/365 (58.08%), search-aware adjusted p=1.0. The result most
+important to verify next is whether the calibrated strategy outperforms a
+matched high-exposure timing placebo after a predeclared feature lag.
+The historical exchange archives do not establish original delivery latency;
+no holdout was opened.
