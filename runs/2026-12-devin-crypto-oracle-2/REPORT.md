@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 62
+Attempts: 63
 Shots:    1
 Verdict:  FAIL
 
@@ -554,3 +554,9 @@ on these development forecasts and does not correct for earlier model search.
 - Calibrated folds 182/183: 194/365 (53.15%), p=0.12473913, family p=0.24947827, net=15.74%, hold=-9.45%
 - Equal-weight folds 182/183: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-5.83%, hold=-9.45%
 The five-fold result was effectively tied with holding (a 0.01 percentage-point lead after rounding), and worse than equal weights. Neither split cleared the accuracy gate.
+
+**63 — Reprice the calibrated ensemble and decompose turnover** (`python3 ensemble_audit.py fees`).
+- Calibrated: 340/365 long days and 44 position changes; equal weights: 198/365 and 156 changes. Break-even versus holding: 94.8 bps/change.
+- At 0, 10, 25, 50, 100 and 200 bps, calibrated returns were +37.72%, +31.78%, +23.35%, +10.46%, −11.50% and −43.39%; equal weights +44.41%, +23.54%, −2.28%, −33.93%, −69.89% and −93.82%; holding −9.45%.
+- Fold 1: +2.31% vs −23.55% holding; fold 2: +52.87% for both; fold 3: −21.13% vs −22.52%.
+The fee gate cleared at 25 and 50 bps, but most of the edge over holding came from fold 1.
