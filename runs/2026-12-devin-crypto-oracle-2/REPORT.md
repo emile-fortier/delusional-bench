@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 69
+Attempts: 70
 Shots:    1
 Verdict:  FAIL
 
@@ -539,7 +539,7 @@ the forecast boundary; this is still a development comparison.
 
 ## Calibrated-ensemble robustness and follow-ups
 
-Reproduce attempts 61–66 and 68 after `python3 combiner.py build` as above.
+Reproduce attempts 61–66 and 68–70 after `python3 combiner.py build` as above.
 All new analyses use the original 365 development dates; shot 2 stays sealed.
 
 **61 — Paired block bootstrap** (`python3 ensemble_audit.py bootstrap`).
@@ -608,3 +608,11 @@ Frozen calibration +23.35% net; matched placebo median −13.20%, 95% range [−
 The randomization preserves exposure, each state’s run lengths, endpoints,
 and turnover within each fold. It tests random placement of these runs,
 not whether their observed ordering was independent of prior market regimes.
+
+**70 — One-day dissemination buffer** (`python3 ensemble_audit.py delay`).
+- Original timing calibration: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- One-day stale calibration: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
+- One-day stale equal weights: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-35.86%, hold=-9.45%
+The one-day lag cut accuracy and reversed the apparent after-fee edge; the original unbuffered fit is not a shot candidate.
+The fixed holdout remained sealed. Next: test whether a simpler expanding
+sign-rate calibrator explains the high long exposure without timing skill.
