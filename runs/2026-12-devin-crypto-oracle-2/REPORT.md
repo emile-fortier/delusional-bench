@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 172
+Attempts: 173
 Shots:    1
 Verdict:  FAIL
 
@@ -1422,3 +1422,9 @@ This is the relative USDC/USDT exchange rate, not a measured peg to fiat USD.
 - Quote-converted triangle premium: 175/365 (47.95%), p=0.79882186, family p=1.00000000, net=-29.23%, hold=-9.45%
 The conversion adds log(USDC/USDT) to the raw BTC log-price difference.
 The daily closing marks need not be simultaneous executable quotes.
+
+**173 — Measure exact sign revision distance between forecasts** (`python3 structural_tools.py revisions`).
+- Revision: Unweighted neighbors over Daily logistic; hit lead=2; erase with 1; reverse with 2.
+- Revision: Adjacency neighbors over Daily logistic; hit lead=1; erase with 1; reverse with 1.
+- Revision: Unweighted neighbors over Adjacency neighbors; hit lead=1; erase with 1; reverse with 1.
+A revision on a disagreement formerly favoring the leader cuts its hit lead by two; other revisions cannot do better. Applying the selected changes verifies each certificate. This does not claim the official labels were wrong.

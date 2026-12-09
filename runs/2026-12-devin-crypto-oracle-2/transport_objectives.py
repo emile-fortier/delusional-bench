@@ -52,8 +52,7 @@ def learned_weights(x, gap=28):
     return .25+.75*importance/importance.mean() if importance.any() else np.ones(x.shape[1])
 
 
-def adjacent_metric():
-    data = dataset()
+def adjacency_predictions(data):
     x, y = data[:2]
     reference, self_supervised = [], []
     for left, right in splits(len(y)):
@@ -65,8 +64,14 @@ def adjacent_metric():
             for output, distance in ((reference, d.sum(1)), (self_supervised, d @ weights)):
                 indices = np.argsort(distance, kind="stable")[:40]
                 output.append((flags[indices].sum()+1)/42)
-    score("Unweighted daily neighbors", np.asarray(reference), data)
-    score("Adjacency-trained diagonal metric", np.asarray(self_supervised), data)
+    return np.asarray(reference), np.asarray(self_supervised)
+
+
+def adjacent_metric():
+    data = dataset()
+    reference, self_supervised = adjacency_predictions(data)
+    score("Unweighted daily neighbors", reference, data)
+    score("Adjacency-trained diagonal metric", self_supervised, data)
 
 
 def relabel_probability(probability, proxy_labels, official_labels):
