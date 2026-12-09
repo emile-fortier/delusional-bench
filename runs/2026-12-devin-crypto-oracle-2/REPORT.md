@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 112
+Attempts: 113
 Shots:    1
 Verdict:  FAIL
 
@@ -984,3 +984,12 @@ The empirical marginal ranks and shrinkage covariance are fitted separately insi
 - Equal session mixture: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-22.90%, hold=-9.45%
 - Learned liquidity-session mixture: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-23.50%, hold=-9.45%
 Weight learning reads only inner out-of-fold predictions and outcomes; the shared daily baseline features are present in all three expert fits.
+
+**113 — Add causal signed serial persistence to rank logistic** (`python3 after_cutoff.py serial_state`).
+- Rank-only same warm-up: 201/365 (55.07%), p=0.02968616, family p=0.02968616, net=-1.90%, hold=-9.45%
+- Rank with signed serial persistence: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=-19.78%, hold=-9.45%
+The serial statistic ends with the latest completed return and uses the identical warm-up in both fits.
+
+No attempt in 106–113 met the shot-2 gates. The holdout remained
+sealed. The best raw development accuracy is still the retrospective
+symbolic score (212/365, 58.08%, search-adjusted p=1.0).

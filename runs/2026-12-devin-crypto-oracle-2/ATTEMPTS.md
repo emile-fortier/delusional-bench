@@ -114,7 +114,7 @@
 | 110 | 2 · empirical residual forecasts | Fit ridge with alpha 100 to volatility-scaled target returns. Estimate up probability from its forecast plus the empirical training residual distribution clipped at ±4, versus sign of the same point predictor. | Require at least +2 accuracy points over the point prediction and normal shot gates. | Scaled ridge sign: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-47.64%, hold=-9.45% Empirical residual distribution sign: 166/365 (45.48%), p=0.96250483, family p=0.96250483, net=-54.68%, hold=-9.45% |
 | 111 | 3 · regularized rank whitening | Replace regularization on standardized marginal ranks with a fold-specific whitening penalty using a 25% identity-shrunk rank covariance. | Require at least +2 accuracy points over matched rank-only and normal shot gates. | Standardized rank logistic: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45% Regularized whitened rank logistic: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.56%, hold=-9.45% |
 | 112 | 3 · nested session simplex | Train three daily-plus-intraday experts with the completed previous day's 00–08, 08–16 and 16–24 UTC return and taker imbalance, respectively. Compare equal mixing to shrinkage simplex weights fit on three 60-day inner validation windows. | Require at least +2 accuracy points over equal mixing and normal shot gates. | Session simplex weights: [0.273 0.461 0.266] Session simplex weights: [0.12  0.283 0.597] Session simplex weights: [0.329 0.332 0.34 ] Equal session mixture: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-22.90%, hold=-9.45% Learned liquidity-session mixture: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-23.50%, hold=-9.45% |
-| 113 | 4 · serial-state interaction | Append trailing 21-available-return signed lag-one cross-moment divided by second moment and its interaction with the latest return to the rank model. | Require at least +2 accuracy points over matched rank-only and normal shot gates. | Pending. |
+| 113 | 4 · serial-state interaction | Append trailing 21-available-return signed lag-one cross-moment divided by second moment and its interaction with the latest return to the rank model. | Require at least +2 accuracy points over matched rank-only and normal shot gates. | Rank-only same warm-up: 201/365 (55.07%), p=0.02968616, family p=0.02968616, net=-1.90%, hold=-9.45% Rank with signed serial persistence: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=-19.78%, hold=-9.45% |
 
 ## Queue
 
@@ -129,7 +129,9 @@
 9. **Build tools (§4 rung 5):** Reconcile trade-level and candle-level boundary summaries over a fixed bounded calendar; distinguish exchange timestamps from publication evidence.
 10. **Reframe (§4 rung 4):** Compare sign probabilities from a joint return-and-liquidation-risk target using only causal realized-volatility proxies.
 11. **Build tools (§4 rung 5):** Test rank-spline timing under run permutations matched on lagged volatility as well as length; retain a path-refit null as a stronger control.
-12. **Exotic (§4 rung 3):** Fit an ordinal transition model with causal signed-return run age rather than the number of discrete candle states.
-13. **Literature (§4 rung 2):** Compare simple robust residual-bootstrap forecasts with a two-state asymmetric volatility model.
+12. **Exotic (§4 rung 3):** Fit a discrete-time transition hazard that interacts capped sign-run age with the last completed turnover shock.
+13. **Literature (§4 rung 2):** Compare asymmetric two-state volatility forecasts to the empirical residual plug-in tested in attempt 110.
 14. **Reframe (§4 rung 4):** Measure strategy return at executable high/low price bounds around the delayed marks, preserving the frozen forecast tape.
-15. **Exotic (§4 rung 3):** Use a constrained simplex combination of early and late intraday liquidity states learned from prior-fold outcomes.
+15. **Exotic (§4 rung 3):** Rotate three prior-session experts with a shrinkage covariance penalty on their inner-fold forecast errors.
+16. **Build tools (§4 rung 5):** Independently perturb raw future archive bars and repeat the ensemble cutoff replay for all query dates.
+17. **Reframe (§4 rung 4):** Delay entry and explicitly charge one-sided adverse slippage at the first observed five-minute mark.
