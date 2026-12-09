@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 101
+Attempts: 102
 Shots:    1
 Verdict:  FAIL
 
@@ -872,3 +872,9 @@ The two recency-weighted logits use the same rows, weights and base mixture; the
 - Without initial 5m bar: 195/365 (53.42%), p=0.10448866, family p=0.31346598, net=-8.45%, hold=-9.45%
 - Without final 5m bar: 196/365 (53.70%), p=0.08673055, family p=0.26019166, net=-7.06%, hold=-9.45%
 The first and last bar are removed in separate fits. The three features summarize completed five-minute archive candles, not independently synchronized trades. Verify the daily and five-minute manifests.
+
+**102 — Use volatility-regime asymmetric outcome weights** (`python3 signal_trials.py regime_weighted`).
+- Matched unweighted logit: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
+- Symmetric payoff weights: 169/365 (46.30%), p=0.92867188, family p=1.00000000, net=-41.63%, hold=-9.45%
+- Regime-asymmetric payoff weights: 181/365 (49.59%), p=0.58290221, family p=1.00000000, net=-6.01%, hold=-9.45%
+Outcome magnitudes are clipped to .25–3 times lagged RMS; favored directional outcomes get an additional 1.75 multiplier. Both standardization and logistic fitting use only weighted prior rows.
