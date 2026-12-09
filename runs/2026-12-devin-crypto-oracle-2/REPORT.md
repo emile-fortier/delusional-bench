@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 96
+Attempts: 97
 Shots:    1
 Verdict:  FAIL
 
@@ -833,3 +833,15 @@ threshold. Attempts 89–96 did not justify shot 2. The campaign's best
 raw development accuracy remains 212/365 (58.08%) from the earlier
 retrospective symbolic search (search-adjusted p=1.0). The fixed holdout
 stayed sealed.
+
+## Execution timing, feature robustness, and alternative labels
+
+The original 365 development target dates and the sealed holdout are
+unchanged. Rebuild the existing expert ledger for commands that use it.
+
+**97 — Reprice frozen rank calls at delayed execution marks** (`python3 rank_followups.py execution`).
+- 00:00 UTC: spline +14.80%; rank-only -5.20%; holding -9.45%.
+- 00:15 UTC: spline +11.84%; rank-only -3.86%; holding -9.41%.
+- 01:00 UTC: spline +16.71%; rank-only -1.29%; holding -9.59%.
+- 04:00 UTC: spline +8.08%; rank-only -7.31%; holding -9.55%.
+The signals are unchanged; only the trade and holding entry marks differ. The strategy liquidates at the last daily close. Verify the daily and five-minute manifests.
