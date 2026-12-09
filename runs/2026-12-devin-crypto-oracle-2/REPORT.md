@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 108
+Attempts: 109
 Shots:    1
 Verdict:  FAIL
 
@@ -961,3 +961,8 @@ Both beat holding at the tested delayed marks; this is a price sensitivity test,
 - Rank-spline, 7d training purge: 195/365 (53.42%), p=0.10448866, family p=0.62693197, net=0.02%, hold=-9.45%
 - Robust level, 7d training purge: 205/365 (56.16%), p=0.01057379, family p=0.06344276, net=15.05%, hold=-9.45%
 The fit no longer depends on the immediately preceding fold-boundary labels. Test features still use completed bars through their own cutoff; this does not reproduce a one-day feature lag.
+
+**109 — Shrink signed run-age transitions** (`python3 after_cutoff.py ordinal_age`).
+- Prior-sign transition: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-32.98%, hold=-9.45%
+- Shrunk sign run age: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-35.33%, hold=-9.45%
+The run length uses completed signs only, clips at three, and shrinks toward the matching one-day sign rate.
