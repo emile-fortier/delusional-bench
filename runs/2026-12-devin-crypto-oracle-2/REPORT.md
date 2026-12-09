@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 115
+Attempts: 116
 Shots:    1
 Verdict:  FAIL
 
@@ -1016,3 +1016,8 @@ The hypothetical haircut is charged on every position change, including terminal
 - Age-only transition: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-40.03%, hold=-9.45%
 - Age and turnover shock: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-45.85%, hold=-9.45%
 The volume shock uses the prior completed candle and the split uses its training-only median.
+
+**116 — Score sign from a joint downside-risk classifier** (`python3 queue_studies.py joint_risk`).
+- Rank-only sign: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45%
+- Joint downside-risk/sign marginal: 198/365 (54.25%), p=0.05811486, family p=0.05811486, net=-2.08%, hold=-9.45%
+The target-day low assigns training labels only. Risk is a downside proxy, not observed liquidations.
