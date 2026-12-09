@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 181
+Attempts: 182
 Shots:    1
 Verdict:  FAIL
 
@@ -1490,3 +1490,8 @@ scored batch at eight.
 - Fixed six-pair basket: 168/365 (46.03%), p=0.94188514, family p=0.94188514, net=-48.50%, hold=-9.45%
 - Forward monthly liquidity basket: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-43.21%, hold=-9.45%
 A basket membership change uses the previous 30 completed days and remains fixed for the following month. The forecast reads basket summaries with an extra day of lag; this is a six-asset universe, not a market-wide index.
+
+**182 — Count the minimum shared mark changes that reverse the strategy ranking** (`python3 timing_reframes.py mark_revision`).
+- Mark revision: baseline relative wealth=-7.90%; minimum day revisions=2; relative wealth after optimal revisions=+0.8907%.
+- Witness offsets (scored day, minutes): (90, 55), (359, 55)
+In log wealth each day has one separable mark contribution. Sorting maximum gains by day gives an optimum certificate: no smaller set can gain more, and replaying the listed marks reproduces the crossing. The witness selects marks in hindsight.
