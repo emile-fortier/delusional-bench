@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 147
+Attempts: 148
 Shots:    1
 Verdict:  FAIL
 
@@ -1239,3 +1239,8 @@ The result did not meet the exploratory or shot gates.
 - Matched direct logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - Half-day path-class marginal sign: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-14.22%, hold=-9.45%
 The composite training label records the noon and subsequent movements plus the exact terminal sign. Impossible combinations are naturally absent; all forecast inputs are prior-day daily features.
+
+**148 — Classify first-passage outcomes to forecast terminal sign** (`python3 path_representations.py passage`).
+- Matched direct logistic: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
+- First-passage marginal sign: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-22.06%, hold=-9.45%
+Upper and lower barriers use the 20-day trailing RMS known before the target day. Touches are evaluated at archived hourly closes, not on the unobserved continuous path.
