@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 185
+Attempts: 186
 Shots:    1
 Verdict:  FAIL
 
@@ -1513,3 +1513,16 @@ The additional archive field is ordinary kline trade count. Dividing quote volum
 - Time-decay GP: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-30.80%, hold=-9.45%
 - Time-decay GP: Brier=0.256115.
 The two kernels use the same normalized feature distances. Only the temporal factor changes; both use the same last 400 completed targets and no optimizer.
+
+**186 — Learn directional covariates by sliced inverse regression** (`python3 timing_reframes.py sir`).
+- Direct daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Sliced inverse regression logistic: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-28.89%, hold=-9.45%
+The slices and whitening use only the outer training prefix. A logistic model on the two leading between-slice directions is compared with the ordinary daily model.
+
+No attempt in 178–186 qualified for shot 2. Eight entries were measured on
+development data; the ECB source audit was not scored. The holdout stayed
+sealed. Raw best remains 212/365 (58.08%, prior retrospective symbolic
+search, search-adjusted p=1.0). Verify `SHA256SUMS` for all model runs,
+`SHA256SUMS-cross` and `SHA256SUMS-breadth` for the basket, and
+`SHA256SUMS-micro` for the mark and activity tools. Archive-derived
+numbers do not establish actual publication or execution timing.
