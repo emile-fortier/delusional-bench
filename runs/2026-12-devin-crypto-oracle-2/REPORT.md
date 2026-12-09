@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 81
+Attempts: 82
 Shots:    1
 Verdict:  FAIL
 
@@ -706,3 +706,9 @@ or fixed-holdout prices were accessed.
 - Matched daily logistic: 187/365 (51.23%), p=0.33773235, family p=0.33773235, net=-22.38%, hold=-9.45%
 - Masked reconstruction residuals: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.13%, hold=-9.45%
 The decoder fits only complete historical windows; the matched daily control drops the same seven warm-up rows. The earlier future-window codec on matching dates scored 176/365.
+
+**82 — Test a volatility-triggered BTC training window** (`python3 ladder.py trigger`).
+- Expanding long-history control: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-14.49%, hold=-9.45%
+- Volatility-triggered window: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=10.88%, hold=-9.45%
+- Training rows by fold: [260, 382, 504].
+A trigger starts a new run of three same-direction threshold crossings, and cannot reduce training below 180 rows. Verify the daily and early BTC manifests.
