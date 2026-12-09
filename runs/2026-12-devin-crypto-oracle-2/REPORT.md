@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 91
+Attempts: 92
 Shots:    1
 Verdict:  FAIL
 
@@ -787,3 +787,9 @@ Each delayed data set loses only the first training rows; target dates and execu
 - Fold 2: spline +38.83%; holding +52.87%.
 - Fold 3: spline -23.65%; holding -22.52%.
 Original entry and exit debits remain on their execution dates. Fold attribution does not reset the position at fold boundaries.
+
+**92 — Rebuild both features and execution marks in the rank-family null** (`python3 rank_audit.py rebuilt`).
+- Observed maximum across three policies: 204/365; relative wealth +26.78%.
+- Hit count null exceedances 33/199; conditional family p=0.3400.
+- Relative wealth null exceedances 6/199; conditional family p=0.0700.
+This adjusts for the three tested rank models and two endpoints, not for the campaign-wide search. The sign process is conditional on the realized absolute-return and quote-volume paths. Hit and wealth maxima need not come from the same policy.
