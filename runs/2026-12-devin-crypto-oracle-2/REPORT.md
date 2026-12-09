@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 158
+Attempts: 159
 Shots:    1
 Verdict:  FAIL
 
@@ -1308,3 +1308,9 @@ The adjustment targets the two independently forecast intermediate signs. It pre
 - Continuation-ratio return bins: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.73%, hold=-9.45%
 - Continuation-ratio return bins: multiclass log loss=1.578461.
 Cutpoints and all conditional models are fold-local. The zero cutpoint preserves the exact BTC sign classification.
+
+**159 — Predict from a prequential mixture of sign suffixes** (`python3 identification.py suffix`).
+- Unconditional online: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
+- Order-one online: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-32.98%, hold=-9.45%
+- Universal suffix mixture: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-30.70%, hold=-9.45%
+Each context expert and its evidence weight see outcomes only after scoring that day. Higher-order experts use zero padding at the beginning of the training tape.
