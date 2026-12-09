@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 15
+Attempts: 16
 Shots:    1
 Verdict:  FAIL
 
@@ -87,6 +87,8 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 14 | Alignment at 16 UTC | 192/365 (52.60%) | 0.17306097; adjusted 0.34612194 | -11.83% |
 | 14 | Alignment at 08 UTC | 180/365 (49.32%) | 0.62323547; adjusted 1.00000000 | -21.45% |
 | 15 | Five-minute microstructure proxies | 182/365 (49.86%) | 0.54167762 | −23.12% |
+| 16 reference | Daily logistic, shortened history | 178/365 (48.77%) | 0.69963001 | −29.79% |
+| 16 | Six-pair breadth, median and dispersion | 190/365 (52.05%) | 0.23186603 | −12.16% |
 
 The hourly model underperformed the daily reference. The archive had one
 shortened BTC hourly bar and one missing hour. I
@@ -166,5 +168,11 @@ five-minute intervals with the previous close and zero volume.
 Reproduce with `python3 micro_breadth.py fetch-micro`,
 `sha256sum -c SHA256SUMS-micro`, then `python3 micro_breadth.py micro`.
 
-Next, test multi-asset breadth, a nested search, and paired dependence-aware
-uncertainty. See the [attempt log and queue](ATTEMPTS.md).
+Six-pair breadth beat its shortened-history reference by 3.29 percentage
+points, but did not beat buy-and-hold or reach the shot threshold.
+After verifying ETH and BNB archives from attempt 4, reproduce with
+`python3 micro_breadth.py fetch-breadth`, `sha256sum -c SHA256SUMS-breadth`,
+and `python3 micro_breadth.py breadth`.
+
+Next, test a nested search and paired dependence-aware uncertainty.
+See the [attempt log and queue](ATTEMPTS.md).
