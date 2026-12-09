@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 86
+Attempts: 87
 Shots:    1
 Verdict:  FAIL
 
@@ -736,3 +736,8 @@ A training-only ridge removes fitted dependence on volume and range. Ridge resid
 - Pre-development P(up) in low/down, low/up, high/down, high/up states: 0.5269, 0.4936, 0.5800, 0.4479.
 - Rebuilt maximum 204/365, null 95%=208.0; 26/199 exceedances, conditional family p=0.1350.
 Quote volume and return magnitudes stay fixed, candle shapes and taker flow are reflected when the sign changes, and both rank models are re-fitted to each path. The result is conditional on the magnitude path and does not adjust for earlier campaign searches.
+
+**87 — Test causal fast and slow Kalman drift features** (`python3 paths.py kalman`).
+- Matched daily logistic: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
+- Daily logistic with filtered drift: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-18.01%, hold=-9.45%
+The two states use fixed process-to-observation noise ratios .002 and .05. Both forecast tapes drop the same 20 warm-up returns.
