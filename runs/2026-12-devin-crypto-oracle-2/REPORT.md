@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 27
+Attempts: 28
 Shots:    1
 Verdict:  FAIL
 
@@ -262,4 +262,16 @@ No evaluation on the fixed holdout was made; shot count remains 1.
 The refreshed [idea queue](ATTEMPTS.md) includes marked Hawkes intensities,
 factor-neutral targets, online changepoints, vintage audits, dated-futures
 carry, and search-aware null simulations.
+
+## Structural methods and validation
+
+Attempt 28 used the fixed historical trade prefix from attempt 15. Its
+test NLL was 14.366524 versus 14.860832 for homogeneous Poisson
+(+3.33% improvement). This is one intraday sample, not evidence for
+a 365-day direction forecast. Reproduce with `python3 structural.py hawkes`.
+
+| Attempt | Candidate | Hits | One-sided p (adjusted where relevant) | Net return |
+| --- | --- | ---: | ---: | ---: |
+
+Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
