@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 176
+Attempts: 177
 Shots:    1
 Verdict:  FAIL
 
@@ -1444,3 +1444,17 @@ The update sees no target outcomes from the recent window. The first 60 replay w
 - Matched daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
 - Mirror-constrained candle model: 188/365 (51.51%), p=0.30036999, family p=0.30036999, net=-18.03%, hold=-9.45%
 The constraint negates price direction and taker-flow direction but leaves range and volume unchanged. This is a reflection in feature space, not a claim that the exchange produces literal mirror paths.
+
+**177 — Decompose the adjacency strategy gain by exact Shapley attribution** (`python3 structural_tools.py attribution`).
+- Shapley attribution: changed days=157; log wealth difference=+0.266004; price moves=+0.120822; turnover=+0.145182.
+- Shapley concentration: five largest days=13.95% of absolute contributions.
+Only adjacent decisions share a turnover term, so averaging their two switch orders recovers the exact all-order credit. The calculation explains development-period wealth, not forecasting or fill reliability.
+
+No attempt in 170–177 qualified for shot 2. The fixed holdout stayed
+sealed. The best development accuracy remains the earlier retrospective
+symbolic 212/365 (58.08%, search-adjusted p=1.0). The three new keyless
+Binance Vision panels come from the existing spot dataset terms; the
+files are not committed. Historical publication and fill times remain
+unverified. Reproduce the structural diagnostics after verifying
+`SHA256SUMS`; the archive comparisons additionally use the manifests
+listed with each command.
