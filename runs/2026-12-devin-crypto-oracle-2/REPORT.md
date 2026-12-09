@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 120
+Attempts: 121
 Shots:    1
 Verdict:  FAIL
 
@@ -1052,3 +1052,13 @@ Both weighting and calibration use inner out-of-fold probabilities and past outc
 - 21d refit with 1d training purge, Rank-only: 198/365 (54.25%), p=0.05811486, family p=0.11622971, net=-16.59%, hold=-9.45%
 - 21d refit with 1d training purge, Robust level: 199/365 (54.52%), p=0.04690360, family p=0.09380721, net=-13.54%, hold=-9.45%
 Both schedules omit the last pre-fit training row. Test features still use completed data at the forecast cutoff.
+
+**121 — Fit a fixed rank random-feature approximation** (`python3 queue_studies.py fourier`).
+- Matched rank-only logistic: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45%
+- Rank and random Fourier features: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-15.75%, hold=-9.45%
+Ranks and scales are training-only. Frequencies are fixed, not searched, and the nonlinear columns have stronger effective shrinkage.
+
+No result in attempts 114–121 qualified for shot 2. The previous audit
+detected no target-day look-ahead in the tested pipelines but did not
+verify publication or fill timing. The best raw development accuracy
+remains 212/365 (58.08%, search-adjusted p=1.0); the holdout stayed sealed.
