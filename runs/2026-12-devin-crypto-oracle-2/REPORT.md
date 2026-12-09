@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 174
+Attempts: 175
 Shots:    1
 Verdict:  FAIL
 
@@ -1432,3 +1432,10 @@ A revision on a disagreement formerly favoring the leader cuts its hit lead by t
 **174 — Measure sequential evidence beyond unknown sign persistence** (`python3 structural_tools.py persistence`).
 - Composite Markov evidence: terminal=0.014190; peak=2.733856 at day 169; crossed 20=False.
 For each fixed first-order binary Markov null, the likelihood ratio with the prefix-maximized denominator is no larger at any time than the ratio using that null's true parameters. This comparison conditions on the first observed prior sign and is not adjusted for retrospective campaign selection.
+
+**175 — Transport daily sign odds using unlabeled prior shift** (`python3 structural_tools.py prior_shift`).
+- Unadjusted probabilities: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Unadjusted probabilities: Brier=0.255498.
+- Transported class prior: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-7.43%, hold=-9.45%
+- Transported class prior: Brier=0.362266.
+The update sees no target outcomes from the recent window. The first 60 replay windows in each fold include some in-sample feature scores; the experiment assumes stable class-conditional score distributions and does not establish that assumption.
