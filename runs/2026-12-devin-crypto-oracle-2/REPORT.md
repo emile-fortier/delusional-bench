@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 99
+Attempts: 100
 Shots:    1
 Verdict:  FAIL
 
@@ -856,3 +856,12 @@ Within-fold shuffles preserve the number of long days, all run lengths and the e
 - One-day ordinal parent: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-33.92%, hold=-9.45%
 - Weekly-dispersion ordinal states: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-32.34%, hold=-9.45%
 The seven returns are all completed before the target, and the volatility threshold is fitted on training rows only. Both controls use the same warm-up.
+
+**100 — Shrink flow-specific calibration toward a shared response** (`python3 rank_followups.py pooled`).
+- Frozen calibration: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- Frozen calibration Brier=0.249974.
+- Single decayed logit: 170/365 (46.58%), p=0.91326945, family p=0.91326945, net=-37.27%, hold=-9.45%
+- Single decayed logit Brier=0.252708.
+- Pooled flow calibration: 172/365 (47.12%), p=0.87526087, family p=0.87526087, net=-42.73%, hold=-9.45%
+- Pooled flow calibration Brier=0.253123.
+The two recency-weighted logits use the same rows, weights and base mixture; the pooled fit adds only regularized slope and intercept deviations.
