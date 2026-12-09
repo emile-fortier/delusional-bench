@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 160
+Attempts: 161
 Shots:    1
 Verdict:  FAIL
 
@@ -1322,3 +1322,15 @@ Each context expert and its evidence weight see outcomes only after scoring that
 - Holding return bounds: [-9.52%, -9.40%].
 - Relative wealth bounds: [-20.80%, 8.89%].
 These are sharp bounds under independent daily marks anywhere within each first-bar interval, shared by both policies, with a fixed final close. They do not model fill probability, liquidity, or data-publication latency.
+
+**161 — Train a directional ranker on opposite-sign day pairs** (`python3 identification.py paired_rank`).
+- Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Paired-day ranker: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-20.72%, hold=-9.45%
+Pair orientation uses only training outcomes; no paired future observation is needed at prediction time. The fitted intercept makes mean training probability match the training sign rate.
+
+None of 154–161 qualified for shot 2. The holdout stayed sealed, and the
+earlier retrospective symbolic result of 212/365 (58.08%, search-adjusted
+p=1.0) remains the raw accuracy maximum. The fill bounds use archived
+prices and do not establish publication timing or actual execution.
+Reproduce with the commands above after verifying `SHA256SUMS`,
+`SHA256SUMS-hourly`, and `SHA256SUMS-micro`.
