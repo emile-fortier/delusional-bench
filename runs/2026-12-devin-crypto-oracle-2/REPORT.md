@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 13
+Attempts: 14
 Shots:    1
 Verdict:  FAIL
 
@@ -84,6 +84,8 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 11 | HAR-RV lagged variance + daily logistic | 187/365 (51.23%) | 0.33773235 | −23.23% |
 | 12 | Volatility regime | 186/365 (50.96%) | 0.37676453 | -21.63% |
 | 13 | Multi-horizon | 181/365 (49.59%) | 0.58290221 | -1.54% |
+| 14 | Alignment at 16 UTC | 192/365 (52.60%) | 0.17306097; adjusted 0.34612194 | -11.83% |
+| 14 | Alignment at 08 UTC | 180/365 (49.32%) | 0.62323547; adjusted 1.00000000 | -21.45% |
 
 The hourly model underperformed the daily reference. The archive had one
 shortened BTC hourly bar and one missing hour. I
@@ -151,6 +153,8 @@ comparisons exploratory even where within-family multiplicity is corrected.
 Reproduce attempt 12 with `python3 reframe.py regime`.
 
 Reproduce attempt 13 with `python3 reframe.py horizons`.
+
+Reproduce attempt 14 with `python3 reframe.py alignment`.
 
 Next, evaluate volume-clock imbalance with finer historical data if access
 terms and resource limits allow, and add paired, dependence-aware uncertainty
