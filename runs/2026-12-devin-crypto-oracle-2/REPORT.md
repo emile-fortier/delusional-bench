@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 168
+Attempts: 169
 Shots:    1
 Verdict:  FAIL
 
@@ -1382,3 +1382,18 @@ The metric uses no sign labels during training. Historical neighbors vote on the
 - Raw shifted label forecast: 180/365 (49.32%), p=0.62323547, family p=0.62323547, net=-24.00%, hold=-9.45%
 - Transition-corrected shifted label: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-21.36%, hold=-9.45%
 The correction assumes proxy errors are independent of covariates given the proxy sign. The scoring target remains the official midnight close.
+
+**169 — Compute a fee-aware hindsight accuracy and wealth frontier** (`python3 transport_objectives.py frontier`).
+- Unconstrained oracle return: +1090.43%; log wealth=2.476895.
+- At least 60% correct return: +1090.43%; log wealth=2.476895.
+- All directions correct return: +1036.34%; log wealth=2.430394.
+- Buy-and-hold return: -9.45%; log wealth=-0.099296.
+- Unconstrained optimal hit count: 342/365; hit count at constrained optimum: 342/365.
+The dynamic program conditions on future outcomes and prices. Its frontier is an oracle upper envelope, not a forecast or evidence of a realizable edge.
+
+No attempt in 162–169 qualified for shot 2; the original holdout stayed
+sealed. The raw development maximum is still the earlier retrospective
+symbolic 212/365 (58.08%, search-adjusted p=1.0). Timing replay does not
+establish publication latency or actual order execution. Use the commands
+above after verifying `SHA256SUMS`, `SHA256SUMS-hourly` and
+`SHA256SUMS-micro`.
