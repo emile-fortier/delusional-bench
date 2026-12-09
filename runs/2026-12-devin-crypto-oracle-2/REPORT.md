@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 82
+Attempts: 83
 Shots:    1
 Verdict:  FAIL
 
@@ -712,3 +712,10 @@ The decoder fits only complete historical windows; the matched daily control dro
 - Volatility-triggered window: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=10.88%, hold=-9.45%
 - Training rows by fold: [260, 382, 504].
 A trigger starts a new run of three same-direction threshold crossings, and cannot reduce training below 180 rows. Verify the daily and early BTC manifests.
+
+**83 — Compare asymmetric Student-t and baseline sign probabilities** (`python3 ladder.py distributions`).
+- Gaussian residuals: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-49.54%, hold=-9.45%
+- Empirical residuals: 171/365 (46.85%), p=0.89551134, family p=1.00000000, net=-47.55%, hold=-9.45%
+- Two-piece Student-t residuals: 169/365 (46.30%), p=0.92867188, family p=1.00000000, net=-47.86%, hold=-9.45%
+- Prior-fitted left/right Student-t scales: 0.834/0.844, 0.846/0.849, 0.835/0.841.
+All three policies share one ridge location model and causal trailing volatility. Only the distribution of its training residuals changes.
