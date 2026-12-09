@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 58
+Attempts: 59
 Shots:    1
 Verdict:  FAIL
 
@@ -514,5 +514,13 @@ Attempt 58: Class-conditional conformal scores use only earlier out-of-fold ense
 - Empirical set coverage 93.42%; empty 0, singleton 47, double 318.
 
 Using the same prior-only ledger, run `python3 combiner.py conformal`.
+
+Attempt 59: A three-block prior forecast ledger trains the correctness classifier with confidence, inter-expert spread and past market state. It flips the daily expert only where estimated correctness falls below 0.45.
+
+- Daily expert: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- meta: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=-17.50%, hold=-9.45%
+- Meta flips: 52/365.
+
+Using the same prior-only ledger, run `python3 combiner.py meta`.
 
 All forecasts in this section are development-only.
