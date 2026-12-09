@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 193
+Attempts: 194
 Shots:    1
 Verdict:  FAIL
 
@@ -1578,3 +1578,19 @@ The four conditional means sum to the direct ridge mean, verified to floating-po
 - Moment-tilted histogram: Brier=0.253442.
 - Mean absolute moment-vector mismatch: 0.011714.
 A bounded-support histogram is reweighted by a ridge-regularized exponential tilt. Mean and second-moment targets can lie outside its achievable region, so approximate mismatch is measured rather than claiming exact reconstruction.
+
+**194 — Integrate a beta-binomial hourly sign-count target** (`python3 decision_geometry.py sign_count`).
+- Count dispersion concentrations: 499.997, 499.997, 499.997.
+- Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Daily logistic: Brier=0.255498.
+- Beta-binomial hourly sign-count model: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-26.76%, hold=-9.45%
+- Beta-binomial hourly sign-count model: Brier=0.250520.
+All count probabilities and conditional daily-class rates are estimated on the training prefix, then integrated before any target-day hourly returns are observed. The scored label is the original daily endpoint.
+
+No attempt in 187–194 qualified for shot 2. The fixed holdout stayed
+sealed. The earlier retrospective symbolic 212/365 (58.08%, search-adjusted
+p=1.0) remains the raw development maximum. The latest archives were
+keyless Binance Vision data under its existing dataset terms; none were
+committed. Verify `SHA256SUMS` for all models, `SHA256SUMS-micro` for the
+latency frontier, and `SHA256SUMS-hourly` for the hourly targets. Neither
+the archive dates nor the timing frontier establish executable fills.
