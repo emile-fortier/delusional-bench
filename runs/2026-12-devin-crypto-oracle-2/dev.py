@@ -69,14 +69,14 @@ def fetch():
     print(f"Fetched and hashed {len(hashes)} development archives.")
 
 
-def candle_from_row(row):
+def candle_from_row(row, start=START):
     timestamp, end_timestamp = int(row[0]), int(row[6])
     day_units = 86_400_000_000 if timestamp >= 10**14 else 86_400_000
     offset, within_day = divmod(timestamp, day_units)
     if within_day or end_timestamp != (offset + 1) * day_units - 1:
         raise ValueError("archive contains a non-UTC-daily candle")
     day = EPOCH + offset * DAY
-    if not START <= day < END:
+    if not start <= day < END:
         raise ValueError(f"candle outside the development window: {day}")
     candle = Candle(*(float(row[i]) for i in (1, 2, 3, 4, 7, 10)))
     if not (

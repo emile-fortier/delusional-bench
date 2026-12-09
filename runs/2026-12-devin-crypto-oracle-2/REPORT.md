@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 54
+Attempts: 55
 Shots:    1
 Verdict:  FAIL
 
@@ -479,5 +479,13 @@ Attempt 54: The final query attends only to its 12 completed feature tokens (inc
 - transformer: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-30.28%, hold=-9.45%
 
 Reproduce: `python3 temporal.py transformer`.
+
+Attempt 55: The matched cutoff still uses the same 365 targets. Only the training start differs. Binance Vision supplies both samples with no venue or quote change.
+
+- Earlier same-venue history: 1218 consecutive BTC/USDT daily candles.
+- January 2021 start: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=2.65%, hold=-9.45%
+- September 2017 start: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-14.49%, hold=-9.45%
+
+Reproduce: `python3 history.py fetch` and `sha256sum -c SHA256SUMS-early`, then `python3 history.py compare`.
 
 All forecasts in this section are development-only.
