@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 131
+Attempts: 132
 Shots:    1
 Verdict:  FAIL
 
@@ -1122,3 +1122,8 @@ Both models use the same 120-session lookback and warmed dates. Only the referen
 - Daily plus alt breadth: 190/365 (52.05%), p=0.23186603, family p=0.23186603, net=-21.14%, hold=-9.45%
 - Signed partial-correlation residual flows: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-23.73%, hold=-9.45%
 The BTC residual subtracts signed neighbor imbalance from BTC imbalance scaled by the sum of absolute edge weights. The graph uses only completed returns and the matched control uses ordinary alt breadth.
+
+**132 — Measure half-day reversal persistence** (`python3 next_frontiers.py reversals`).
+- Half-day path geometry: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-10.42%, hold=-9.45%
+- Half-day reversal persistence: 180/365 (49.32%), p=0.62323547, family p=0.62323547, net=-17.72%, hold=-9.45%
+Both models see the same completed half-day returns, run-up and drawdown; the extra measurements are fractions of the 12 hourly observations satisfying the post-extreme midpoint conditions.
