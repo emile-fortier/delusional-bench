@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 200
+Attempts: 201
 Shots:    1
 Verdict:  FAIL
 
@@ -1641,3 +1641,10 @@ Only associations agreeing in sign across at least three of four training-era bl
 - Class subspace reconstruction: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-26.77%, hold=-9.45%
 - Class subspace reconstruction: Brier=0.251957.
 The class-specific subspaces and logistic calibration use only training data. The calibration errors are in-sample.
+
+**201 — Fit a conditional-information tree for directional signs** (`python3 structured_daily.py tree`).
+- Tertile naive Bayes: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-29.08%, hold=-9.45%
+- Tertile naive Bayes: Brier=0.275184.
+- Conditional mutual-information tree: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-27.24%, hold=-9.45%
+- Conditional mutual-information tree: Brier=0.265353.
+The dependency tree and quantization are fit inside each training fold. The reported p-values do not adjust for the campaign-wide search.
