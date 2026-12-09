@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 166
+Attempts: 167
 Shots:    1
 Verdict:  FAIL
 
@@ -1370,3 +1370,8 @@ The equal-capital mixture uses one-quarter, one-half, and full probability-impli
 - Midnight-only training: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-33.26%, hold=-9.45%
 - Rolling 24-hour training: 170/365 (46.58%), p=0.91326945, family p=0.91326945, net=-28.17%, hold=-9.45%
 The midnight rows matched the official daily label numerically. Rolling labels overlap inside training and are not independent; all are complete by the fold boundary. The first run failed before fitting because the sliding-window axis was not specified; declaring the time axis fixed it.
+
+**167 — Learn daily retrieval geometry from temporal adjacency** (`python3 transport_objectives.py adjacent_metric`).
+- Unweighted daily neighbors: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=-10.15%, hold=-9.45%
+- Adjacency-trained diagonal metric: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=8.81%, hold=-9.45%
+The metric uses no sign labels during training. Historical neighbors vote on the official endpoint sign, and each query uses the feature vector at the forecast cutoff.
