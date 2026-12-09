@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 64
+Attempts: 65
 Shots:    1
 Verdict:  FAIL
 
@@ -566,3 +566,11 @@ The fee gate cleared at 25 and 50 bps, but most of the edge over holding came fr
 - Accuracy null exceedances 57/199; family p=0.5800.
 - Relative wealth null exceedances 0/199; family p=0.0100.
 The wealth signal cleared the exploratory conditional gate, not the directional gate. Circular alignment is a stress-test assumption, not exchangeability under changing regimes. The frozen expert scores were trained on real labels: the null does not account for the campaign-wide search or refit the underlying models.
+
+**65 — Audit leave-one-family-out ensemble calibration** (`python3 ensemble_followup.py ablate`).
+- Full calibration: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- Omit linear: 193/365 (52.88%), p=0.14757978, family p=0.59031913, net=18.11%, hold=-9.45%
+- Omit sequence: 194/365 (53.15%), p=0.12473913, family p=0.49895654, net=11.39%, hold=-9.45%
+- Omit trees: 192/365 (52.60%), p=0.17306097, family p=0.69224388, net=25.36%, hold=-9.45%
+- Omit other nonlinear: 184/365 (50.41%), p=0.45832238, family p=1.00000000, net=-15.73%, hold=-9.45%
+The full and reduced mixtures are all development-only; family p-values account for the four omissions.
