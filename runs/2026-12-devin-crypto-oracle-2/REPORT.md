@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 116
+Attempts: 117
 Shots:    1
 Verdict:  FAIL
 
@@ -1021,3 +1021,8 @@ The volume shock uses the prior completed candle and the split uses its training
 - Rank-only sign: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45%
 - Joint downside-risk/sign marginal: 198/365 (54.25%), p=0.05811486, family p=0.05811486, net=-2.08%, hold=-9.45%
 The target-day low assigns training labels only. Risk is a downside proxy, not observed liquidations.
+
+**117 — Condition asymmetric-volatility residual forecasts on state** (`python3 queue_studies.py asym_residual`).
+- Pooled asymmetric residual forecast: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-50.63%, hold=-9.45%
+- Two-state asymmetric residual forecast: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-50.10%, hold=-9.45%
+The variance is emitted before the returned outcome, and negative squared returns receive twice the weight of positive ones.
