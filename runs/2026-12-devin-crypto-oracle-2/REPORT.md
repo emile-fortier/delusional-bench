@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 74
+Attempts: 75
 Shots:    1
 Verdict:  FAIL
 
@@ -648,3 +648,14 @@ The three choices are compared only on chronological inner predictions. Reproduc
 - Supervised temporal CNN: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
 - Future-window encoder: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-36.50%, hold=-9.45%
 The ridge encoder never fits an input–target pair crossing the outer cutoff. The supervised TCN comparison uses the matching fold scores in the expert ledger.
+
+**75 — Attribute calibrated excess wealth by UTC weekday** (`python3 queued.py calendar_payoff`).
+- Monday: relative wealth contribution +10.04%, family 95% CI [-4.93%, +34.92%].
+- Tuesday: relative wealth contribution +16.43%, family 95% CI [+1.17%, +50.60%].
+- Wednesday: relative wealth contribution +24.36%, family 95% CI [-7.44%, +72.36%].
+- Thursday: relative wealth contribution -10.18%, family 95% CI [-40.05%, +44.65%].
+- Friday: relative wealth contribution +12.20%, family 95% CI [+10.53%, +13.62%].
+- Saturday: relative wealth contribution -0.23%, family 95% CI [-2.65%, +1.35%].
+- Sunday: relative wealth contribution +9.80%, family 95% CI [-3.08%, +36.86%].
+- Total: relative wealth contribution +75.94%, family 95% CI [-8.76%, +252.57%].
+Debits stay on their realized dates. Weekday contributions multiply to the total on the wealth scale; the family-wise intervals condition on these two fitted strategies.
