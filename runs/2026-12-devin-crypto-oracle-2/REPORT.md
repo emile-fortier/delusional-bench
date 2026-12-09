@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 53
+Attempts: 54
 Shots:    1
 Verdict:  FAIL
 
@@ -473,5 +473,11 @@ Attempt 53: The network fits eight channels per layer on sequences of at most 12
 - tcn: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
 
 Reproduce: `python3 temporal.py tcn`.
+
+Attempt 54: The final query attends only to its 12 completed feature tokens (including itself), with fixed positional inputs, a feature projection, residual and feed-forward layer. It uses the same fixed optimizer and L2 settings as the TCN.
+
+- transformer: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-30.28%, hold=-9.45%
+
+Reproduce: `python3 temporal.py transformer`.
 
 All forecasts in this section are development-only.
