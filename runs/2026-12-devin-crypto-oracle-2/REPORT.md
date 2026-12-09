@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 157
+Attempts: 158
 Shots:    1
 Verdict:  FAIL
 
@@ -1301,3 +1301,10 @@ Only the within-state emissions change; the prior-day query state, hour-specific
 - Coherent joint-class sign: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-17.15%, hold=-9.45%
 - Coherent joint-class sign: Brier=0.255524; mean margin error=0.000000.
 The adjustment targets the two independently forecast intermediate signs. It preserves the support of the fitted joint model and does not constrain the outcome being scored. The first run failed only when aggregating unequal-length fold diagnostics; concatenating them fixed reporting without changing any forecasts.
+
+**158 — Estimate an ordered distribution with continuation hazards** (`python3 joint_forecasts.py continuation`).
+- Nominal return-bin multinomial: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-20.99%, hold=-9.45%
+- Nominal return-bin multinomial: multiclass log loss=1.582795.
+- Continuation-ratio return bins: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.73%, hold=-9.45%
+- Continuation-ratio return bins: multiclass log loss=1.578461.
+Cutpoints and all conditional models are fold-local. The zero cutpoint preserves the exact BTC sign classification.
