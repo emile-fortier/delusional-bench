@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 92
+Attempts: 93
 Shots:    1
 Verdict:  FAIL
 
@@ -793,3 +793,14 @@ Original entry and exit debits remain on their execution dates. Fold attribution
 - Hit count null exceedances 33/199; conditional family p=0.3400.
 - Relative wealth null exceedances 6/199; conditional family p=0.0700.
 This adjusts for the three tested rank models and two endpoints, not for the campaign-wide search. The sign process is conditional on the realized absolute-return and quote-volume paths. Hit and wealth maxima need not come from the same policy.
+
+**93 — Stress volatility-triggered training against recent rolling fits** (`python3 queue_next.py trigger_stress`).
+- Expanding 182/183: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-16.49%, hold=-9.45%
+- Rolling 260d 182/183: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-4.35%, hold=-9.45%
+- Triggered 182/183: 179/365 (49.04%), p=0.66226765, family p=1.00000000, net=-1.10%, hold=-9.45%
+- Triggered training counts for 182/183: [np.int64(260), np.int64(442)].
+- Expanding 73/73/73/73/73: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-20.54%, hold=-9.45%
+- Rolling 260d 73/73/73/73/73: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-19.36%, hold=-9.45%
+- Triggered 73/73/73/73/73: 182/365 (49.86%), p=0.54167762, family p=1.00000000, net=-5.16%, hold=-9.45%
+- Triggered training counts for 73/73/73/73/73: [np.int64(260), np.int64(333), np.int64(406), np.int64(479), np.int64(552)].
+The 260-day rolling control matches the original first-fold length, not the lengths of all triggered folds. Verify the daily and early-archive manifests.
