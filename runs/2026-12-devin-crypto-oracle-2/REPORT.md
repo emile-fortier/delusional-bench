@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 152
+Attempts: 153
 Shots:    1
 Verdict:  FAIL
 
@@ -1266,3 +1266,13 @@ Distances see the completed prior day, not the target path. The activity compone
 - Pooled threshold-response logistic: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-15.37%, hold=-9.45%
 - Pooled threshold-response logistic Brier=0.253095.
 Training uses five binary comparisons per day; the forecast evaluates the shared model only at zero. Both controls use the same 20-day warm-up.
+
+**153 — Forecast absolute BTC direction through market-relative classes** (`python3 path_representations.py market_relative`).
+- Matched direct logistic: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-27.34%, hold=-9.45%
+- Relative-market state marginal sign: 187/365 (51.23%), p=0.33773235, family p=0.33773235, net=-20.66%, hold=-9.45%
+BTC relative performance versus the equal ETH/BNB return is an auxiliary training outcome. The absolute BTC sign and trading costs remain unchanged.
+
+No attempt in 146–153 qualified for shot 2. The original holdout stayed
+sealed. The best raw development accuracy remains the earlier retrospective
+symbolic result of 212/365 (58.08%, search-adjusted p=1.0). Publication
+and fill latency were not re-audited.
