@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 195
+Attempts: 196
 Shots:    1
 Verdict:  FAIL
 
@@ -1601,3 +1601,7 @@ the archive dates nor the timing frontier establish executable fills.
 - Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
 - Mineable BTC-quoted breadth: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-32.53%, hold=-9.45%
 The new Binance Vision panels are lagged by an extra UTC day. Historical archive publication vintages remain unverified. Bitstamp was excluded because its robots policy disallows /api/; no Bitstamp data was requested.
+
+**196 — Compute sharp bounds for model ranking with missing labels** (`python3 evidence_bounds.py masked_ranking`). Verify `SHA256SUMS` for all dataset-dependent commands below.
+- Adjacency minus logistic: observed +1 hits; unrestricted mask (-11, 9); known masked totals (-11, 9).
+The bounds permit all otherwise unspecified masked labels, even when the fold totals are known. The high prior-range mask is a retrospective diagnostic.
