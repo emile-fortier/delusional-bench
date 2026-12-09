@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 89
+Attempts: 90
 Shots:    1
 Verdict:  FAIL
 
@@ -765,3 +765,11 @@ Rebuild the existing `combiner.py` ledger as above for commands that use it.
 - Rank-only 73/73/73/73/73: 201/365 (55.07%), p=0.02968616, family p=0.05937233, net=-12.11%, hold=-9.45%
 - Rank-spline 73/73/73/73/73: 198/365 (54.25%), p=0.05811486, family p=0.11622971, net=14.45%, hold=-9.45%
 Both splits preserve the 365 development targets. All ranks, spline knots and coefficients are fitted on the corresponding training prefix.
+
+**90 — Delay rank features without moving development targets** (`python3 rank_audit.py delays`).
+- Rank-spline unlagged: 200/365 (54.79%), p=0.03749517, family p=0.03749517, net=14.80%, hold=-9.45%
+- Rank-only 1d stale: 181/365 (49.59%), p=0.58290221, family p=1.00000000, net=-29.62%, hold=-9.45%
+- Rank-spline 1d stale: 184/365 (50.41%), p=0.45832238, family p=0.91664477, net=-30.26%, hold=-9.45%
+- Rank-only 2d stale: 176/365 (48.22%), p=0.76813397, family p=1.00000000, net=-34.85%, hold=-9.45%
+- Rank-spline 2d stale: 177/365 (48.49%), p=0.73500501, family p=1.00000000, net=-21.12%, hold=-9.45%
+Each delayed data set loses only the first training rows; target dates and execution marks are the same. This imposes a feature buffer, not evidence of archival dissemination timing.
