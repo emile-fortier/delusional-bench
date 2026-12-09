@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 32
+Attempts: 33
 Shots:    1
 Verdict:  FAIL
 
@@ -274,11 +274,11 @@ a 365-day direction forecast. Reproduce with `python3 structural.py hawkes`.
 | --- | --- | ---: | ---: | ---: |
 | 29 | Direct ridge (same inputs) | 167/365 (45.75%) | 0.95309640 | -41.28% |
 | 29 | Residual + predicted market factor | 174/365 (47.67%) | 0.82693903 | -31.49% |
-
-Reproduce attempt 29 with `python3 structural.py factor`.
 | 30 | Online changepoint posterior | 188/365 (51.51%) | 0.30036999 | -18.20% |
 
-Reproduce attempt 30 with `python3 structural.py changepoint`.
+Buy-and-hold returned −9.45% across these comparisons. Reproduce attempts
+29 and 30 with `python3 structural.py factor` and
+`python3 structural.py changepoint`, respectively.
 
 Attempt 31 verified the three Coin Metrics response hashes and audited their
 schema. Coin Metrics days without timestamp proof: 1072; all eight derived columns are excluded from
@@ -298,6 +298,10 @@ the sign sequence can break at block boundaries. The rule matrix is held
 fixed rather than regenerated from surrogate returns, so the null is a
 sensitivity check, not a fully simulated market or a holdout p-value.
 Reproduce with `python3 evidence.py null`.
+
+Attempt 33 (`python3 adaptive.py experts`):
+  - Equal-weight experts: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-10.45%, hold=-9.45%
+  - Discounted-loss experts: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-2.68%, hold=-9.45%
 
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
