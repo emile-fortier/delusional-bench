@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 80
+Attempts: 81
 Shots:    1
 Verdict:  FAIL
 
@@ -695,3 +695,14 @@ No development outcome changes the fixed holdout or availability rules.
 The holdout stayed sealed. The next data question is whether intraday
 relative rank is measurable from keyless session archives with the
 forecast-boundary timing documented.
+
+## Reconstruction, latency and path-dependent model tests
+
+All results below are on the same 365 development dates. Rebuild the
+existing expert ledger for the matched daily inputs; no new external archives
+or fixed-holdout prices were accessed.
+
+**81 — Test masked flow reconstruction with a daily skip connection** (`python3 ladder.py masked`).
+- Matched daily logistic: 187/365 (51.23%), p=0.33773235, family p=0.33773235, net=-22.38%, hold=-9.45%
+- Masked reconstruction residuals: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.13%, hold=-9.45%
+The decoder fits only complete historical windows; the matched daily control drops the same seven warm-up rows. The earlier future-window codec on matching dates scored 176/365.
