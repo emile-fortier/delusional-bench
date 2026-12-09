@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 159
+Attempts: 160
 Shots:    1
 Verdict:  FAIL
 
@@ -1314,3 +1314,11 @@ Cutpoints and all conditional models are fold-local. The zero cutpoint preserves
 - Order-one online: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-32.98%, hold=-9.45%
 - Universal suffix mixture: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-30.70%, hold=-9.45%
 Each context expert and its evidence weight see outcomes only after scoring that day. Higher-order experts use zero padding at the beginning of the training tape.
+
+**160 — Bound strategy performance by first-bar OHLC** (`python3 identification.py bounds`).
+- Frozen daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Daily opening marks in first five-minute range: 365/365.
+- Strategy return bounds: [-28.25%, -1.48%].
+- Holding return bounds: [-9.52%, -9.40%].
+- Relative wealth bounds: [-20.80%, 8.89%].
+These are sharp bounds under independent daily marks anywhere within each first-bar interval, shared by both policies, with a fixed final close. They do not model fill probability, liquidity, or data-publication latency.
