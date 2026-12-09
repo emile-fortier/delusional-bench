@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 37
+Attempts: 38
 Shots:    1
 Verdict:  FAIL
 
@@ -317,13 +317,6 @@ rule, with family-adjusted p=1.0. No holdout data were opened.
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
 
-Attempt 37: This used all aggregate trades for one fixed day, not isolated prefixes or all raw individual fills. Exact and proxy bucket sizes used the same preceding seven days of volume. It checks the estimator, not direction predictability.
-  - 2,046,567 aggTrades, 105 complete volume buckets, max daily reconciliation error 0.00000000%.
-  - Trade-order VPIN 0.176200; five-minute VPIN proxy 0.158105; five-minute time-clock mean imbalance 0.213958.
-
-Reproduce: `python3 archives.py fetch-trades`, `sha256sum -c SHA256SUMS-full-trades`,
-then `python3 archives.py vpin`.
-
 ## Derivatives, trade-level checks, and new model families
 
 Attempt 36: Fixed quarterly COIN-M contracts were kept separate from perpetuals. Maturity is measured in calendar days; missing quotes/slope are flagged. The curve is delayed one additional UTC day; archival availability is not proven.
@@ -333,3 +326,25 @@ Attempt 36: Fixed quarterly COIN-M contracts were kept separate from perpetuals.
 
 Reproduce: `python3 archives.py fetch-carry`, `sha256sum -c SHA256SUMS-dated`,
 then `python3 archives.py carry`.
+
+Attempt 37 used all aggregate trades for one fixed day, not isolated
+prefixes or all raw individual fills. Exact and proxy bucket sizes used
+the same preceding seven days of volume. It checks the estimator, not
+direction predictability.
+
+- 2,046,567 aggTrades, 105 complete volume buckets, max daily reconciliation error 0.00000000%.
+- Trade-order VPIN 0.176200; five-minute VPIN proxy 0.158105; five-minute time-clock mean imbalance 0.213958.
+
+Reproduce: `python3 archives.py fetch-trades`, `sha256sum -c SHA256SUMS-full-trades`,
+then `python3 archives.py vpin`.
+
+Attempt 38 recovered 101/101 Monday snapshots. The metrics capture open
+interest and taker flow, not individual liquidation events. Forward-held
+features include age since the last snapshot and are delayed by one full
+UTC day, which does not establish historical publication vintages.
+
+- Open interest and taker positioning: 174/365 (47.67%), p=0.82693903, net=-31.62%.
+- Matched daily reference: 178/365 (48.77%), p=0.69963001, net=-29.79%; buy-and-hold: -9.45%.
+
+Reproduce: `python3 archives.py fetch-positioning`, `sha256sum -c SHA256SUMS-positioning`,
+then `python3 archives.py positioning`.
