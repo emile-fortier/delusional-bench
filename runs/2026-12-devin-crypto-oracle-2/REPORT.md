@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 50
+Attempts: 51
 Shots:    1
 Verdict:  FAIL
 
@@ -434,5 +434,10 @@ Attempt 49 (`python3 reframes_more.py scaled`): The feature set and alpha are he
 Attempt 50 (`python3 reframes_more.py jumps`): Bipower variation measures adjacent products of hourly absolute returns. The excess realized variance is signed by the largest hourly move.
 
 - Bipower and signed jump share: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-8.06%, hold=-9.45%
+
+Attempt 51 (`python3 reframes_more.py rank_reversal`): BTC rank, four-day rank movement, alt rank dispersion and its interaction with BTC's prior return are available before the target close.
+
+- Matched BTC-only logit: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-20.95%, hold=-9.45%
+- Cross-asset rank drift and reversal: 159/365 (43.56%), p=0.99405682, family p=0.99405682, net=-44.18%, hold=-9.45%
 
 The comparisons in this section are development-only.
