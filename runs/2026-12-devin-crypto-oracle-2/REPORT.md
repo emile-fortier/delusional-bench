@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 59
+Attempts: 60
 Shots:    1
 Verdict:  FAIL
 
@@ -523,4 +523,16 @@ Attempt 59: A three-block prior forecast ledger trains the correctness classifie
 
 Using the same prior-only ledger, run `python3 combiner.py meta`.
 
-All forecasts in this section are development-only.
+Attempt 60: Stacking chooses among three fixed penalty strengths on the last inner 90-day block, then refits on all inner calls before making outer predictions. No outer outcome enters an expert or stacker's corresponding fit.
+
+- Ten-expert equal weights: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-2.28%, hold=-9.45%
+- stack: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-32.05%, hold=-9.45%
+- Prior inner-block strengths: [0.03, 0.03, 0.03].
+
+Using the same prior-only ledger, run `python3 combiner.py stack`.
+
+None of attempts 53–60 qualified for shot 2. The highest raw accuracy
+overall remains the retrospectively chosen 212/365 (58.08%) symbolic
+expression, with search-aware adjusted p=1.0. The holdout stayed sealed.
+Historical archive timestamps do not establish original delivery at
+the forecast boundary; this is still a development comparison.
