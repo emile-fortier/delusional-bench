@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 170
+Attempts: 171
 Shots:    1
 Verdict:  FAIL
 
@@ -1407,3 +1407,9 @@ above after verifying `SHA256SUMS`, `SHA256SUMS-hourly` and
 PAXG is a gold-denominated token traded on Binance, not an independent spot-gold reference.
 The new predictors use data ending at least one complete UTC day before forecast midnight.
 The archive does not establish historical publication latency; this is development-only.
+
+**171 — USDC/USDT peg dislocation and flow.** Run `python3 new_archives.py fetch USDCUSDT`,
+`sha256sum -c SHA256SUMS-USDCUSDT`, and `python3 new_archives.py peg`.
+- Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
+- USDC/USDT peg dislocation: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-29.76%, hold=-9.45%
+This is the relative USDC/USDT exchange rate, not a measured peg to fiat USD.
