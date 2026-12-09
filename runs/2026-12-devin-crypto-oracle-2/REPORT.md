@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 102
+Attempts: 103
 Shots:    1
 Verdict:  FAIL
 
@@ -878,3 +878,8 @@ The first and last bar are removed in separate fits. The three features summariz
 - Symmetric payoff weights: 169/365 (46.30%), p=0.92867188, family p=1.00000000, net=-41.63%, hold=-9.45%
 - Regime-asymmetric payoff weights: 181/365 (49.59%), p=0.58290221, family p=1.00000000, net=-6.01%, hold=-9.45%
 Outcome magnitudes are clipped to .25–3 times lagged RMS; favored directional outcomes get an additional 1.75 multiplier. Both standardization and logistic fitting use only weighted prior rows.
+
+**103 — Test robust local-level state and innovation features** (`python3 signal_trials.py robust_level`).
+- Matched rank-only logistic: 201/365 (55.07%), p=0.02968616, family p=0.02968616, net=-1.90%, hold=-9.45%
+- Robust level and prior innovation: 207/365 (56.71%), p=0.00594318, family p=0.00594318, net=15.53%, hold=-9.45%
+The clipped update uses realized returns through the previous day; both the level and previous innovation are transformed against the training empirical distribution. The matched control has the same 20-day warm-up.
