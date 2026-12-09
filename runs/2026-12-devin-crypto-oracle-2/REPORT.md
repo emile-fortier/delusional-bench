@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 55
+Attempts: 56
 Shots:    1
 Verdict:  FAIL
 
@@ -487,5 +487,14 @@ Attempt 55: The matched cutoff still uses the same 365 targets. Only the trainin
 - September 2017 start: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-14.49%, hold=-9.45%
 
 Reproduce: `python3 history.py fetch` and `sha256sum -c SHA256SUMS-early`, then `python3 history.py compare`.
+
+Attempt 56: The discrete transfer-entropy estimate is conditional mutual information with two known BTC signs, smoothed with half-counts. The two selected alt columns are fitted separately in each prior training window. Candidate indices are zero-based in the existing panel order ETH, BNB, ADA, DOGE, SOL, XRP.
+
+- Matched BTC-only: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-22.41%, hold=-9.45%
+- All six lagged alt returns: 165/365 (45.21%), p=0.97031384, family p=1.00000000, net=-35.74%, hold=-9.45%
+- Top-two conditional information: 172/365 (47.12%), p=0.87526087, family p=1.00000000, net=-30.26%, hold=-9.45%
+- Top alt indices:bits by fold: 5:0.0179/2:0.0160, 2:0.0119/5:0.0108, 2:0.0106/5:0.0097.
+
+Reproduce: `python3 history.py entropy`.
 
 All forecasts in this section are development-only.
