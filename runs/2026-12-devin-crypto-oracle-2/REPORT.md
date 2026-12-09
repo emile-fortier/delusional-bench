@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 144
+Attempts: 145
 Shots:    1
 Verdict:  FAIL
 
@@ -1200,3 +1200,13 @@ Each copy keeps the same training labels. Only the augmented model masks standar
 - Daily plus pooled stabilized impact: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-22.79%, hold=-9.45%
 - Daily plus asymmetric stabilized impact: 188/365 (51.51%), p=0.30036999, family p=0.30036999, net=-20.42%, hold=-9.45%
 The slopes use hourly signed quote-flow normalized by completed daily volume. They measure price/flow association, not causal impact.
+
+**145 — Tilt directional odds by conditional return magnitude** (`python3 fresh_signals.py payoff_balance`).
+- Unadjusted daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Magnitude-adjusted directional calls: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-25.06%, hold=-9.45%
+The magnitude models use training-only winsorization of log absolute returns. This is a payoff-motivated directional score, not a probability calibration.
+
+No model in 138–145 qualified for shot 2. The fixed holdout remained
+sealed. The highest raw development accuracy remains the earlier
+retrospective symbolic 212/365 (58.08%, search-adjusted p=1.0).
+Publication and fill timing were not re-audited.

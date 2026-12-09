@@ -146,13 +146,13 @@
 | 142 | 2 · signed semivariance term structure | Use completed hourly changes to separate up and down realized semivariance, and add log downside-to-upside ratios over one, seven and 28 days to a matched total-variance model. | Require +2 accuracy points over total variance and normal shot gates. | Total realized-variance term structure: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-16.51%, hold=-9.45% Downside-upside semivariance ratios: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-20.84%, hold=-9.45% |
 | 143 | 3 · fold-local feature-corruption regularization | Fit the same daily logistic on six copies of the fold training prefix. Compare exact copies against five reproducibly Bernoulli-masked copies on standardized features; evaluate clean features only. | Require +2 accuracy points over exact replicas and normal shot gates. | Exact training replicas: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45% 20% masked training replicas: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-31.07%, hold=-9.45% |
 | 144 | 4 · asymmetric intraday price impact | Use completed hourly normalized quote-flow changes and returns to estimate positive-flow and negative-flow slopes with common fixed stabilization, and add both slopes to daily plus pooled impact. | Require +2 accuracy points over pooled impact and normal shot gates. | Daily plus pooled stabilized impact: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-22.79%, hold=-9.45% Daily plus asymmetric stabilized impact: 188/365 (51.51%), p=0.30036999, family p=0.30036999, net=-20.42%, hold=-9.45% |
-| 145 | 4 · conditional magnitude-adjusted directional score | Multiply directional odds by a ratio of separate predicted up/down typical magnitudes from robust log-magnitude ridge models. Compare to unadjusted daily logistic; classify every day using the resulting score. | Require +2 accuracy points and higher net return over unadjusted sign; the new score is not a calibrated sign probability. | Pending. |
+| 145 | 4 · conditional magnitude-adjusted directional score | Multiply directional odds by a ratio of separate predicted up/down typical magnitudes from robust log-magnitude ridge models. Compare to unadjusted daily logistic; classify every day using the resulting score. | Require +2 accuracy points and higher net return over unadjusted sign; the new score is not a calibrated sign probability. | Unadjusted daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45% Magnitude-adjusted directional calls: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-25.06%, hold=-9.45% |
 
 ## Queue
 
 1. **Literature (§4 rung 2):** Use term structure or delta-matched put-call skew from permitted options chains rather than the single BVOL index.
 2. **Literature (§4 rung 2):** Compare same-quote premiums across a third independent venue if historical archiving terms permit.
-3. **Reframe (§4 rung 4):** Estimate session rank by continuous kernel weighting of causal volatility, avoiding the hard cutoffs of attempt 130.
+3. **Reframe (§4 rung 4):** Predict from the joint rank of completed session return and skewness, not from marginal volatility-conditioned ranks.
 4. **Reframe (§4 rung 4):** Learn a cost-aware position policy from strictly prior training returns rather than fixed probability bands.
 5. **Build tools (§4 rung 5):** Compare null sensitivity to 7- and 28-day blocks, pre-specified volatility strata, and a sign-model bootstrap.
 6. **Build tools (§4 rung 5):** Audit exchange event semantics and measured or documented dissemination lags, then test explicitly delayed features on unchanged target dates.
@@ -171,7 +171,9 @@
 19. **Exotic (§4 rung 3):** Compare heavily shrunk orthogonal polynomial rank features against the bounded random Fourier basis.
 20. **Build tools (§4 rung 5):** Compare equal quote-volume, equal trade-count and dollar-imbalance clocks on a bounded calendar with validated aggregate trades.
 21. **Exotic (§4 rung 3):** Estimate out-of-fold residual returns on an exponentially decayed graph learned from conditional covariance instead of residual taker flow.
-22. **Literature (§4 rung 2):** Learn a joint conditional distribution with discrete probability masses at past volatility-scaled quantile knots.
-23. **Reframe (§4 rung 4):** Model rebound speed in volume time, not the half-day midpoint occupancy tested in attempt 132.
-24. **Exotic (§4 rung 3):** Apply causally learned asset relevance weights to pooled transition priors rather than pooling all alts equally.
+22. **Literature (§4 rung 2):** Fit a continuation-ratio model over adjacent return bins and compare calibration to the nominal multinomial distribution.
+23. **Reframe (§4 rung 4):** Test conditional follow-through after a half-day reversal, separating right-censored midpoint-crossing times from measured times.
+24. **Exotic (§4 rung 3):** Use prior asset-level forecast residual similarity rather than same-date sign agreement for transfer weights.
 25. **Build tools (§4 rung 5):** Test whether observations that dominate worst-group loss also dominate paired out-of-fold probability error by regime.
+26. **Literature (§4 rung 2):** Separate downside jump and continuous components of signed realized variation at multiple bar sizes.
+27. **Exotic (§4 rung 3):** Explore shared sparse monotone coefficients for signed-flow impact and depth proxies when actual order-book data is not available.
