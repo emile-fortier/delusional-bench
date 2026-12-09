@@ -20,15 +20,20 @@ def logistic(x, future, drops):
     return model.predict_proba(drops)[:, 1]
 
 
+def forecast_features(candles, target, extra=None):
+    daily = np.asarray([features(candles, i - 1, True) for i in target])
+    if extra is not None:
+        daily = np.column_stack((daily, extra[target - 1 - (START_AUX - START).days]))
+    return daily
+
+
 def dataset(extra=None):
     candles = load_candles()
     start = (START_AUX - START).days + 30
     target = np.arange(start, len(candles))
-    daily = np.asarray([features(candles, i - 1, True) for i in target])
-    if extra is not None:
-        if len(extra) != DAYS or not np.isfinite(extra).all():
-            raise ValueError("invalid auxiliary features")
-        daily = np.column_stack((daily, extra[target - 1 - (START_AUX - START).days]))
+    if extra is not None and (len(extra) != DAYS or not np.isfinite(extra).all()):
+        raise ValueError("invalid auxiliary features")
+    daily = forecast_features(candles, target, extra)
     opens = np.asarray([c.open for c in candles])[target]
     closes = np.asarray([c.close for c in candles])
     future = np.log(closes[target] / closes[target - 1])

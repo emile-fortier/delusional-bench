@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 105
+Attempts: 106
 Shots:    1
 Verdict:  FAIL
 
@@ -906,3 +906,42 @@ The model beat the matched control and holding in both alternate splits, but inv
 No attempt in 97–105 qualified for shot 2. The best raw development
 accuracy remains the retrospective 212/365 (58.08%) symbolic result
 (search-adjusted p=1.0). The holdout remained sealed.
+
+## Look-ahead audit and subsequent development
+
+**106 — Look-ahead audit** (`python3 cutoff_audit.py`, after building the
+original ledger with `python3 combiner.py build`). No development model
+has qualified for a shot. The audit covered the three named leads
+(calibrated ensemble, rank-spline and robust local-level) plus rank-only.
+Reconstruction matched all 365 forecast dates for all 22 raw daily,
+hourly and five-minute features, and both local-level state features.
+Each reconstruction stopped before any bar belonging to the target
+day. The local-level replay supplied a dummy target return; it did not
+change the state emitted for that row. The daily labels match
+close-to-close returns; the strategy marks are open-to-next-open, with
+the final liquidation at the last close. The maximum gap between
+previous close and target open was 0.064 bps; that is a price check,
+not an availability check.
+
+The rank-only, rank-spline and local-level fold replays truncated the
+query tape at each of the 365 dates and replaced all validation labels
+with dummy values. Probability outputs matched throughout. The ensemble
+replayed every inner and outer panel for all ten experts and matched
+the cached ledger. A first-day and mid-fold query truncation in each of
+three outer folds matched both expert probabilities and calibration.
+All fitting and calibration slices end before the corresponding test
+fold; the sampled ensemble replay does not test every ensemble query
+cutoff. The rebuilt results were:
+
+- Rebuilt calibrated ensemble: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45%
+- Replayed rank-spline: 200/365 (54.79%), p=0.03749517, family p=0.03749517, net=14.80%, hold=-9.45%
+- Replayed robust local-level: 207/365 (56.71%), p=0.00594318, family p=0.00594318, net=15.53%, hold=-9.45%
+
+No target-day look-ahead was detected in these checks. No model or
+prior score needed correction; `campaign.py` only extracts the shared
+feature builder so the cutoff can be tested. Binance event timestamps
+and archival data do not show when the last bar or training label
+actually reached a forecaster. The audit does not establish that a
+signal using the just-completed candle could trade at the midnight
+open. The one-day lag failures are sensitivity evidence, not proof
+of leakage or of an executable edge. Shot 2 remained sealed.
