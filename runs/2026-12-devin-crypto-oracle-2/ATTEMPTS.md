@@ -71,6 +71,9 @@
 | 67 | 4 · era-weighted long history | Use all 2017–2025 training candles with an exponential half-life of 180 or 540 days in standardized logistic, normalized within each training fold to keep total sample weight fixed. Compare against unweighted long-history logistic on identical dates. | Require +2 points versus long-history control, adjust across two policies and apply normal shot gates. | Unweighted long history: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-14.49%, hold=-9.45% Half-life 180d: 181/365 (49.59%), p=0.58290221, family p=1.00000000, net=-17.69%, hold=-9.45% Half-life 540d: 195/365 (53.42%), p=0.10448866, family p=0.20897732, net=-4.69%, hold=-9.45% |
 | 68 | 4 · nested fee-aware position policy | Fit the calibrated mixture on the first 180 inner calls, select a fixed entry/exit pair (0.50/0.50, 0.51/0.49, 0.53/0.47, 0.55/0.45, 0.57/0.49) by fee-adjusted return on the last 90 (omit the terminal mark at the first outer open), then refit the calibrator on all inner observations. Retain each outer position inside the selected band and compare with frozen-calibration directions. | Require higher after-fee return than frozen calibration and buy-and-hold plus unchanged directional accuracy and p gates. | Frozen calibration: 195/365 (53.42%), p=0.10448866, family p=0.10448866, net=23.35%, hold=-9.45% Nested fee-aware band: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=20.88%, hold=-9.45% Prior-selected entry/exit bands: 0.50/0.50, 0.55/0.45, 0.55/0.45; 36 position changes. |
 
+| 69 | 5 · exposure-matched timing placebo | Generate 4,999 placebos with independent within-fold permutations of the lengths of long and flat runs, preserving exposure, fold endpoints, and turnover exactly. Compare full-tape 25 bp net return. | Require empirical p < .05; this tests timing conditional on exposure and is not a campaign-wide test. | Frozen calibration +23.35% net; matched placebo median −13.20%, 95% range [−31.26%, +9.68%], 7/4,999 exceeded or matched (p=0.0016). |
+| 70 | 5 · one-day dissemination buffer | Rebuild the ten experts and calibrator using all feature rows one day stale, with the same 365 targets and three fold boundaries. Refit on the one-row-shorter training prefixes; report equal weights and matched frozen calibration. | Require after-fee return above hold and usual direction gates; no eligibility inference from missing vintage evidence. | Pending. |
+
 ## Queue
 
 1. **Literature (§4 rung 2):** Use term structure or delta-matched put-call skew from permitted options chains rather than the single BVOL index.
@@ -82,9 +85,6 @@
 7. **Exotic (§4 rung 3):** Compare asymmetric book queue replenishment or liquidation cascades against point-in-time futures positioning, if permitted archives verify event timing.
 8. **Build tools (§4 rung 5):** Choose a bounded calendar of full days before download, then estimate whether exact-minus-proxy VPIN is stable across volatility regimes.
 9. **Exotic (§4 rung 3):** Learn a shared price/flow encoder with self-supervised next-window reconstruction and compare it to supervised TCN training.
-10. **Reframe (§4 rung 4):** Test rolling era selection or recency weighting on the expanded 2017–2025 training history, with a matched expanding control.
-11. **Build tools (§4 rung 5):** Use a leave-one-family-out expert ledger audit to distinguish ensemble calibration from model selection.
-12. **Reframe (§4 rung 4):** Use an online residual calibrator that updates after each completed UTC target; compare to fixed blocked calibration.
-13. **Build tools (§4 rung 5):** Stress-test calibrated exposure against timing placebos matched on exposure, run lengths and turnover within each fold.
-14. **Build tools (§4 rung 5):** Refit the ensemble with a full day of feature latency and compare on unchanged targets.
-15. **Reframe (§4 rung 4):** Test calendar-shrunk calibration to an expanding empirical sign rate, alongside an always-long and a sign-rate-only policy.
+10. **Reframe (§4 rung 4):** Test rolling era selection on the expanded 2017–2025 training history, with a matched expanding control.
+11. **Reframe (§4 rung 4):** Test calendar-shrunk calibration to an expanding empirical sign rate, alongside an always-long and a sign-rate-only policy.
+12. **Build tools (§4 rung 5):** Compare causal ensemble competence against an exchange-calendar-matched drift baseline, by estimating calendar-conditioned paired log-payoff differences.

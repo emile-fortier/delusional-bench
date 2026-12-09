@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from campaign import FEE, strategy
-from ensemble_audit import log_tape
+from ensemble_audit import log_tape, permuted_runs, run_template
 
 
 class EnsembleAuditTests(unittest.TestCase):
@@ -15,3 +15,13 @@ class EnsembleAuditTests(unittest.TestCase):
         self.assertEqual(changes, 4)
         self.assertAlmostEqual(np.expm1(tape.sum()), strategy(position, opens, close))
         self.assertAlmostEqual(tape[-1], np.log(close / opens[-1]) + np.log1p(-FEE))
+
+    def test_matched_timing_placebo_keeps_run_counts_lengths_and_endpoints(self):
+        original = [True, False, False, True, True, True, False, True, True]
+        states, lengths = run_template(original)
+        permuted_states, permuted_lengths = run_template(
+            permuted_runs((states, lengths), np.random.default_rng(987)))
+        np.testing.assert_array_equal(states, permuted_states)
+        for state in (True, False):
+            np.testing.assert_array_equal(np.sort(lengths[states == state]),
+                                          np.sort(permuted_lengths[states == state]))

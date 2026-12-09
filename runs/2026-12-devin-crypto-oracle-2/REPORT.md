@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 68
+Attempts: 69
 Shots:    1
 Verdict:  FAIL
 
@@ -602,3 +602,9 @@ important to verify next is whether the calibrated strategy outperforms a
 matched high-exposure timing placebo after a predeclared feature lag.
 The historical exchange archives do not establish original delivery latency;
 no holdout was opened.
+
+**69 — Exposure-matched timing placebo** (`python3 ensemble_audit.py placebo`).
+Frozen calibration +23.35% net; matched placebo median −13.20%, 95% range [−31.26%, +9.68%], 7/4,999 exceeded or matched (p=0.0016).
+The randomization preserves exposure, each state’s run lengths, endpoints,
+and turnover within each fold. It tests random placement of these runs,
+not whether their observed ordering was independent of prior market regimes.

@@ -143,9 +143,52 @@ def null():
               f"family p={min(1, 2*(1+exceed)/(NULL_DRAWS+1)):.4f}.")
 
 
+def run_template(position):
+    position = np.asarray(position, dtype=bool)
+    boundaries = np.r_[0, np.flatnonzero(np.diff(position))+1, len(position)]
+    return position[boundaries[:-1]], np.diff(boundaries)
+
+
+def permuted_runs(template, rng):
+    states, original = template
+    lengths = original.copy()
+    for state in (False, True):
+        subset = states == state
+        lengths[subset] = rng.permutation(original[subset])
+    return np.repeat(states, lengths)
+
+
+def placebo():
+    data, panels = read_ledger()
+    execution = execution_returns(data)[-N:]
+    position = fold_calibration(data[1], panels) >= .5
+    templates = [run_template(block) for block in np.split(position, np.cumsum(FOLDS)[:-1])]
+    rng = np.random.default_rng(77139)
+    observed = log_tape(position, execution)[0].sum()
+    draws = np.asarray([log_tape(np.concatenate([permuted_runs(t, rng) for t in templates]), execution)[0].sum()
+                        for _ in range(4999)])
+    exceed = np.count_nonzero(draws >= observed)
+    lo, median, hi = np.expm1(np.quantile(draws, [.025, .5, .975]))
+    print(f"Calibrated net {np.expm1(observed):+.2%}; matched placebo median {median:+.2%}, "
+          f"95% range [{lo:+.2%}, {hi:+.2%}].")
+    print(f"Matched timing null: {exceed}/4999 exceedances, p={(exceed+1)/5000:.4f}.")
+
+
+def delay():
+    data = engine_data()
+    lagged = (data[0][:-1], data[1][1:], data[2][1:], data[3])
+    panels = list(alternate_panels(*lagged[:2], FOLDS))
+    reference, original_panels = read_ledger()
+    if not np.array_equal(lagged[1][-N:], reference[1][-N:]):
+        raise ValueError("development labels do not align")
+    score("Original timing calibration", fold_calibration(reference[1], original_panels), reference)
+    score("One-day stale calibration", fold_calibration(lagged[1], panels), lagged)
+    score("One-day stale equal weights", plain(panels), lagged)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    commands = {fn.__name__: fn for fn in (bootstrap, partitions, fees, null)}
+    commands = {fn.__name__: fn for fn in (bootstrap, partitions, fees, null, placebo, delay)}
     parser.add_argument("command", choices=commands)
     with threadpool_limits(limits=1):
         commands[parser.parse_args().command]()
