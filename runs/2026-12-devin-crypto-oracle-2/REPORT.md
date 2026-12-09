@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 187
+Attempts: 188
 Shots:    1
 Verdict:  FAIL
 
@@ -1534,3 +1534,10 @@ numbers do not establish actual publication or execution timing.
 - Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
 - ETH/BTC direct rotation: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-32.84%, hold=-9.45%
 The direct Binance spot pair measures realized ETH/BTC transactions and taker direction, not an ETHUSDT/BTCUSDT synthetic ratio. All new inputs have one extra completed UTC day of lag.
+
+**188 — Test ETH and BNB funding settlement spillover** (`python3 market_structure.py alt-funding`). Run `python3 market_structure.py fetch-alt-funding` and `sha256sum -c SHA256SUMS-alt-funding` before scoring.
+- ETHUSDT funding coverage: 700/707 days.
+- BNBUSDT funding coverage: 700/707 days.
+- Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
+- Altcoin funding spillover: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-24.17%, hold=-9.45%
+The month-bounded Binance Vision futures archives stop in November 2025. During unobserved dates the last rates are carried forward and the observation age increases. Binance settlement times are not archive-vintage evidence.
