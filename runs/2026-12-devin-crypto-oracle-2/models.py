@@ -130,9 +130,10 @@ def sweep(data):
         writer = csv.writer(stream)
         writer.writerow(("feature", "lag", "threshold", "direction", "hits", "p_bonferroni"))
         for design, hit in zip(designs, hits):
-            writer.writerow((*design, hit, f"{min(1, tail(int(hit), probability.shape[1]) * len(designs)):.8f}"))
+            adjusted = min(1, tail(int(hit), probability.shape[1]) * (len(designs) + 1))
+            writer.writerow((*design, hit, f"{adjusted:.8f}"))
     print(f"Audited {len(designs)} hypotheses; highest dev hits design: {designs[best]}.")
-    score("Sweep best (retrospective)", probability[best], data, len(designs))
+    score("Sweep best (retrospective)", probability[best], data, len(designs) + 1)
     score("Sweep nested selection", np.concatenate(selected), data, len(designs) + 1)
 
 

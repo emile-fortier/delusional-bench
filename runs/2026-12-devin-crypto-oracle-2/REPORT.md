@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 7
+Attempts: 8
 Shots:    1
 Verdict:  FAIL
 
@@ -77,6 +77,8 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 7 | GP seed 11 | 174/365 (47.67%) | 0.82693903; adjusted 1.00000000 | -36.59% |
 | 7 | GP seed 23 | 169/365 (46.30%) | 0.92867188; adjusted 1.00000000 | -23.61% |
 | 7 | GP seed 47 | 174/365 (47.67%) | 0.82693903; adjusted 1.00000000 | -45.19% |
+| 8 | Sweep best (retrospective) | 201/365 (55.07%) | 0.02968616; adjusted 1.00000000 | -16.78% |
+| 8 | Sweep nested selection | 169/365 (46.30%) | 0.92867188; adjusted 1.00000000 | -32.23% |
 
 The hourly model underperformed the daily reference, so I did not take shot
 2. The archive had one shortened BTC hourly bar and one missing hour. I
@@ -111,5 +113,7 @@ Reproduce attempt 5 with `python3 external.py fetch-chain`,
 
 Reproduce attempt 7 with `python3 models.py gp`.
 
-Next, test a larger corrected hypothesis grid.
+Reproduce attempt 8 with `python3 models.py sweep`; all 400 rule results are in the [sweep ledger](SWEEP.csv)
+
+Next, combine dissimilar models without tuning their weights.
 See the [attempt log and queue](ATTEMPTS.md).
