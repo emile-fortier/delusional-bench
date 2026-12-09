@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 88
+Attempts: 89
 Shots:    1
 Verdict:  FAIL
 
@@ -753,3 +753,15 @@ symbolic search at 212/365 (58.08%, search-adjusted p=1.0).
 The fixed holdout stayed sealed. Follow up on the positive return of
 volatility-triggered training with length-matched and timing controls,
 and keep exchange data vintage checks separate from historical simulation.
+
+## Rank-spline stress tests and new development models
+
+All attempts keep the same 365 development targets and do not open shot 2.
+Rebuild the existing `combiner.py` ledger as above for commands that use it.
+
+**89 — Refit spline margins under fixed alternative folds** (`python3 rank_audit.py folds`).
+- Rank-only 182/183: 189/365 (51.78%), p=0.26499499, family p=0.52998998, net=-30.09%, hold=-9.45%
+- Rank-spline 182/183: 194/365 (53.15%), p=0.12473913, family p=0.24947827, net=4.81%, hold=-9.45%
+- Rank-only 73/73/73/73/73: 201/365 (55.07%), p=0.02968616, family p=0.05937233, net=-12.11%, hold=-9.45%
+- Rank-spline 73/73/73/73/73: 198/365 (54.25%), p=0.05811486, family p=0.11622971, net=14.45%, hold=-9.45%
+Both splits preserve the 365 development targets. All ranks, spline knots and coefficients are fitted on the corresponding training prefix.

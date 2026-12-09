@@ -53,10 +53,8 @@ def path_signs(initial, previous_large, probability, draws):
     return np.asarray(signs)
 
 
-def rebuilt_rank():
-    data = dataset()
+def rebuilt_rank_paths(data, candles):
     x, y = data[:2]
-    candles = load_candles()
     tail = candles[-N-1:]
     actual = y[-N:] > 0
     prior = y[:-N]
@@ -65,18 +63,27 @@ def rebuilt_rank():
     previous_large = np.abs(y[-N-1:-1]) > cutoff
     rng = np.random.default_rng(4726)
 
-    def best(z, returns):
-        calls = rank_votes(returns, list(rank_panels(z))) >= .5
-        return int((calls == (returns[-N:] > 0)).sum(1).max())
-
-    observed = best(x, y)
-    results = []
+    yield table, cutoff
     for draws in rng.random((REBUILT_DRAWS, N)):
         simulated = path_signs(prior[-1] > 0, previous_large, table, draws)
         path = candles[:-N-1] + reflected_candles(tail, actual != simulated)
         new_x = np.asarray([features(path, j-1, True) for j in range(len(path)-N, len(path))])
         returns = np.r_[prior, np.abs(y[-N:]) * np.where(simulated, 1, -1)]
-        results.append(best(np.vstack((x[:-N], new_x)), returns))
+        yield (np.vstack((x[:-N], new_x)), returns,
+               np.r_[data[2][:-N], [c.open for c in path[-N:]]], path[-1].close)
+
+
+def rebuilt_rank():
+    data = dataset()
+    paths = rebuilt_rank_paths(data, load_candles())
+    table, _ = next(paths)
+
+    def best(z, returns):
+        calls = rank_votes(returns, list(rank_panels(z))) >= .5
+        return int((calls == (returns[-N:] > 0)).sum(1).max())
+
+    observed = best(*data[:2])
+    results = [best(*path[:2]) for path in paths]
     count = np.count_nonzero(np.asarray(results) >= observed)
     print("Pre-development P(up) in low/down, low/up, high/down, high/up states: "
           + ", ".join(f"{p:.4f}" for p in table) + ".")
@@ -112,17 +119,22 @@ def hinge_features(training, query):
     return np.column_stack([query] + [np.maximum(query-cut, 0) for cut in cuts])
 
 
-def splines():
-    data, _ = read_ledger()
-    x, y = data[:2]
+def spline_votes(x, y, folds):
     plain, flexible = [], []
-    for left, right in splits(len(y)):
+    for left, right in folds:
         z = normal_scores(x[:left], x[:right])
         h = hinge_features(z[:left], z)
         plain.extend(logistic(z[:left], y[:left], z[left:]))
         flexible.extend(logistic(h[:left], y[:left], h[left:]))
-    score("Rank-only matched logistic", np.asarray(plain), data)
-    score("Additive spline rank logistic", np.asarray(flexible), data)
+    return np.asarray((plain, flexible))
+
+
+def splines():
+    data, _ = read_ledger()
+    x, y = data[:2]
+    plain, flexible = spline_votes(x, y, splits(len(y)))
+    score("Rank-only matched logistic", plain, data)
+    score("Additive spline rank logistic", flexible, data)
 
 
 if __name__ == "__main__":
