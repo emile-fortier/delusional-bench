@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 66
+Attempts: 67
 Shots:    1
 Verdict:  FAIL
 
@@ -581,3 +581,9 @@ The full and reduced mixtures are all development-only; family p-values account 
 - Online calibration: 199/365 (54.52%), p=0.04690360, family p=0.04690360, net=8.52%, hold=-9.45%
 - Online calibration Brier score: 0.250234.
 The online calibrator predicts each target before using its outcome, resets to the same prior-only fit at each fold, and uses learning rate .025.
+
+**67 — Compare era-weighted logistic fits on the extended history** (`python3 ensemble_followup.py recency`).
+- Unweighted long history: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-14.49%, hold=-9.45%
+- Half-life 180d: 181/365 (49.59%), p=0.58290221, family p=1.00000000, net=-17.69%, hold=-9.45%
+- Half-life 540d: 195/365 (53.42%), p=0.10448866, family p=0.20897732, net=-4.69%, hold=-9.45%
+Reproduce after verifying `SHA256SUMS-early`. Sample weights sum to the number of training rows in each fit so total nominal regularization weight does not change.
