@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 78
+Attempts: 79
 Shots:    1
 Verdict:  FAIL
 
@@ -674,3 +674,17 @@ The added features are the three antisymmetric second-order areas on a completed
 - Pre-development P(up|down)=0.5509, P(up|up)=0.4682.
 - Maximum 204/365 across two policies; Markov exceedances 12/399, conditional family p=0.0325.
 Only the 365 development signs are simulated. The pre-development signs, observed feature path, and first-order transition estimates are fixed; later simulated folds refit on previous simulated outcomes. This is not a reconstructed-market null: simulated signs and observed lagged-return features need not be jointly coherent.
+
+**79 — Adapt BTC logistic training to recent covariate shift** (`python3 fresh.py shift`).
+- Unweighted matched logit: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Density-ratio weighted logit: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-26.99%, hold=-9.45%
+- Effective training counts: 626/677, 417/799, 554/921.
+The nuisance classifier estimates training-only recent-versus-older density odds. We clip old-row weights to .2–5 before normalizing all weights to mean one.
+
+No policy in attempts 72–79 qualified for shot 2. The highest raw
+development hit count overall remains 212/365 (58.08%) from the earlier
+retrospectively selected symbolic search (search-aware adjusted p=1.0).
+No development outcome changes the fixed holdout or availability rules.
+The holdout stayed sealed. The next data question is whether intraday
+relative rank is measurable from keyless session archives with the
+forecast-boundary timing documented.
