@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 151
+Attempts: 152
 Shots:    1
 Verdict:  FAIL
 
@@ -1259,3 +1259,10 @@ The components are learned from training paths, and all six increments sum to th
 - Euclidean trajectory neighbors: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-22.95%, hold=-9.45%
 - Transport path-activity neighbors: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-42.78%, hold=-9.45%
 Distances see the completed prior day, not the target path. The activity component measures the movement of normalized absolute return mass across fixed hourly locations.
+
+**152 — Share a directional classifier across return thresholds** (`python3 path_representations.py pooled_thresholds`).
+- Matched binary logistic: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
+- Matched binary logistic Brier=0.255598.
+- Pooled threshold-response logistic: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-15.37%, hold=-9.45%
+- Pooled threshold-response logistic Brier=0.253095.
+Training uses five binary comparisons per day; the forecast evaluates the shared model only at zero. Both controls use the same 20-day warm-up.
