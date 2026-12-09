@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 199
+Attempts: 200
 Shots:    1
 Verdict:  FAIL
 
@@ -1634,3 +1634,10 @@ These are stipulated alternatives, not estimates of model hit rates. The origina
 - Cross-era concordance: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-31.75%, hold=-9.45%
 - Cross-era concordance: Brier=0.253906.
 Only associations agreeing in sign across at least three of four training-era blocks are eligible.
+
+**200 — Compare class-conditional candle subspace reconstruction** (`python3 structured_daily.py subspace`).
+- Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Daily logistic: Brier=0.255498.
+- Class subspace reconstruction: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-26.77%, hold=-9.45%
+- Class subspace reconstruction: Brier=0.251957.
+The class-specific subspaces and logistic calibration use only training data. The calibration errors are in-sample.
