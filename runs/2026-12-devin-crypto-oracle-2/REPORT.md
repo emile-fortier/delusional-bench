@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 136
+Attempts: 137
 Shots:    1
 Verdict:  FAIL
 
@@ -1148,3 +1148,13 @@ The sign proxy is an odd bounded function of returns normalized by the preceding
 - Daily plus ordinary hourly features: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-34.13%, hold=-9.45%
 - Daily plus hourly volume concentration: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-24.10%, hold=-9.45%
 All shares use the previous completed day. The volume-return alignment measures within-day return weighted by excess hourly volume share over uniform.
+
+**137 — Shrink BTC flow and sign states toward altcoin rates** (`python3 next_frontiers.py transferred_states`).
+- BTC-only flow and sign states: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-29.32%, hold=-9.45%
+- Altcoin-shrunk flow and sign states: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-28.93%, hold=-9.45%
+Pooled parent rates include only past outcomes of the six alternate assets; the common evaluation remains the original BTC dates and fee schedule.
+
+Attempts 130–137 produced no candidate for shot 2. The fixed holdout remained
+sealed and the highest raw development accuracy remains the retrospective
+symbolic 212/365 (58.08%, search-adjusted p=1.0). Publication and fill timing
+were not re-audited.

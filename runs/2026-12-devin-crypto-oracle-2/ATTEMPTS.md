@@ -138,13 +138,13 @@
 | 134 | 3 · smooth worst-group logistic loss | Hold the daily feature union fixed; compare standard logistic to a fixed soft maximum of four training-group logistic losses partitioned by completed range and turnover-shock medians. | Require +2 accuracy points over standard logistic and normal shot gates. | Standard daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45% Smooth worst-group daily logistic: 194/365 (53.15%), p=0.12473913, family p=0.12473913, net=-6.88%, hold=-9.45% |
 | 135 | 3 · spectral sign response | Use a five-term Fejér-smoothed square-wave expansion to map lagged-RMS-scaled returns into a bounded sign proxy. Compare ridge on this target against ridge on a direct ±1 target, using identical scaled daily features and training dates. | Require +2 accuracy points over direct ridge sign and normal shot gates. | Direct ridge sign: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-25.47%, hold=-9.45% Fejer-smoothed spectral sign proxy: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-5.89%, hold=-9.45% |
 | 136 | 4 · intraday volume concentration and alignment | Augment daily plus hourly summaries with completed hourly volume HHI, largest-hour share, separate buy/sell HHI and volume-return alignment. Compare to identical logistic without concentration features. | Require +2 accuracy points over daily plus hourly and normal shot gates. | Daily plus ordinary hourly features: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-34.13%, hold=-9.45% Daily plus hourly volume concentration: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-24.10%, hold=-9.45% |
-| 137 | 3 · transfer via pooled flow/sign state rates | Use prior-day return sign and taker-flow sign as four states. In each fold shrink BTC rates toward either its own unconditional prior or pooled state rates from six other assets, on the same aligned history. | Require +2 accuracy points over BTC-only state rates and normal shot gates. | Pending. |
+| 137 | 3 · transfer via pooled flow/sign state rates | Use prior-day return sign and taker-flow sign as four states. In each fold shrink BTC rates toward either its own unconditional prior or pooled state rates from six other assets, on the same aligned history. | Require +2 accuracy points over BTC-only state rates and normal shot gates. | BTC-only flow and sign states: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-29.32%, hold=-9.45% Altcoin-shrunk flow and sign states: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-28.93%, hold=-9.45% |
 
 ## Queue
 
 1. **Literature (§4 rung 2):** Use term structure or delta-matched put-call skew from permitted options chains rather than the single BVOL index.
 2. **Literature (§4 rung 2):** Compare same-quote premiums across a third independent venue if historical archiving terms permit.
-3. **Reframe (§4 rung 4):** Compare BTC's return ranks within session-specific volatility quintiles to the unconditional session ranks of attempt 123.
+3. **Reframe (§4 rung 4):** Estimate session rank by continuous kernel weighting of causal volatility, avoiding the hard cutoffs of attempt 130.
 4. **Reframe (§4 rung 4):** Learn a cost-aware position policy from strictly prior training returns rather than fixed probability bands.
 5. **Build tools (§4 rung 5):** Compare null sensitivity to 7- and 28-day blocks, pre-specified volatility strata, and a sign-model bootstrap.
 6. **Build tools (§4 rung 5):** Audit exchange event semantics and measured or documented dissemination lags, then test explicitly delayed features on unchanged target dates.
@@ -162,6 +162,8 @@
 18. **Build tools (§4 rung 5):** Compare prequential Brier and direction skill of 21-day refits under two-day and seven-day label buffers.
 19. **Exotic (§4 rung 3):** Compare heavily shrunk orthogonal polynomial rank features against the bounded random Fourier basis.
 20. **Build tools (§4 rung 5):** Compare equal quote-volume, equal trade-count and dollar-imbalance clocks on a bounded calendar with validated aggregate trades.
-21. **Exotic (§4 rung 3):** Use signed partial correlations and graph Laplacian residual flows in place of raw cross-asset correlation edges.
-22. **Literature (§4 rung 2):** Fit a joint monotone expectile surface to avoid crossing rather than independent asymmetric regressions.
-23. **Reframe (§4 rung 4):** Predict directional continuation conditioned on half-day path extrema and reversal duration.
+21. **Exotic (§4 rung 3):** Estimate out-of-fold residual returns on an exponentially decayed graph learned from conditional covariance instead of residual taker flow.
+22. **Literature (§4 rung 2):** Learn a joint conditional distribution with discrete probability masses at past volatility-scaled quantile knots.
+23. **Reframe (§4 rung 4):** Model rebound speed in volume time, not the half-day midpoint occupancy tested in attempt 132.
+24. **Exotic (§4 rung 3):** Apply causally learned asset relevance weights to pooled transition priors rather than pooling all alts equally.
+25. **Build tools (§4 rung 5):** Test whether observations that dominate worst-group loss also dominate paired out-of-fold probability error by regime.
