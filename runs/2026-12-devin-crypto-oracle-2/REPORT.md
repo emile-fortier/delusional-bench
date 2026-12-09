@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 36
+Attempts: 37
 Shots:    1
 Verdict:  FAIL
 
@@ -316,6 +316,13 @@ rule, with family-adjusted p=1.0. No holdout data were opened.
 
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
+
+Attempt 37: This used all aggregate trades for one fixed day, not isolated prefixes or all raw individual fills. Exact and proxy bucket sizes used the same preceding seven days of volume. It checks the estimator, not direction predictability.
+  - 2,046,567 aggTrades, 105 complete volume buckets, max daily reconciliation error 0.00000000%.
+  - Trade-order VPIN 0.176200; five-minute VPIN proxy 0.158105; five-minute time-clock mean imbalance 0.213958.
+
+Reproduce: `python3 archives.py fetch-trades`, `sha256sum -c SHA256SUMS-full-trades`,
+then `python3 archives.py vpin`.
 
 ## Derivatives, trade-level checks, and new model families
 
