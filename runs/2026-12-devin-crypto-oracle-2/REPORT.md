@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 97
+Attempts: 98
 Shots:    1
 Verdict:  FAIL
 
@@ -845,3 +845,9 @@ unchanged. Rebuild the existing expert ledger for commands that use it.
 - 01:00 UTC: spline +16.71%; rank-only -1.29%; holding -9.59%.
 - 04:00 UTC: spline +8.08%; rank-only -7.31%; holding -9.55%.
 The signals are unchanged; only the trade and holding entry marks differ. The strategy liquidates at the last daily close. Verify the daily and five-minute manifests.
+
+**98 — Compare rank timings against exposure-and-turnover-matched placebos** (`python3 rank_followups.py timing_placebo`).
+- Spline relative to rank-only: gross wealth factor 1.1518, fee-savings factor 1.0513, product 1.2109.
+- Rank-only: 185/365 long days; observed -5.20%; matched median -41.96%; 38/4999 exceedances; adjusted p=0.0156.
+- Rank-spline: 201/365 long days; observed +14.80%; matched median -41.74%; 2/4999 exceedances; adjusted p=0.0012.
+Within-fold shuffles preserve the number of long days, all run lengths and the endpoint positions. This is conditional timing evidence, not a path-rebuilt or campaign-wide null.
