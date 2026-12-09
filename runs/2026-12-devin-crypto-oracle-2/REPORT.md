@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 184
+Attempts: 185
 Shots:    1
 Verdict:  FAIL
 
@@ -1506,3 +1506,10 @@ At forecast time subtract the two completed daily moves, then marginalize the em
 - Ordinary five-minute flow: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-23.12%, hold=-9.45%
 - Flow plus trade activity and size: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-25.50%, hold=-9.45%
 The additional archive field is ordinary kline trade count. Dividing quote volume by count only estimates the mean trade size per five-minute bar; this is not a full trade-size distribution or reconstructed trade order.
+
+**185 — Compare time-local and stationary Gaussian-process forecasts** (`python3 timing_reframes.py gp`).
+- Stationary GP: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=0.83%, hold=-9.45%
+- Stationary GP: Brier=0.253861.
+- Time-decay GP: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-30.80%, hold=-9.45%
+- Time-decay GP: Brier=0.256115.
+The two kernels use the same normalized feature distances. Only the temporal factor changes; both use the same last 400 completed targets and no optimizer.
