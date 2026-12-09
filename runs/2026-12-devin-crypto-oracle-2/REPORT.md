@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 72
+Attempts: 73
 Shots:    1
 Verdict:  FAIL
 
@@ -636,3 +636,9 @@ existing `combiner.py` ledger before attempts 72, 74 and 75.
 - Calendar shrinkage: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-17.28%, hold=-9.45%
 - Calendar shrinkage Brier=0.250370.
 The mixing weight is fixed at one half; the weekday prior updates only after each completed target.
+
+**73 — Select a BTC training era inside each development fold** (`python3 queued.py eras`).
+- Expanding long history: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-14.49%, hold=-9.45%
+- Nested era selector: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-14.49%, hold=-9.45%
+- Prior-selected lengths: expanding, expanding, expanding days (or expanding).
+The three choices are compared only on chronological inner predictions. Reproduce after verifying `SHA256SUMS-early`.
