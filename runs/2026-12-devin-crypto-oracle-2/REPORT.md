@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 179
+Attempts: 180
 Shots:    1
 Verdict:  FAIL
 
@@ -1476,3 +1476,11 @@ Historical publication vintages are not verified.
 - BRL fiat-rail participation: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-25.14%, hold=-9.45%
 The base-volume share uses BTC units on BTCBRL and BTCUSDT, avoiding a BRL-to-USD price conversion.
 It reflects activity on this exchange, not trader domicile.
+
+**180 — ECB reference-rate source audit (not scored).** The European
+Central Bank permits free use of its data under its [copyright terms](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html)
+with attribution, but the API host redirects its robots file to the
+[ECB Data Portal robots policy](https://data.ecb.europa.eu/robots.txt),
+which disallows both GPTBot and ChatGPT-User. Source dropped without
+requesting the dataset. The extra measured experiment at 186 keeps the
+scored batch at eight.
