@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 61
+Attempts: 62
 Shots:    1
 Verdict:  FAIL
 
@@ -547,3 +547,10 @@ Against holding, +36.23% relative wealth; family 95% intervals: 7d [+0.53%, +101
 The bootstrap resamples paired daily log-wealth differences including original
 transaction debits, not regenerated trades at bootstrap seams. It conditions
 on these development forecasts and does not correct for earlier model search.
+
+**62 — Rebuild calibrated ensemble across alternative fold partitions** (`python3 ensemble_audit.py partitions`).
+- Calibrated folds 73/73/73/73/73: 184/365 (50.41%), p=0.45832238, family p=0.91664477, net=-9.44%, hold=-9.45%
+- Equal-weight folds 73/73/73/73/73: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-0.30%, hold=-9.45%
+- Calibrated folds 182/183: 194/365 (53.15%), p=0.12473913, family p=0.24947827, net=15.74%, hold=-9.45%
+- Equal-weight folds 182/183: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-5.83%, hold=-9.45%
+The five-fold result was effectively tied with holding (a 0.01 percentage-point lead after rounding), and worse than equal weights. Neither split cleared the accuracy gate.
