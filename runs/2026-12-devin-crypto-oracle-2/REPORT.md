@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 87
+Attempts: 88
 Shots:    1
 Verdict:  FAIL
 
@@ -741,3 +741,15 @@ Quote volume and return magnitudes stay fixed, candle shapes and taker flow are 
 - Matched daily logistic: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
 - Daily logistic with filtered drift: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-18.01%, hold=-9.45%
 The two states use fixed process-to-observation noise ratios .002 and .05. Both forecast tapes drop the same 20 warm-up returns.
+
+**88 — Test additive nonlinear marginals on daily rank features** (`python3 paths.py splines`).
+- Rank-only matched logistic: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45%
+- Additive spline rank logistic: 200/365 (54.79%), p=0.03749517, family p=0.03749517, net=14.80%, hold=-9.45%
+All hinge knots and normal-score marginal references are training-only. This tests separate nonlinear marginals, not pairwise feature interactions.
+
+No policy in attempts 81–88 cleared the directional shot gates. The
+overall raw maximum remains the earlier retrospectively selected
+symbolic search at 212/365 (58.08%, search-adjusted p=1.0).
+The fixed holdout stayed sealed. Follow up on the positive return of
+volatility-triggered training with length-matched and timing controls,
+and keep exchange data vintage checks separate from historical simulation.
