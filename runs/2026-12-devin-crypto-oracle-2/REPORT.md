@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
-Dates:    2026-12-08 to 2026-12-08
-Attempts: 2
+Dates:    2026-12-08 to 2026-12-09
+Attempts: 3
 Shots:    1
 Verdict:  FAIL
 
@@ -59,6 +59,34 @@ archive source and access policy as attempt 1. Market data is from
 Derived aggregate statistics are attributed to Binance Vision and shared
 under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-Next, test a published method on the same development interval before
-considering another shot. The [attempt log and queue](ATTEMPTS.md) track the
-escalation ladder.
+## Comparable 365-day development window
+
+Attempts 3 onward use the final 365 pre-holdout targets (2024-12-09 through
+2025-12-08), scored on three expanding folds of 122, 122 and 121 days.
+Accuracy, exact one-sided binomial p, and net paper returns are descriptive
+on development data reused across attempts, not holdout evidence. Trades
+cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
+
+| Attempt | Candidate | Hits | One-sided p | Net return |
+| --- | --- | ---: | ---: | ---: |
+| 3 reference | Daily logistic | 191/365 (52.33%) | 0.20117814 | −16.61% |
+| 3 | Hourly order-flow + daily logistic | 174/365 (47.67%) | 0.82693903 | −34.13% |
+
+The hourly model underperformed the daily reference, so I did not take shot
+2. The archive had one shortened BTC hourly bar and one missing hour. I
+accepted the shortened close inside its existing UTC hour and filled the
+empty hour with zero volume and the previous close, without using future data.
+
+For attempt 3, run from the run folder after fetching and verifying daily
+data above. The shared harness was run with NumPy 2.2.6, scikit-learn 1.7.2,
+and one numerical-library thread:
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 campaign.py fetch-hourly
+sha256sum -c SHA256SUMS-hourly
+python3 campaign.py orderflow
+```
+
+Next: cross-asset lead-lag, keyless on-chain activity, then supervised and
+symbolic methods. See the [attempt log and queue](ATTEMPTS.md).
