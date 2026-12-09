@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 146
+Attempts: 147
 Shots:    1
 Verdict:  FAIL
 
@@ -1234,3 +1234,8 @@ serial order up to the circular seam and assumes comparable shifts
 conditional on the realized features; it does not regenerate feature
 paths, correct across the entire campaign or prove exchangeability.
 The result did not meet the exploratory or shot gates.
+
+**147 — Marginalize terminal sign from half-day trajectory classes** (`python3 path_representations.py half_day`).
+- Matched direct logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Half-day path-class marginal sign: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-14.22%, hold=-9.45%
+The composite training label records the noon and subsequent movements plus the exact terminal sign. Impossible combinations are naturally absent; all forecast inputs are prior-day daily features.
