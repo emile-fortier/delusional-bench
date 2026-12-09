@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 35
+Attempts: 36
 Shots:    1
 Verdict:  FAIL
 
@@ -316,3 +316,13 @@ rule, with family-adjusted p=1.0. No holdout data were opened.
 
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
+
+## Derivatives, trade-level checks, and new model families
+
+Attempt 36: Fixed quarterly COIN-M contracts were kept separate from perpetuals. Maturity is measured in calendar days; missing quotes/slope are flagged. The curve is delayed one additional UTC day; archival availability is not proven.
+  - Carry coverage: near 707/707, two contracts 665/707.
+  - Matched daily reference: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-29.79%, hold=-9.45%
+  - Dated-futures carry curve: 180/365 (49.32%), p=0.62323547, family p=0.62323547, net=-25.53%, hold=-9.45%
+
+Reproduce: `python3 archives.py fetch-carry`, `sha256sum -c SHA256SUMS-dated`,
+then `python3 archives.py carry`.
