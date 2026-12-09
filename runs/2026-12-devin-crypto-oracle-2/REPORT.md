@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 155
+Attempts: 156
 Shots:    1
 Verdict:  FAIL
 
@@ -1289,3 +1289,8 @@ Only training outcomes reveal when the barrier was touched. At forecast time, th
 - Unconditional trajectory PCA: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-12.88%, hold=-9.45%
 - Endpoint-weighted reduced rank: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-35.08%, hold=-9.45%
 Each training trajectory is fit from completed daily features before estimating the supervised basis. The six four-hour increments were checked against the exact daily target.
+
+**156 — Convolve quantile emissions through the hourly process** (`python3 joint_forecasts.py emissions`).
+- Median-emission Markov: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
+- Quantile-emission Markov: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
+Only the within-state emissions change; the prior-day query state, hour-specific transitions and 2-bp grid are the same in both models.
