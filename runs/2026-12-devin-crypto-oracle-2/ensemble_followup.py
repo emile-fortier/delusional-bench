@@ -9,7 +9,7 @@ from threadpoolctl import threadpool_limits
 
 from campaign import logistic, score, splits, walk_forward
 from combiner import EXPERTS, INNER, calibrated
-from dev import load_candles
+from dev import DAY, END, load_candles
 from ensemble_audit import N, execution_returns, fold_calibration, log_tape, read_ledger
 from history import early_candles, historical_dataset
 
@@ -123,9 +123,34 @@ def policy():
           f"{log_tape(positions, execution[-N:])[1]} position changes.")
 
 
+def sign_rate_tape(targets, weekdays):
+    successes = np.zeros(7)
+    totals = np.zeros(7)
+    forecasts = []
+    for target, weekday in zip(targets, weekdays, strict=True):
+        global_rate = (1 + successes.sum()) / (2 + totals.sum())
+        calendar = (60*global_rate + successes[weekday]) / (60 + totals[weekday])
+        forecasts.append((global_rate, calendar))
+        successes[weekday] += target
+        totals[weekday] += 1
+    return np.asarray(forecasts)
+
+
+def controls():
+    data, panels = read_ledger()
+    truth = data[1] > 0
+    weekdays = [(END - days*DAY).weekday() for days in range(len(truth), 0, -1)]
+    global_rate, calendar = sign_rate_tape(truth, weekdays)[-N:].T
+    for name, forecast in (("Always long", np.ones(N)), ("Expanding sign rate", global_rate),
+                           ("Weekday sign rate", calendar), ("Frozen calibration", fold_calibration(data[1], panels))):
+        score(name, forecast, data, 2 if name in ("Expanding sign rate", "Weekday sign rate") else 1)
+        print(f"{name}: Brier={brier_score_loss(truth[-N:], forecast):.6f}; "
+              f"long {np.count_nonzero(forecast >= .5)}/{N} days.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    commands = {fn.__name__: fn for fn in (ablate, online, recency, policy)}
+    commands = {fn.__name__: fn for fn in (ablate, online, recency, policy, controls)}
     parser.add_argument("command", choices=commands)
     with threadpool_limits(limits=1):
         commands[parser.parse_args().command]()

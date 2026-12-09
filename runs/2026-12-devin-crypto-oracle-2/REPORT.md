@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 70
+Attempts: 71
 Shots:    1
 Verdict:  FAIL
 
@@ -539,7 +539,7 @@ the forecast boundary; this is still a development comparison.
 
 ## Calibrated-ensemble robustness and follow-ups
 
-Reproduce attempts 61–66 and 68–70 after `python3 combiner.py build` as above.
+Reproduce attempts 61–66 and 68–71 after `python3 combiner.py build` as above.
 All new analyses use the original 365 development dates; shot 2 stays sealed.
 
 **61 — Paired block bootstrap** (`python3 ensemble_audit.py bootstrap`).
@@ -614,5 +614,13 @@ not whether their observed ordering was independent of prior market regimes.
 - One-day stale calibration: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
 - One-day stale equal weights: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-35.86%, hold=-9.45%
 The one-day lag cut accuracy and reversed the apparent after-fee edge; the original unbuffered fit is not a shot candidate.
-The fixed holdout remained sealed. Next: test whether a simpler expanding
-sign-rate calibrator explains the high long exposure without timing skill.
+The fixed holdout remained sealed.
+
+**71 — Expanding sign-rate controls** (`python3 ensemble_followup.py controls`).
+- Always long and expanding sign rate both called up on all 365 days: 182/365 (49.86%), net −9.90% versus −9.45% holding; expanding Brier 0.250371.
+- Weekday sign rate: 175/365 (47.95%), p=0.79882186, family p=1.00000000, net −29.89%, Brier 0.251160, long 278/365 days.
+- Frozen calibration: 195/365 (53.42%), net +23.35%, Brier 0.249974, long 340/365 days.
+The weekday is the UTC date on which the target candle opens. The always-long
+strategy pays for entry and exit; the holding benchmark does not. The weekday
+control missed both progress gates. The expanding sign rate explains why a
+long bias is plausible, but it does not reproduce the fitted timing return.

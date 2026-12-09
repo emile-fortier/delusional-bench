@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from ensemble_followup import band_positions, era_weights, online_probabilities
+from ensemble_followup import band_positions, era_weights, online_probabilities, sign_rate_tape
 
 
 class EnsembleFollowupTests(unittest.TestCase):
@@ -19,3 +19,9 @@ class EnsembleFollowupTests(unittest.TestCase):
         np.testing.assert_array_equal(band_positions([.5, .47, .52, .55, .5], .54, .48, initial=True),
                                       [True, False, False, True, True])
         np.testing.assert_allclose(era_weights(5, 2)[[0, 2, 4]], [.25, .5, 1])
+
+    def test_sign_rate_uses_only_prior_outcomes(self):
+        a = sign_rate_tape([True, False], [1, 1])
+        b = sign_rate_tape([False, False], [1, 1])
+        np.testing.assert_array_equal(a[0], b[0])
+        self.assertTrue(np.all(a[1] > b[1]))
