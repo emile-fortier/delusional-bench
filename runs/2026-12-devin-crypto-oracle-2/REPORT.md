@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 194
+Attempts: 195
 Shots:    1
 Verdict:  FAIL
 
@@ -1594,3 +1594,10 @@ keyless Binance Vision data under its existing dataset terms; none were
 committed. Verify `SHA256SUMS` for all models, `SHA256SUMS-micro` for the
 latency frontier, and `SHA256SUMS-hourly` for the hourly targets. Neither
 the archive dates nor the timing frontier establish executable fills.
+
+## Mineable breadth, statistical identification and structured forecasts
+
+**195 — Test direct mineable-asset breadth in BTC units** (`python3 mineable_breadth.py evaluate`). First run `python3 mineable_breadth.py fetch` and `sha256sum -c SHA256SUMS SHA256SUMS-mineable`.
+- Matched daily logistic: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-30.08%, hold=-9.45%
+- Mineable BTC-quoted breadth: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-32.53%, hold=-9.45%
+The new Binance Vision panels are lagged by an extra UTC day. Historical archive publication vintages remain unverified. Bitstamp was excluded because its robots policy disallows /api/; no Bitstamp data was requested.
