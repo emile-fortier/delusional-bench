@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 95
+Attempts: 96
 Shots:    1
 Verdict:  FAIL
 
@@ -819,3 +819,17 @@ Weights halve every 90 days. Each flow-specific head is fitted on at least 30 pr
 - Median quantile AR: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-20.80%, hold=-9.45%
 - Interpolated quantile AR: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-20.80%, hold=-9.45%
 All three quantiles use the same standardized lagged horizons. Rearrangement makes them noncrossing before interpolation; the sign probability is clipped to the observed .25–.75 quantile range.
+
+**96 — Fit hierarchical daily ordinal candle-state transitions** (`python3 queue_next.py ordinal`).
+- Unconditional sign rate: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
+- One-day ordinal state: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-33.92%, hold=-9.45%
+- Hierarchical ordinal states: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-33.22%, hold=-9.45%
+A candle state crosses the signs of its body and close location. The joint state combines the most recent and third-most-recent candles; each fallback uses the equivalent of 20 parent observations.
+
+The rank-spline return survived the two alternative partitions but did
+not survive a full-day feature buffer or the 50-bps stress. Neither
+endpoint of the rebuilt rank-family null cleared the exploratory .05
+threshold. Attempts 89–96 did not justify shot 2. The campaign's best
+raw development accuracy remains 212/365 (58.08%) from the earlier
+retrospective symbolic search (search-adjusted p=1.0). The fixed holdout
+stayed sealed.
