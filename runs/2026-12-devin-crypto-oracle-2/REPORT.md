@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 175
+Attempts: 176
 Shots:    1
 Verdict:  FAIL
 
@@ -1439,3 +1439,8 @@ For each fixed first-order binary Markov null, the likelihood ratio with the pre
 - Transported class prior: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-7.43%, hold=-9.45%
 - Transported class prior: Brier=0.362266.
 The update sees no target outcomes from the recent window. The first 60 replay windows in each fold include some in-sample feature scores; the experiment assumes stable class-conditional score distributions and does not establish that assumption.
+
+**176 — Enforce mirror symmetry in daily candle inference** (`python3 structural_tools.py mirror`).
+- Matched daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Mirror-constrained candle model: 188/365 (51.51%), p=0.30036999, family p=0.30036999, net=-18.03%, hold=-9.45%
+The constraint negates price direction and taker-flow direction but leaves range and volume unchanged. This is a reflection in feature space, not a claim that the exchange produces literal mirror paths.
