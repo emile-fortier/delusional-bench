@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 43
+Attempts: 44
 Shots:    1
 Verdict:  FAIL
 
@@ -390,3 +390,15 @@ in this batch, beating buy-and-hold by 2.27 percentage points despite
 near-coin-flip accuracy. Dated futures and positioning archives did not
 establish publication vintages; the exploratory results are not shot
 candidates. See [ATTEMPTS.md](ATTEMPTS.md) for the updated queue.
+
+## External inputs and robustness tests
+
+Attempt 44: Binance describes [BVOL](https://www.binance.com/en-IN/eoptions-data/BTCUSDT/volatility-index) as 30-day implied volatility from tradeable options. The model uses the last Monday observation, weekly change and age, one full UTC day late. Deribit was excluded: [its terms, §4.6](https://statics.deribit.com/files/TermsofServiceDeribit.pdf) restrict non-personal use without approval. The Binance archive establishes calculation timestamps but not original publication vintages.
+
+- BTC options-implied index: 101/101 Mondays.
+- Matched daily reference: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-29.79%, hold=-9.45%
+- BTC option-implied volatility index: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-33.37%, hold=-9.45%
+
+Reproduce: `python3 sources.py fetch-options`, `sha256sum -c SHA256SUMS-options`, then `python3 sources.py options`.
+
+The comparisons in this section are development-only.
