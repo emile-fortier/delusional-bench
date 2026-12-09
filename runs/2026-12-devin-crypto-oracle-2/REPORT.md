@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 139
+Attempts: 140
 Shots:    1
 Verdict:  FAIL
 
@@ -1172,3 +1172,8 @@ The Gaussian weights compare realized log variance only to earlier completed obs
 - Discrete distribution up probability: 181/365 (49.59%), p=0.58290221, family p=0.58290221, net=-24.97%, hold=-9.45%
 - Discrete distribution up probability Brier=0.256243.
 The training-only cut at zero makes every bin entirely positive or nonpositive. Both fits use the same features and volatility-scaling warm-up.
+
+**140 — Measure reversal speed in volume time** (`python3 fresh_signals.py recovery_speed`).
+- Reversal speed in clock time: 167/365 (45.75%), p=0.95309640, family p=0.95309640, net=-33.58%, hold=-9.45%
+- Reversal speed in volume time: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-42.89%, hold=-9.45%
+Both representations use the same observed hourly crossing index. Only the elapsed-time coordinate differs; this does not infer crossings between archive observations.
