@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 103
+Attempts: 104
 Shots:    1
 Verdict:  FAIL
 
@@ -883,3 +883,16 @@ Outcome magnitudes are clipped to .25–3 times lagged RMS; favored directional 
 - Matched rank-only logistic: 201/365 (55.07%), p=0.02968616, family p=0.02968616, net=-1.90%, hold=-9.45%
 - Robust level and prior innovation: 207/365 (56.71%), p=0.00594318, family p=0.00594318, net=15.53%, hold=-9.45%
 The clipped update uses realized returns through the previous day; both the level and previous innovation are transformed against the training empirical distribution. The matched control has the same 20-day warm-up.
+
+**104 — Jointly model sign and magnitude then marginalize direction** (`python3 signal_trials.py multiclass`).
+- Binary matched logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Marginalized sign-magnitude logistic: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-7.47%, hold=-9.45%
+The magnitude split is the median absolute return of each training prefix. The up probability sums the two positive-return classes; development targets and trading fees are unchanged.
+
+Delayed execution of fixed rank-spline calls is distinct from adding a
+full-day input lag: the former preserved the positive development return,
+whereas the latter did not. The favorable matched-timing placebo cannot
+supersede the earlier null that rebuilds and refits market paths.
+No attempt in 97–104 qualified for shot 2. The best raw development
+accuracy remains the retrospective 212/365 (58.08%) symbolic result
+(search-adjusted p=1.0). The holdout remained sealed.
