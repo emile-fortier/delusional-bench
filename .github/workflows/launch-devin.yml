@@ -1,0 +1,42 @@
+name: launch-devin
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: Prompt to attempt
+        required: true
+        type: choice
+        options: [collatz, compression, crypto-oracle, quant-alpha, tsp-poly, weather-30]
+      mode:
+        description: Devin capability (new sessions only)
+        type: choice
+        default: fusion
+        options: [fusion, ultra, normal, lite]
+      max_acu:
+        description: Optional ACU cap for a new session (blank = no cap)
+        required: false
+        type: string
+      continue_session:
+        description: Optional. Resume this Devin session id instead of starting a new one
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start or resume a Devin session
+        env:
+          DEVIN_API_KEY: ${{ secrets.DEVIN_API_KEY }}
+          DEVIN_ORG_ID: ${{ vars.DEVIN_ORG_ID }}
+          PROMPT_ID: ${{ inputs.prompt }}
+          MODE: ${{ inputs.mode }}
+          MAX_ACU: ${{ inputs.max_acu }}
+          SESSION: ${{ inputs.continue_session }}
+        run: bash .github/devin/launch.sh

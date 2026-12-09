@@ -38,7 +38,15 @@ if [ -n "${BASE_SHA:-}" ] && [ "${MAINTENANCE:-false}" != "true" ]; then
   folders=$(printf '%s\n' "$changed" | grep '^runs/' | cut -d/ -f2 | sort -u | wc -l)
   [ "$folders" -gt 1 ] && err "PR touches $folders run folders (expected 1)"
   for f in $(printf '%s\n' "$changed" | grep '^runs/' | cut -d/ -f2 | sort -u); do
-    [ -f "runs/$f/ATTEMPTS.md" ] || err "runs/$f/ATTEMPTS.md is missing (RULES.md §3)"
+    d="runs/$f"
+    [ -f "$d/ATTEMPTS.md" ] || err "$d/ATTEMPTS.md is missing (RULES.md §3)"
+    if [ -f "$d/REPORT.md" ]; then
+      lines=$(wc -l < "$d/REPORT.md")
+      [ "$lines" -gt 300 ] && err "$d/REPORT.md has $lines lines (limit 300, RULES.md §7)"
+      for field in Prompt Agent Dates Attempts Shots; do
+        grep -qE "^$field:" "$d/REPORT.md" || err "$d/REPORT.md header has no '$field:' line"
+      done
+    fi
   done
 fi
 

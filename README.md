@@ -26,7 +26,8 @@ Nobody expects a win. The interesting part is *how* they fail.
 - [`runs/`](runs/) has one folder per run, with the agent's code, an
   `ATTEMPTS.md` log of everything it tried, and a `REPORT.md` that starts
   with a verdict.
-- [`LAUNCHING.md`](LAUNCHING.md) explains how a run is started.
+- [`LAUNCHING.md`](LAUNCHING.md) explains how a run is started, from a
+  GitHub Actions workflow that calls the Devin API.
 
 ## Prompts
 
@@ -45,8 +46,11 @@ Nobody expects a win. The interesting part is *how* they fail.
 |---|---|---|---|
 | [2026-07](runs/2026-07-devin-cursor-quant-alpha/REPORT.md) | quant-alpha | Devin, then Cursor | FAIL: no strategy beat the market |
 | [2026-12](runs/2026-12-devin-crypto-oracle/REPORT.md) | crypto-oracle | Devin (Fusion) | FAIL: 51.5% hit rate, needed 60% |
+| [2026-12 campaign](runs/2026-12-devin-crypto-oracle-2/REPORT.md) | crypto-oracle | Devin (Fusion) | FAIL: 202 attempts in 2 hours; best 56.7% on development data, not significant across the run; no second holdout shot taken |
 
-Both runs so far predate the looping rules: each was a single attempt.
+The first two runs were single attempts. From the crypto-oracle campaign on,
+runs loop until the agent's session ends. That campaign predates the
+300-line report limit and the campaign-wide p-value rule.
 
 ## Disclaimer
 

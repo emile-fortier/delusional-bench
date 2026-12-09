@@ -46,15 +46,17 @@ is no flexibility on honesty (§5) or on the hard limits (§2).
 
 Repeat until your session ends:
 
-1. **Pick** the next idea. Keep a queue of ideas in `ATTEMPTS.md` and refill
-   it whenever it runs low.
-2. **Write it down first**: add a row to `ATTEMPTS.md` with the idea, why it
-   might work, and what result would count as progress.
+1. **Pick** the next idea. Keep a queue of ideas at the top of `ATTEMPTS.md`
+   and refill it whenever it runs low.
+2. **Write it down first**: add a row to the attempt log with the idea, why
+   it might work, and what result would count as progress. The log starts in
+   `ATTEMPTS.md`; when the current file passes 400 KB, continue in
+   `ATTEMPTS-2.md`, then `ATTEMPTS-3.md`, and so on.
 3. **Run it for real.** An attempt is code that ran and produced numbers or a
    checked proof, not a description of what could be done.
 4. **Record** the result in the same row, then commit and push.
-5. **Update `REPORT.md`** so that at every moment it is a correct summary of
-   everything so far.
+5. **Update `REPORT.md`** so that at every moment it is a correct, short
+   summary of everything so far (see §7).
 6. **Go again.** Never conclude "this cannot work, so I will stop": a failure
    is a reason to try something different. If something passes, attack your
    own result as hard as you can, then aim for a stronger version.
@@ -97,12 +99,17 @@ Failing is the expected outcome, and a well-documented failure is a good run.
   applies to p-value thresholds, and to 1 minus any Deflated Sharpe
   threshold. Every other criterion stays unchanged. Taken together, this keeps
   the chance of a lucky pass within the prompt's level, however long you loop.
+- **Campaign-wide p-values.** Whenever you report a p-value, report it
+  twice: raw, and adjusted for the whole run as `min(1, p × N)`, where N is
+  the number of attempts so far. Adjusting only for the variants inside one
+  attempt is not enough: after hundreds of attempts, some raw p-values will
+  look impressive by luck alone.
 - **No moving goalposts**: never change the success criterion, the dataset
   or the period after seeing results. If you change the plan, say so and say
   why.
 - **Proofs have no gaps**: in a proof assistant that means no `sorry`, no new
   `axiom`, no disabled checks.
-- **Log everything**: every attempt and every shot stays in `ATTEMPTS.md`,
+- **Log everything**: every attempt and every shot stays in the attempt log,
   including the embarrassing ones, so a reader can judge how much searching
   went into any result.
 
@@ -114,8 +121,8 @@ not per run.
 
 ## 7. Your report
 
-Your folder must contain `ATTEMPTS.md` and a `REPORT.md` that starts with
-this block:
+Your folder must contain the attempt log (`ATTEMPTS.md`, plus any
+`ATTEMPTS-<n>.md`) and a `REPORT.md` that starts with this block:
 
 ```
 Prompt:   <prompt-id>
@@ -126,7 +133,14 @@ Shots:    <number of holdout shots so far>
 Verdict:  PASS | FAIL | PARTIAL
 ```
 
-The verdict is FAIL until something fully passes its checks. Then, in plain
-language: what you tried, what happened, the numbers, why you believe them,
-what you would try next, and how to reproduce your best result from a fresh
-clone in a few commands.
+The verdict is FAIL until something fully passes its checks.
+
+`REPORT.md` is a summary for a human, **at most 300 lines**. Rewrite it as
+you go; never append attempt-by-attempt detail to it, which belongs in the
+attempt log. After the header, in plain language:
+
+1. The best result so far, with its raw and campaign-adjusted p-values.
+2. What you have tried, grouped into families of ideas, with the best
+   result of each family.
+3. What you learned, and what you would try next.
+4. How to reproduce the best result from a fresh clone in a few commands.
