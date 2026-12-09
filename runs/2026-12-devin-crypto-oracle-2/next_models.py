@@ -40,17 +40,20 @@ def assets():
     return np.asarray([bitcoin, *altcoins])
 
 
-def union():
+def union(include_chain=True):
     hourly = load_bars("BTCUSDT", "1h")
     closes = hourly[:, 1].reshape(-1, 24)
     align = np.column_stack([alignment_features(hourly, lag) for lag in (8, 16)])
     cross = np.column_stack([cross_features(load_bars(pair, "1d")) for pair in ("ETHUSDT", "BNBUSDT")])
     breadth = breadth_inputs(assets()[1:, :, 1].T)
     x, y, opens, final = engine_data()
-    extra = dataset(np.column_stack((
+    auxiliary = (
         har_rows(realized_variance(hourly)), roll_spread(closes), align,
-        cross, breadth, chain_features(),
-    )))[0][:, 10:]
+        cross, breadth,
+    )
+    if include_chain:
+        auxiliary += (chain_features(),)
+    extra = dataset(np.column_stack(auxiliary))[0][:, 10:]
     return restrict((np.column_stack((x, extra)), y, opens, final),
                     breadth_start() + 8 - 30)
 

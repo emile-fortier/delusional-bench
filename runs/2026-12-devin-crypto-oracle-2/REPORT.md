@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 30
+Attempts: 31
 Shots:    1
 Verdict:  FAIL
 
@@ -279,6 +279,16 @@ Reproduce attempt 29 with `python3 structural.py factor`.
 | 30 | Online changepoint posterior | 188/365 (51.51%) | 0.30036999 | -18.20% |
 
 Reproduce attempt 30 with `python3 structural.py changepoint`.
+
+Attempt 31 verified the three Coin Metrics response hashes and audited their
+schema. Coin Metrics days without timestamp proof: 1072; all eight derived columns are excluded from
+candidate consideration. A delayed-revision fixture returned the original
+value at the forecast origin and the revision only after its release.
+The ablation scored 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-34.02%, hold=-9.45%. The remaining market features use completed
+exchange windows; the archive does not establish delivery latency at the
+forecast boundary, which would need verification before any shot.
+Reproduce with `sha256sum -c SHA256SUMS-chain` and
+`python3 evidence.py vintage`.
 
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
