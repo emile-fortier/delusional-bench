@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 49
+Attempts: 50
 Shots:    1
 Verdict:  FAIL
 
@@ -430,5 +430,9 @@ Attempt 49 (`python3 reframes_more.py scaled`): The feature set and alpha are he
 
 - Unscaled ridge return: 170/365 (46.58%), p=0.91326945, family p=0.91326945, net=-39.37%, hold=-9.45%
 - Volatility-scaled ridge return: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-49.54%, hold=-9.45%
+
+Attempt 50 (`python3 reframes_more.py jumps`): Bipower variation measures adjacent products of hourly absolute returns. The excess realized variance is signed by the largest hourly move.
+
+- Bipower and signed jump share: 192/365 (52.60%), p=0.17306097, family p=0.17306097, net=-8.06%, hold=-9.45%
 
 The comparisons in this section are development-only.
