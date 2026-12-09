@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 141
+Attempts: 142
 Shots:    1
 Verdict:  FAIL
 
@@ -1185,3 +1185,8 @@ Both representations use the same observed hourly crossing index. Only the elaps
 - Uniform transfer prior: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-28.93%, hold=-9.45%
 - Relevance-weighted transfer prior: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-28.93%, hold=-9.45%
 The weights are printed in ETH, BNB, ADA, DOGE, SOL and XRP order. Weighted counts maintain the same total as the equal-weight pool.
+
+**142 — Add signed realized semivariance term structure** (`python3 fresh_signals.py semivariance`).
+- Total realized-variance term structure: 186/365 (50.96%), p=0.37676453, family p=0.37676453, net=-16.51%, hold=-9.45%
+- Downside-upside semivariance ratios: 178/365 (48.77%), p=0.69963001, family p=0.69963001, net=-20.84%, hold=-9.45%
+Both variants include total realized variance over one, seven and 28 completed days. The augmentation contributes only the directional variance ratios.
