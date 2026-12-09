@@ -9,6 +9,7 @@ from campaign import dataset, logistic, score, splits, walk_forward
 from ensemble_audit import read_ledger
 from fresh import normal_scores
 from market import load_bars
+from rank_audit import PARTITIONS, fold_bounds, lagged_data
 from reframes_more import volatility_scaling
 
 
@@ -68,19 +69,41 @@ def clipped_level(y, scale):
     return np.asarray(out)
 
 
-def robust_level():
-    data, _ = read_ledger()
+def level_data(data):
     x, y = data[:2]
     state = clipped_level(y[20:], volatility_scaling(y))
-    x, y = x[20:], y[20:]
-    all_features = np.column_stack((x, state))
+    return np.column_stack((x[20:], state)), y[20:], data[2][20:], data[3]
+
+
+def level_votes(all_features, y, folds):
     plain, enhanced = [], []
-    for left, right in splits(len(y)):
+    for left, right in folds:
         z = normal_scores(all_features[:left], all_features[:right])
         plain.extend(logistic(z[:left, :10], y[:left], z[left:, :10]))
         enhanced.extend(logistic(z[:left], y[:left], z[left:]))
-    score("Matched rank-only logistic", np.asarray(plain), data)
-    score("Robust level and prior innovation", np.asarray(enhanced), data)
+    return np.asarray(plain), np.asarray(enhanced)
+
+
+def robust_level():
+    data, _ = read_ledger()
+    prepared = level_data(data)
+    plain, enhanced = level_votes(*prepared[:2], splits(len(prepared[1])))
+    score("Matched rank-only logistic", plain, prepared)
+    score("Robust level and prior innovation", enhanced, prepared)
+
+
+def level_audit():
+    data, _ = read_ledger()
+    prepared = level_data(data)
+    for partition in PARTITIONS:
+        label = "/".join(map(str, partition))
+        base, state = level_votes(*prepared[:2], fold_bounds(len(prepared[1]), partition))
+        score(f"Matched rank-only {label}", base, prepared, 3)
+        score(f"Robust level {label}", state, prepared, 3)
+    delayed = lagged_data(prepared, 1)
+    base, state = level_votes(*delayed[:2], splits(len(delayed[1])))
+    score("Matched rank-only 1d stale", base, delayed, 3)
+    score("Robust level 1d stale", state, delayed, 3)
 
 
 def magnitude_classes(returns):
@@ -102,7 +125,7 @@ def multiclass():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    commands = {fn.__name__: fn for fn in (boundaries, regime_weighted, robust_level, multiclass)}
+    commands = {fn.__name__: fn for fn in (boundaries, regime_weighted, robust_level, multiclass, level_audit)}
     parser.add_argument("command", choices=commands)
     with threadpool_limits(limits=1):
         commands[parser.parse_args().command]()

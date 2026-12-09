@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 104
+Attempts: 105
 Shots:    1
 Verdict:  FAIL
 
@@ -893,6 +893,16 @@ Delayed execution of fixed rank-spline calls is distinct from adding a
 full-day input lag: the former preserved the positive development return,
 whereas the latter did not. The favorable matched-timing placebo cannot
 supersede the earlier null that rebuilds and refits market paths.
-No attempt in 97–104 qualified for shot 2. The best raw development
+
+**105 — Robust local-level stability** (`python3 signal_trials.py level_audit`).
+- Matched rank-only 182/183: 190/365 (52.05%), p=0.23186603, family p=0.69559808, net=-19.39%, hold=-9.45%
+- Robust level 182/183: 193/365 (52.88%), p=0.14757978, family p=0.44273935, net=-8.18%, hold=-9.45%
+- Matched rank-only 73/73/73/73/73: 196/365 (53.70%), p=0.08673055, family p=0.26019166, net=-15.43%, hold=-9.45%
+- Robust level 73/73/73/73/73: 200/365 (54.79%), p=0.03749517, family p=0.11248550, net=-5.62%, hold=-9.45%
+- Matched rank-only 1d stale: 181/365 (49.59%), p=0.58290221, family p=1.00000000, net=-35.31%, hold=-9.45%
+- Robust level 1d stale: 178/365 (48.77%), p=0.69963001, family p=1.00000000, net=-37.08%, hold=-9.45%
+The model beat the matched control and holding in both alternate splits, but inverted that result with stale features. The frozen-date directional gates remain unmet.
+
+No attempt in 97–105 qualified for shot 2. The best raw development
 accuracy remains the retrospective 212/365 (58.08%) symbolic result
 (search-adjusted p=1.0). The holdout remained sealed.
