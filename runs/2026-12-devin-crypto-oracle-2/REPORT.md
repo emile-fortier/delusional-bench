@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 75
+Attempts: 76
 Shots:    1
 Verdict:  FAIL
 
@@ -659,3 +659,8 @@ The ridge encoder never fits an input–target pair crossing the outer cutoff. T
 - Sunday: relative wealth contribution +9.80%, family 95% CI [-3.08%, +36.86%].
 - Total: relative wealth contribution +75.94%, family 95% CI [-8.76%, +252.57%].
 Debits stay on their realized dates. Weekday contributions multiply to the total on the wealth scale; the family-wise intervals condition on these two fitted strategies.
+
+**76 — Test rank-normalized nonlinear daily interactions** (`python3 fresh.py copula`).
+- Rank-only logit: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45%
+- Rank-interaction logit: 193/365 (52.88%), p=0.14757978, family p=0.14757978, net=-28.26%, hold=-9.45%
+Use the existing expert ledger's daily inputs. Midranks and tail clipping are defined by training rows only; this tests product interactions, not a fitted joint copula.
