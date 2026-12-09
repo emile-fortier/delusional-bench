@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 39
+Attempts: 40
 Shots:    1
 Verdict:  FAIL
 
@@ -348,6 +348,12 @@ UTC day, which does not establish historical publication vintages.
 
 Reproduce: `python3 archives.py fetch-positioning`, `sha256sum -c SHA256SUMS-positioning`,
 then `python3 archives.py positioning`.
+
+### Attempt 40: `python3 explore.py kernel`
+
+- RBF margin C=0.1: 177/365 (48.49%), p=0.73500501, family p=1.00000000, net=-32.01%, hold=-9.45%
+- RBF margin C=1.0: 191/365 (52.33%), p=0.20117814, family p=0.40235628, net=-13.11%, hold=-9.45%
+
 ### Attempt 39: `python3 explore.py symbolic`
 
 - Nested symbolic policy: 175/365 (47.95%), p=0.79882186, family p=0.79882186, net=-26.99%, hold=-9.45%
