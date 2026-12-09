@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 41
+Attempts: 42
 Shots:    1
 Verdict:  FAIL
 
@@ -348,6 +348,12 @@ UTC day, which does not establish historical publication vintages.
 
 Reproduce: `python3 archives.py fetch-positioning`, `sha256sum -c SHA256SUMS-positioning`,
 then `python3 archives.py positioning`.
+
+### Attempt 42: `python3 explore.py network`
+
+- Matched BTC panel logistic: 176/365 (48.22%), p=0.76813397, family p=0.76813397, net=-22.64%, hold=-9.45%
+- Signed rank lead-lag network: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-22.41%, hold=-9.45%
+
 
 ### Attempt 41: `python3 explore.py cost`
 
