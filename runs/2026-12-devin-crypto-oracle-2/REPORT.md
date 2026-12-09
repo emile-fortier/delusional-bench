@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 52
+Attempts: 53
 Shots:    1
 Verdict:  FAIL
 
@@ -465,3 +465,13 @@ versus -9.45% holding. The earlier symbolic search's retrospective
 212/365 (58.08%, adjusted conditional p=1.0) remains the highest raw
 development accuracy. No holdout data were opened. Options, premium,
 and liquidation publication vintages remain unverified for shot purposes.
+
+## Temporal models, training range, and nested ensembles
+
+Attempt 53: The network fits eight channels per layer on sequences of at most 12 past rows. Standardization is fit on each training prefix; the optimizer uses at most 35 L-BFGS iterations and L2=0.04.
+
+- tcn: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-9.90%, hold=-9.45%
+
+Reproduce: `python3 temporal.py tcn`.
+
+All forecasts in this section are development-only.
