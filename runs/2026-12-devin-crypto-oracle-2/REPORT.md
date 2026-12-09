@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 145
+Attempts: 146
 Shots:    1
 Verdict:  FAIL
 
@@ -1210,3 +1210,27 @@ No model in 138–145 qualified for shot 2. The fixed holdout remained
 sealed. The highest raw development accuracy remains the earlier
 retrospective symbolic 212/365 (58.08%, search-adjusted p=1.0).
 Publication and fill timing were not re-audited.
+
+## A larger search and alternative target representations
+
+**146 — Nested ridge search and selector-replay null** (`python3 nested_bank.py`).
+The 4,096 rules cross eight feature packs, four lag sets, four transforms,
+eight penalties and four training responses. A shared eigensolve per
+design and fold reuses the feature matrix across penalties, responses
+and 199 joint circular shifts. Each shifted dataset refits the models
+and repeats nested selection. The fixed-bank accuracy maximum is
+retrospective; only the nested policy is evaluated as a forecast.
+- Completed outer fold 1: selected ('micro', (0, 1, 3), 'signed_sqrt', 0.002, 'return').
+- Completed outer fold 2: selected ('hourly', (0,), 'winsor', 0.002, 'tanh-scaled').
+- Completed outer fold 3: selected ('returns', (0, 1, 3), 'signed_sqrt', 0.3, 'sign').
+- 4096 candidates, 199 joint circular shifts, three full nested folds.
+- Retrospective winner: ('candle_flow', (0,), 'winsor', 0.002, 'sign').
+- Nested selected directions: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-43.56%, hold=-9.45%
+- Fixed-bank maximum hits: observed=196; 196/199 null exceedances; p=0.9850; family p=1.0000.
+- Nested hits: observed=171; 176/199 null exceedances; p=0.8850; family p=1.0000.
+- Nested relative log wealth: observed=-0.472615; 70/199 null exceedances; p=0.3550; family p=1.0000.
+The null shifts the return and execution tapes together. It preserves
+serial order up to the circular seam and assumes comparable shifts
+conditional on the realized features; it does not regenerate feature
+paths, correct across the entire campaign or prove exchangeability.
+The result did not meet the exploratory or shot gates.
