@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 121
+Attempts: 122
 Shots:    1
 Verdict:  FAIL
 
@@ -1062,3 +1062,10 @@ No result in attempts 114–121 qualified for shot 2. The previous audit
 detected no target-day look-ahead in the tested pipelines but did not
 verify publication or fill timing. The best raw development accuracy
 remains 212/365 (58.08%, search-adjusted p=1.0); the holdout stayed sealed.
+
+## New representations and model families
+
+**122 — Measure directional excursions in completed hourly paths** (`python3 new_directions.py excursions`).
+- Daily and hourly summaries: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-34.13%, hold=-9.45%
+- Completed path excursions: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-21.45%, hold=-9.45%
+Each day supplies peak-to-trough drawdown, trough-to-peak run-up, and the order and timing of the extrema. The control has the same daily and hourly archive inputs.
