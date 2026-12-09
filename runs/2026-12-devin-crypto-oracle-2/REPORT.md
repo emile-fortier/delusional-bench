@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 34
+Attempts: 35
 Shots:    1
 Verdict:  FAIL
 
@@ -306,6 +306,13 @@ Attempt 33 (`python3 adaptive.py experts`):
 Attempt 34 (`python3 adaptive.py fractional`):
   - Fractional log close d=0.35: 192/365 (52.60%), p=0.17306097, family p=0.34612194, net=-20.61%, hold=-9.45%
   - Fractional log close d=0.65: 194/365 (53.15%), p=0.12473913, family p=0.24947827, net=-12.59%, hold=-9.45%
+
+Attempt 35 (`python3 adaptive.py robust`):
+  - Median of disjoint 84-day training experts: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-20.20%, hold=-9.45%
+
+None of attempts 28–35 qualified for shot 2. The best overall raw
+development result remains the retrospectively chosen 201/365 (55.07%)
+rule, with family-adjusted p=1.0. No holdout data were opened.
 
 Structural experiments use the existing pre-holdout calendars.
 See the [attempt log and queue](ATTEMPTS.md).
