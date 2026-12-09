@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 180
+Attempts: 181
 Shots:    1
 Verdict:  FAIL
 
@@ -1484,3 +1484,9 @@ with attribution, but the API host redirects its robots file to the
 which disallows both GPTBot and ChatGPT-User. Source dropped without
 requesting the dataset. The extra measured experiment at 186 keeps the
 scored batch at eight.
+
+**181 — Reconstitute a forward-only liquid altcoin basket** (`python3 timing_reframes.py basket`).
+- Basket membership: 10 entries after initialization; 5 distinct constituents.
+- Fixed six-pair basket: 168/365 (46.03%), p=0.94188514, family p=0.94188514, net=-48.50%, hold=-9.45%
+- Forward monthly liquidity basket: 177/365 (48.49%), p=0.73500501, family p=0.73500501, net=-43.21%, hold=-9.45%
+A basket membership change uses the previous 30 completed days and remains fixed for the following month. The forecast reads basket summaries with an extra day of lag; this is a six-asset universe, not a market-wide index.
