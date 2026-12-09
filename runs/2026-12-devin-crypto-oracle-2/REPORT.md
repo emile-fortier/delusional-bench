@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 122
+Attempts: 123
 Shots:    1
 Verdict:  FAIL
 
@@ -1069,3 +1069,8 @@ remains 212/365 (58.08%, search-adjusted p=1.0); the holdout stayed sealed.
 - Daily and hourly summaries: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-34.13%, hold=-9.45%
 - Completed path excursions: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-21.45%, hold=-9.45%
 Each day supplies peak-to-trough drawdown, trough-to-peak run-up, and the order and timing of the extrema. The control has the same daily and hourly archive inputs.
+
+**123 — Rank each completed eight-hour session against its own history** (`python3 new_directions.py session_relative`).
+- Daily and raw 8h returns: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-18.33%, hold=-9.45%
+- Relative ranks of 8h sessions: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-43.08%, hold=-9.45%
+Each return is compared to the previous 28 observations of the same UTC session, not to the same day's other sessions.
