@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 14
+Attempts: 15
 Shots:    1
 Verdict:  FAIL
 
@@ -86,6 +86,7 @@ cost 25 bps per entry or exit; fee-free buy-and-hold returned −9.45%.
 | 13 | Multi-horizon | 181/365 (49.59%) | 0.58290221 | -1.54% |
 | 14 | Alignment at 16 UTC | 192/365 (52.60%) | 0.17306097; adjusted 0.34612194 | -11.83% |
 | 14 | Alignment at 08 UTC | 180/365 (49.32%) | 0.62323547; adjusted 1.00000000 | -21.45% |
+| 15 | Five-minute microstructure proxies | 182/365 (49.86%) | 0.54167762 | −23.12% |
 
 The hourly model underperformed the daily reference. The archive had one
 shortened BTC hourly bar and one missing hour. I
@@ -156,6 +157,14 @@ Reproduce attempt 13 with `python3 reframe.py horizons`.
 
 Reproduce attempt 14 with `python3 reframe.py alignment`.
 
-Next, evaluate volume-clock imbalance with finer historical data if access
-terms and resource limits allow, and add paired, dependence-aware uncertainty
-estimates. See the [attempt log and queue](ATTEMPTS.md).
+Attempt 15 audited quote volume and taker-buy volume against 42,758 actual
+aggregate trades on 2024-10-15; seven complete five-minute bins agreed to
+less than 0.000001% relative discrepancy. The daily features use five-minute
+volume and order-flow proxies, not full trade ordering. The downloader uses
+one bounded archive range for the audit; the loader fills 16 missing
+five-minute intervals with the previous close and zero volume.
+Reproduce with `python3 micro_breadth.py fetch-micro`,
+`sha256sum -c SHA256SUMS-micro`, then `python3 micro_breadth.py micro`.
+
+Next, test multi-asset breadth, a nested search, and paired dependence-aware
+uncertainty. See the [attempt log and queue](ATTEMPTS.md).

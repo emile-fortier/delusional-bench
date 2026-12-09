@@ -17,8 +17,8 @@ HOUR = 3600
 DAYS = (END - START_AUX).days
 
 
-def periods():
-    day = START_AUX
+def periods(start=START_AUX):
+    day = start
     while day < END.replace(day=1):
         yield "monthly", day.strftime("%Y-%m")
         day = (day + 32 * DAY).replace(day=1)
@@ -27,10 +27,10 @@ def periods():
         day += DAY
 
 
-def fetch_zip(pair, interval):
+def fetch_zip(pair, interval, start=START_AUX):
     AUX.mkdir(parents=True, exist_ok=True)
     manifest = []
-    for frequency, period in periods():
+    for frequency, period in periods(start):
         name = f"{pair}-{interval}-{period}.zip"
         url = f"{BASE}/{frequency}/klines/{pair}/{interval}/{name}"
         payload = request(url)
@@ -53,12 +53,12 @@ def hash_entry(name, payload):
     return f"{hashlib.sha256(payload).hexdigest()}  data/development/aux/{name}\n"
 
 
-def parse_bar(row, seconds, micros):
+def parse_bar(row, seconds, micros, start=START_AUX):
     units = 1_000_000 if micros else 1_000
     tick, offset = divmod(int(row[0]), units * seconds)
     if offset or not int(row[0]) <= int(row[6]) < (tick + 1) * units * seconds:
         raise ValueError("bar does not align on UTC grid")
-    first = (START_AUX - EPOCH).days * 86400 // seconds
+    first = (start - EPOCH).days * 86400 // seconds
     last = (END - EPOCH).days * 86400 // seconds
     if not first <= tick < last:
         raise ValueError("bar lies outside the development window")
@@ -69,16 +69,16 @@ def parse_bar(row, seconds, micros):
     return tick - first, (opened, closed, volume, buy)
 
 
-def load_bars(pair, interval):
-    seconds = {"1d": 86400, "1h": HOUR}[interval]
-    count = DAYS * 86400 // seconds
+def load_bars(pair, interval, start=START_AUX):
+    seconds = {"1d": 86400, "1h": HOUR, "5m": 300}[interval]
+    count = (END - start).days * 86400 // seconds
     result = {}
-    for _, period in periods():
+    for _, period in periods(start):
         name = f"{pair}-{interval}-{period}"
         with zipfile.ZipFile(AUX / f"{name}.zip") as archive:
             with archive.open(f"{name}.csv") as entry:
                 for row in csv.reader(io.TextIOWrapper(entry, encoding="ascii")):
-                    tick, bar = parse_bar(row, seconds, period[:4] >= "2025")
+                    tick, bar = parse_bar(row, seconds, period[:4] >= "2025", start)
                     if tick in result:
                         raise ValueError("duplicate bar")
                     result[tick] = bar
@@ -87,7 +87,7 @@ def load_bars(pair, interval):
 
 def complete_bars(result, count, seconds):
     missing = count - len(result)
-    if missing and (seconds != HOUR or 0 not in result):
+    if missing and (seconds not in (300, HOUR) or 0 not in result):
         raise ValueError(f"expected {count} bars, got {len(result)}")
     ordered = []
     for tick in range(count):
@@ -97,7 +97,8 @@ def complete_bars(result, count, seconds):
             previous_close = ordered[-1][1]
             ordered.append((previous_close, previous_close, 0, 0))
     if missing:
-        print(f"Filled {missing} missing UTC hour(s) with previous close and zero volume.")
+        unit = "hour(s)" if seconds == HOUR else "five-minute bar(s)"
+        print(f"Filled {missing} missing UTC {unit} with previous close and zero volume.")
     return np.asarray(ordered)
 
 
