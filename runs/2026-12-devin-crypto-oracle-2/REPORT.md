@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 140
+Attempts: 141
 Shots:    1
 Verdict:  FAIL
 
@@ -1177,3 +1177,11 @@ The training-only cut at zero makes every bin entirely positive or nonpositive. 
 - Reversal speed in clock time: 167/365 (45.75%), p=0.95309640, family p=0.95309640, net=-33.58%, hold=-9.45%
 - Reversal speed in volume time: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-42.89%, hold=-9.45%
 Both representations use the same observed hourly crossing index. Only the elapsed-time coordinate differs; this does not infer crossings between archive observations.
+
+**141 — Weight asset transition priors by past sign agreement** (`python3 fresh_signals.py asset_relevance`).
+- Relevance weights: [0.192 0.152 0.171 0.187 0.167 0.132]
+- Relevance weights: [0.192 0.146 0.17  0.196 0.162 0.134]
+- Relevance weights: [0.181 0.16  0.176 0.179 0.162 0.142]
+- Uniform transfer prior: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-28.93%, hold=-9.45%
+- Relevance-weighted transfer prior: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-28.93%, hold=-9.45%
+The weights are printed in ETH, BNB, ADA, DOGE, SOL and XRP order. Weighted counts maintain the same total as the equal-weight pool.
