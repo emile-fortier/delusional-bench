@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 48
+Attempts: 49
 Shots:    1
 Verdict:  FAIL
 
@@ -425,5 +425,10 @@ Attempt 48 (`python3 reframes_more.py rebuilt_null`): Unlike attempt 32, this nu
 
 - Rebuilt retrospective max: 201/365, null 95%=215.0, exceedances=195/199, family p=1.0000.
 - Rebuilt nested: 169/365, null 95%=200.0, exceedances=188/199, family p=1.0000.
+
+Attempt 49 (`python3 reframes_more.py scaled`): The feature set and alpha are held fixed. Both ridge variants use the same observations after a 20-day warm-up.
+
+- Unscaled ridge return: 170/365 (46.58%), p=0.91326945, family p=0.91326945, net=-39.37%, hold=-9.45%
+- Volatility-scaled ridge return: 169/365 (46.30%), p=0.92867188, family p=0.92867188, net=-49.54%, hold=-9.45%
 
 The comparisons in this section are development-only.
