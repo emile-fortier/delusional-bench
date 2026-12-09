@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 77
+Attempts: 78
 Shots:    1
 Verdict:  FAIL
 
@@ -669,3 +669,8 @@ Use the existing expert ledger's daily inputs. Midranks and tail clipping are de
 - Matched daily+hourly: 174/365 (47.67%), p=0.82693903, family p=0.82693903, net=-34.13%, hold=-9.45%
 - Ordered path area augmentation: 185/365 (50.68%), p=0.41709779, family p=0.41709779, net=-20.93%, hold=-9.45%
 The added features are the three antisymmetric second-order areas on a completed UTC day, not trade-level signatures. Verify the standard daily and hourly source manifests.
+
+**78 — Retrain rank models under a first-order sign null** (`python3 fresh.py markov`).
+- Pre-development P(up|down)=0.5509, P(up|up)=0.4682.
+- Maximum 204/365 across two policies; Markov exceedances 12/399, conditional family p=0.0325.
+Only the 365 development signs are simulated. The pre-development signs, observed feature path, and first-order transition estimates are fixed; later simulated folds refit on previous simulated outcomes. This is not a reconstructed-market null: simulated signs and observed lagged-return features need not be jointly coherent.
