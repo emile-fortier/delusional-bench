@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 198
+Attempts: 199
 Shots:    1
 Verdict:  FAIL
 
@@ -1624,3 +1624,13 @@ The greedy log-determinant selector sees standardized features only; the 160 cho
 - True hit rate 60%: independent power=52.2713%; weekly-block power=51.9178%.
 - True hit rate 65%: independent power=97.9417%; weekly-block power=94.6655%.
 These are stipulated alternatives, not estimates of model hit rates. The original binomial scoring gate is unchanged; power excludes the return and causality gates.
+
+**199 — Screen directional evidence by agreement across historical eras** (`python3 structured_daily.py concordance`).
+- Concordance fold columns: [5, 6, 0, 4, 1, 2, 3].
+- Concordance fold columns: [5, 6, 0, 7, 4, 1, 2, 3].
+- Concordance fold columns: [5, 6, 0, 9, 4, 1, 7, 2].
+- Daily logistic: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Daily logistic: Brier=0.255498.
+- Cross-era concordance: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-31.75%, hold=-9.45%
+- Cross-era concordance: Brier=0.253906.
+Only associations agreeing in sign across at least three of four training-era blocks are eligible.
