@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 183
+Attempts: 184
 Shots:    1
 Verdict:  FAIL
 
@@ -1500,3 +1500,9 @@ In log wealth each day has one separable mark contribution. Sorting maximum gain
 - Direct daily residual distribution: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-30.26%, hold=-9.45%
 - Three-day correction probability: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-31.70%, hold=-9.45%
 At forecast time subtract the two completed daily moves, then marginalize the empirical training residuals. Both variants use in-sample residuals and are scored on the same original daily target.
+
+**184 — Separate archived trade frequency from mean quote size** (`python3 timing_reframes.py trade_count`).
+- Trade-count archive: 308720 observed bars; 16 missing treated as zero activity.
+- Ordinary five-minute flow: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-23.12%, hold=-9.45%
+- Flow plus trade activity and size: 183/365 (50.14%), p=0.50000000, family p=0.50000000, net=-25.50%, hold=-9.45%
+The additional archive field is ordinary kline trade count. Dividing quote volume by count only estimates the mean trade size per five-minute bar; this is not a full trade-size distribution or reconstructed trade order.
