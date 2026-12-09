@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 106
+Attempts: 107
 Shots:    1
 Verdict:  FAIL
 
@@ -945,3 +945,10 @@ actually reached a forecaster. The audit does not establish that a
 signal using the just-completed candle could trade at the midnight
 open. The one-day lag failures are sensitivity evidence, not proof
 of leakage or of an executable edge. Shot 2 remained sealed.
+
+**107 — Delay execution of frozen ensemble and local-level calls** (`python3 after_cutoff.py delayed`).
+- Delay 0 min: ensemble +23.35%; robust level +15.53%; holding -9.45%.
+- Delay 5 min: ensemble +25.61%; robust level +16.74%; holding -9.52%.
+- Delay 15 min: ensemble +23.88%; robust level +15.92%; holding -9.41%.
+- Delay 60 min: ensemble +25.16%; robust level +14.52%; holding -9.59%.
+Both beat holding at the tested delayed marks; this is a price sensitivity test, not evidence of executable fills or input availability.
