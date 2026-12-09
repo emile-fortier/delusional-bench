@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 161
+Attempts: 162
 Shots:    1
 Verdict:  FAIL
 
@@ -1334,3 +1334,16 @@ p=1.0) remains the raw accuracy maximum. The fill bounds use archived
 prices and do not establish publication timing or actual execution.
 Reproduce with the commands above after verifying `SHA256SUMS`,
 `SHA256SUMS-hourly`, and `SHA256SUMS-micro`.
+
+## Forecast transport, replay, and limits
+
+**162 — Replay directional predictions in fixed point** (`python3 replay_tools.py precision`).
+- Float reference: 191/365 (52.33%), p=0.20117814, family p=0.20117814, net=-16.61%, hold=-9.45%
+- Float reference: Brier=0.255498; changed calls=0.
+- 2 fractional bits: 182/365 (49.86%), p=0.54167762, family p=0.54167762, net=-39.05%, hold=-9.45%
+- 2 fractional bits: Brier=0.262388; changed calls=79.
+- 4 fractional bits: 189/365 (51.78%), p=0.26499499, family p=0.26499499, net=-15.40%, hold=-9.45%
+- 4 fractional bits: Brier=0.256326; changed calls=28.
+- 8 fractional bits: 190/365 (52.05%), p=0.23186603, family p=0.23186603, net=-18.03%, hold=-9.45%
+- 8 fractional bits: Brier=0.255569; changed calls=1.
+The logit intercept, training, standardization and final sigmoid stay floating point. This isolates rounding in the query vector and coefficients rather than simulating an integer-only product.
