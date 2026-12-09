@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 110
+Attempts: 111
 Shots:    1
 Verdict:  FAIL
 
@@ -971,3 +971,8 @@ The run length uses completed signs only, clips at three, and shrinks toward the
 - Scaled ridge sign: 171/365 (46.85%), p=0.89551134, family p=0.89551134, net=-47.64%, hold=-9.45%
 - Empirical residual distribution sign: 166/365 (45.48%), p=0.96250483, family p=0.96250483, net=-54.68%, hold=-9.45%
 The residual distribution uses the training prefix only. It is an empirical distribution plug-in, not a claim about out-of-sample interval calibration.
+
+**111 — Whiten rank features with shrinkage covariance** (`python3 after_cutoff.py decorrelated`).
+- Standardized rank logistic: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.20%, hold=-9.45%
+- Regularized whitened rank logistic: 204/365 (55.89%), p=0.01389237, family p=0.01389237, net=-5.56%, hold=-9.45%
+The empirical marginal ranks and shrinkage covariance are fitted separately inside each training prefix.
