@@ -1,7 +1,7 @@
 Prompt:   crypto-oracle
 Agent:    Devin (model name not exposed)
 Dates:    2026-12-08 to 2026-12-09
-Attempts: 154
+Attempts: 155
 Shots:    1
 Verdict:  FAIL
 
@@ -1283,3 +1283,9 @@ and fill latency were not re-audited.
 - Matched daily logistic: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-23.80%, hold=-9.45%
 - First-passage duration mixture: 184/365 (50.41%), p=0.45832238, family p=0.45832238, net=-17.95%, hold=-9.45%
 Only training outcomes reveal when the barrier was touched. At forecast time, the model averages over the seven possible cells; conditional probabilities shrink toward daily logistic with 40 pseudo-observations.
+
+**155 — Learn an endpoint-weighted trajectory basis** (`python3 joint_forecasts.py reduced_rank`).
+- Direct endpoint ridge: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-36.22%, hold=-9.45%
+- Unconditional trajectory PCA: 179/365 (49.04%), p=0.66226765, family p=0.66226765, net=-12.88%, hold=-9.45%
+- Endpoint-weighted reduced rank: 173/365 (47.40%), p=0.85242022, family p=0.85242022, net=-35.08%, hold=-9.45%
+Each training trajectory is fit from completed daily features before estimating the supervised basis. The six four-hour increments were checked against the exact daily target.
